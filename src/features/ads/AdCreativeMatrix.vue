@@ -31,7 +31,7 @@
         </tbody>
       </table>
     </div>
-    <p v-else class="ads-muted">No campaigns synced yet. Click Sync &amp; AI Audit to pull insights.</p>
+    <p v-else class="ads-muted">No live campaigns yet. Connect Meta/Google or Run Paper-Trade via Sync &amp; AI Audit.</p>
   </section>
 </template>
 

@@ -9,8 +9,13 @@
         <h4>Recommended Budget Shifts</h4>
         <ul class="ads-sim-list">
           <li v-for="s in simulation.shifts" :key="s.id">
-            <strong>{{ s.name }}</strong>: ${{ s.currentBudget }} → ${{ s.recommendedBudget }}
-            <span class="ads-muted">({{ s.deltaPct >= 0 ? '+' : '' }}{{ s.deltaPct }}%)</span>
+            <div style="display:flex;justify-content:space-between;gap:8px">
+              <strong>{{ s.name }}</strong>
+              <span>${{ s.currentBudget }} → ${{ s.recommendedBudget }} <span class="ads-muted">({{ s.deltaPct >= 0 ? '+' : '' }}{{ s.deltaPct }}%)</span></span>
+            </div>
+            <div style="height:4px;background:rgba(255,255,255,.08);border-radius:4px;margin-top:4px;overflow:hidden">
+              <div :style="{ width: Math.min(100, Math.max(8, (s.recommendedBudget / simulation.totalBudget) * 100)) + '%', height: '100%', background: s.deltaPct >= 0 ? '#59ddb6' : '#ff7b88' }"></div>
+            </div>
           </li>
         </ul>
       </div>
