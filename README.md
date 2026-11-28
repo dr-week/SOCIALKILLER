@@ -33,6 +33,22 @@
   <img src="./docs/assets/app-preview.png" alt="SOCIALKILLER / FoundryDesk App Preview" width="100%" />
 </p>
 
+## ⚡ Engineering Highlights
+
+- **Strict Modularity Gate**: Every source file is enforced `< 150` LOC via `npm run check:file-size` across 560+ files.
+- **Sub-2.5ms QUBO Budget Solver**: Pure-JS cross-channel optimizer + Thompson Sampling / UCB1 creative bandits.
+- **Safety-First Ad Buying**: Hard daily/monthly spend caps, `±15%` shift clamp, `>2x` hourly burn circuit breaker, and Paper-Trade HITL approval queue.
+- **Local-First & `$0/month` Hosting**: Node.js + SQLite WAL + AES-256-GCM credential vault + Ollama/Gemini AI router.
+
+```mermaid
+flowchart LR
+  UI["Vue 3 + TS (15 Mini-Apps)"] --> API["Node.js REST Router"]
+  API --> DB["SQLite WAL + AES-256-GCM Vault"]
+  API --> ADS["Ad Buying AI (QUBO + Bandits + HITL)"]
+  API --> AI["AI Router (Ollama -> Gemini -> Offline)"]
+  UI --> TARGETS["Web / Chrome Extension / Android APK"]
+```
+
 ---
 
 ## ⚡ Engineering Highlights
