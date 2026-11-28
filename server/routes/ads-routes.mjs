@@ -10,6 +10,8 @@ import { enqueueAdAction, transitionAdAction, listPendingApprovals } from '../ad
 import { solveQuboBudget } from '../ads/engine/qubo-budget-solver.mjs'
 import { executeMetaAdAction } from '../ads/connectors/meta-ads-write.mjs'
 
+import { ingestRevenueEvent } from '../ads/connectors/revenue-webhook.mjs'
+
 export async function handleAdsRoutes({ req, res, url, json, readJsonBody }) {
   const path = url.pathname
   if (!path.startsWith('/api/ads')) return false
@@ -67,6 +69,11 @@ export async function handleAdsRoutes({ req, res, url, json, readJsonBody }) {
     const body = await readJsonBody(req)
     const solved = solveQuboBudget(body.channels || [], Number(body.totalBudget || 100))
     return json(res, 200, { ok: true, ...solved })
+  }
+
+  if (req.method === 'POST' && path === '/api/ads/webhooks/revenue') {
+    const body = await readJsonBody(req)
+    return json(res, 200, ingestRevenueEvent(body))
   }
 
   return false
