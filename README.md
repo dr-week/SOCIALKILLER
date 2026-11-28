@@ -29,6 +29,10 @@
 - **Windows Auto-Installer**: Double-click [`Launch FoundryDesk.cmd`](./Launch%20FoundryDesk.cmd) to bootstrap & launch locally (`$0/month` hosting).
 - **15th Mini-App — Ads & Media Buying AI**: Micro-modular QUBO budget solver (`<2.5ms`), Thompson Sampling / UCB1 creative bandits, deterministic Kill/Scale/Fatigue rules, and Paper-Trade HITL approval queue (`3-2-2 DCT`, `70/20/10 Full-Funnel`, `Broad-First`).
 
+<p align="center">
+  <img src="./docs/assets/app-preview.png" alt="SOCIALKILLER / FoundryDesk App Preview" width="100%" />
+</p>
+
 ---
 
 ## ⚡ Engineering Highlights
