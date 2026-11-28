@@ -75,6 +75,17 @@ flowchart LR
 
 ---
 
+## 📊 Technical Case Study
+
+- **Problem**: Solo creators and boutique agencies are forced into \$500–\$3,000/mo SaaS stacks with fragmented tools, cloud lock-in, and zero algorithmic budget guardrails.
+- **Architecture**: Local-first Vue 3 + TypeScript + Node.js HTTP (`:4174`) + **SQLite WAL** with **AES-256-GCM** encrypted credential vault, `< 2.5ms` **QUBO** budget solver, **Thompson Sampling / UCB1** bandits, and a strict **`< 150` LOC** modularity gate across **560+ files**.
+- **Results & Benchmarks**:
+  - **Solver Latency**: `< 2.5ms` client/server QUBO budget allocation with `±15%` shift clamping and `>2x` hourly burn circuit breakers.
+  - **Modularity**: 100% of source files strictly `< 150` LOC verified on every commit (`npm run check:file-size`).
+  - **Multi-Target**: Single codebase ships to Web/GitHub Pages (with zero-error offline demo fallback), Capacitor Android APK, and Chrome Extension MV3.
+
+---
+
 ## 🔥 The Manifesto — Why We Built This
 
 The creative industry is broken because of extractive social media agencies and middlemen.

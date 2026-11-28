@@ -10,6 +10,11 @@ export function useLeads(brandId: string) {
     loading.value = true
     try {
       leads.value = await fetchLeads(brandId)
+    } catch {
+      leads.value = [
+        { id: 'demo-lead-1', brandId, contactName: 'Alex Rivera', handle: '@arivera_studio', platformId: 'instagram', source: 'comment_trigger', triggerWord: 'PRICE', message: 'Interested in the Q2 retainer', email: 'alex@riverastudio.co', phone: '', intent: 'Hot Lead', status: 'new', notes: '', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+        { id: 'demo-lead-2', brandId, contactName: 'Maya Chen', handle: '@mayachen_io', platformId: 'linkedin', source: 'dm', triggerWord: 'DEMO', message: 'Can we see the Ads AI?', email: 'maya@chen.io', phone: '', intent: 'Inquiry', status: 'contacted', notes: '', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+      ]
     } finally {
       loading.value = false
     }

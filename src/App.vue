@@ -11,7 +11,9 @@ import { rankFuzzyItems } from './shared/search/fuzzy-search'
 import { appIdForView } from './features/app-shell/mini-app-routes'
 import { APP_NAVIGATION } from './features/app-shell/mini-apps'
 import { useAppController } from './features/app-shell/useAppController'
+import { useDemoMode } from './domain/demo-mode'
 
+const { isDemoMode } = useDemoMode()
 const controller = useAppController()
 const {
   activeView, menuOpen, search, fileInput, backupFileInput, currentTheme, setTheme, currentAccent, setAccent,
@@ -51,6 +53,9 @@ function handleSearchSubmit(query: string) {
     :data-active-visual="activeMiniApp?.visual"
     :style="{ '--mini-app-context-accent': activeMiniApp?.accent }"
   >
+    <div v-if="isDemoMode" style="position:fixed;bottom:10px;right:12px;z-index:999;padding:4px 10px;border-radius:999px;font-size:11px;background:rgba(18,19,29,.88);color:#ffad68;border:1px solid rgba(255,173,104,.35);pointer-events:none">
+      Demo Mode (Local Backend Offline)
+    </div>
     <AppSidebar
       v-model:activeView="activeView"
       v-model:menuOpen="menuOpen"
