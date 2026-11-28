@@ -17,7 +17,7 @@
     "test:backend": "node --test server/*.test.mjs",
     "test:runtime": "node --test scripts/runtime/runtime.test.mjs",
     "test:automation": "node --test server/automation/*.test.mjs",
-    "test:ads": "node --test server/ads/*.test.mjs",
+    "test:ads": "node --test server/ads/*.test.mjs scripts/agent-eval/scenarios/ads-buying-scenarios.mjs",
     "test:android": "node --test server/android/*.test.mjs",
     "test:domain": "node --experimental-strip-types --test test/domain.test.mjs test/smart-unfollow.test.mjs test/copy-and-intent.test.mjs test/worker-gateway.test.mjs",
     "test:app-navigation": "node --experimental-strip-types --test test/app-navigation.test.mjs",

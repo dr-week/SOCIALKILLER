@@ -85,7 +85,18 @@ export function useAdsWorkspace() {
     }
   }
 
-  function runSimulation() {
+  async function runSimulation() {
+    try {
+      const res = await fetch('/api/ads/qubo-allocate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ totalBudget: dailyBudget.value }),
+      })
+      if (res.ok) {
+        const data = await res.json()
+        if (data?.shifts) { simulation.value = data; return }
+      }
+    } catch { /* fallback to local QUBO + Bandit simulator */ }
     simulation.value = runQuboBanditSimulation(campaigns.value, dailyBudget.value)
   }
 
