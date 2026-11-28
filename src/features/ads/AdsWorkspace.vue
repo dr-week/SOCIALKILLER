@@ -5,12 +5,16 @@
         <h2>Ads &amp; Media Buying AI</h2>
         <p class="ads-muted">Micro-modular QUBO + Bandit optimizer with Paper-Trade HITL guardrails</p>
       </div>
-      <button type="button" class="ads-btn-primary" :disabled="loading" @click="syncAndAudit">
-        {{ loading ? 'Syncing...' : 'Sync & AI Audit' }}
-      </button>
+      <div class="ads-actions">
+        <button type="button" class="ads-btn-ghost" @click="runSimulation">Run QUBO + Bandit Simulation</button>
+        <button type="button" class="ads-btn-primary" :disabled="loading" @click="syncAndAudit">
+          {{ loading ? 'Syncing...' : 'Sync & AI Audit' }}
+        </button>
+      </div>
     </header>
 
-    <AdKpiRail :totals="totals" />
+    <AdKpiRail :totals="totals" :telemetry="telemetry" />
+    <AdSimulationPanel :simulation="simulation" />
 
     <AdCreativeMatrix
       :campaigns="campaigns"
@@ -21,6 +25,7 @@
 
     <AdRulesPanel
       :approvals="approvals"
+      :telemetry="telemetry"
       v-model:paperTrade="paperTrade"
       @execute="executeApproval"
     />
@@ -38,9 +43,10 @@ import { useAdsWorkspace } from './useAdsWorkspace'
 import AdKpiRail from './AdKpiRail.vue'
 import AdCreativeMatrix from './AdCreativeMatrix.vue'
 import AdRulesPanel from './AdRulesPanel.vue'
+import AdSimulationPanel from './AdSimulationPanel.vue'
 import './ads.scss'
 
-const { campaigns, approvals, auditReport, loading, paperTrade, selectedFramework, dailyBudget, frameworkPreview, totals, refresh, syncAndAudit, executeApproval } = useAdsWorkspace()
+const { campaigns, approvals, auditReport, simulation, telemetry, loading, paperTrade, selectedFramework, dailyBudget, frameworkPreview, totals, refresh, syncAndAudit, executeApproval, runSimulation } = useAdsWorkspace()
 
 onMounted(() => { refresh() })
 </script>

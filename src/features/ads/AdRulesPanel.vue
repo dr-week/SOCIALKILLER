@@ -18,11 +18,15 @@
         </div>
       </div>
     </div>
-    <p v-else class="ads-muted">No pending actions. Guardrails: ±15% max shift, &gt;2x hourly burn breaker.</p>
+    <p v-else class="ads-muted">
+      No pending actions. {{ telemetry?.guardrailLabel || 'Guardrails: ±15% max shift, >2x hourly burn breaker.' }}
+    </p>
   </section>
 </template>
 
 <script setup lang="ts">
-defineProps<{ approvals: any[]; paperTrade: boolean }>()
+import type { TelemetryStatus } from '../../domain/ads/ads-simulator'
+
+defineProps<{ approvals: any[]; paperTrade: boolean; telemetry?: TelemetryStatus }>()
 defineEmits(['update:paperTrade', 'execute'])
 </script>

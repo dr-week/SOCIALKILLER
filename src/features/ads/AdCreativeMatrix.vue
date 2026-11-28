@@ -9,6 +9,8 @@
           <option value="broad-first">Broad-First</option>
         </select>
         <input type="number" min="10" step="10" :value="dailyBudget" @input="$emit('update:dailyBudget', Number(($event.target as HTMLInputElement).value))" />
+        <button type="button" class="ads-btn-ghost" @click="download('json')">Export JSON</button>
+        <button type="button" class="ads-btn-ghost" @click="download('csv')">Export CSV</button>
       </div>
     </header>
     <p class="ads-muted">{{ frameworkPreview.summary }}</p>
@@ -34,13 +36,24 @@
 </template>
 
 <script setup lang="ts">
-import type { AdFrameworkBlueprint, AdFrameworkId } from '../../domain/ads/ad-frameworks'
+import { exportFrameworkJson, exportFrameworkCsv, type AdFrameworkBlueprint, type AdFrameworkId } from '../../domain/ads/ad-frameworks'
 
-defineProps<{
+const props = defineProps<{
   campaigns: any[]
   selectedFramework: AdFrameworkId
   dailyBudget: number
   frameworkPreview: AdFrameworkBlueprint
 }>()
 defineEmits(['update:selectedFramework', 'update:dailyBudget'])
+
+function download(fmt: 'json' | 'csv') {
+  const content = fmt === 'json' ? exportFrameworkJson(props.frameworkPreview, props.dailyBudget) : exportFrameworkCsv(props.frameworkPreview, props.dailyBudget)
+  const blob = new Blob([content], { type: fmt === 'json' ? 'application/json' : 'text/csv' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `${props.frameworkPreview.id}-blueprint.${fmt}`
+  a.click()
+  URL.revokeObjectURL(url)
+}
 </script>

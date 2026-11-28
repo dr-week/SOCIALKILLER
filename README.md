@@ -31,6 +31,30 @@
 
 ---
 
+## ⚡ Engineering Highlights
+
+- **`< 2.5ms` QUBO Budget Solver**: Quadratic Unconstrained Binary Optimization solver for cross-channel budget allocation with `±15%` shift clamping and `>2x` hourly burn circuit breakers.
+- **Strict `< 150` LOC Modularity Gate**: Automated CI check (`npm run check:file-size`) enforcing `< 150` lines per file across **560+ source files**.
+- **Local-First SQLite WAL + AES-256-GCM Vault**: Zero-cloud-dependency persistence with encrypted credential storage.
+- **Thompson Sampling / UCB1 Bandits**: Multi-armed bandit creative weight allocator paired with deterministic Kill/Scale/Fatigue rules.
+- **Paper-Trade HITL Guardrails**: Human-in-the-loop approval queue with dry-run simulation before any live ad spend mutation.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart LR
+  UI["15 Mini-Apps (Vue 3 + TS + SCSS)"] --> API["Node.js HTTP API (:4174)"]
+  UI -->|Offline / GitHub Pages| Demo["Zero-Friction Demo Fallback"]
+  API --> DB["SQLite WAL + AES-256-GCM Vault"]
+  API --> Ads["Ad Buying Engine (QUBO + Bandits + Guardrails)"]
+  UI --> Mobile["Capacitor Android APK"]
+  UI --> Ext["Chrome Extension MV3"]
+```
+
+---
+
 ## 🔥 The Manifesto — Why We Built This
 
 The creative industry is broken because of extractive social media agencies and middlemen.

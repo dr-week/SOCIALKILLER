@@ -47,3 +47,13 @@ export function generateAdFramework(frameworkId: AdFrameworkId, dailyBudget = 10
     ],
   }
 }
+
+export function exportFrameworkJson(blueprint: AdFrameworkBlueprint, dailyBudget: number): string {
+  return JSON.stringify({ ...blueprint, dailyBudget, adsets: blueprint.adsets.map((a) => ({ ...a, dailyBudget: Number((dailyBudget * a.budgetShare).toFixed(2)) })) }, null, 2)
+}
+
+export function exportFrameworkCsv(blueprint: AdFrameworkBlueprint, dailyBudget: number): string {
+  const header = 'Campaign,AdSet,BudgetShare,DailyBudget,Targeting,Creatives'
+  const rows = blueprint.adsets.map((a) => `"${blueprint.label}","${a.name}",${(a.budgetShare * 100).toFixed(0)}%,${(dailyBudget * a.budgetShare).toFixed(2)},"${a.targeting}",${a.creatives}`)
+  return [header, ...rows].join('\n')
+}
