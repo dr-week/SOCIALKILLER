@@ -6,6 +6,7 @@ import AppTopbar from './components/AppTopbar.vue'
 import BrandWorkspaceHeader from './components/BrandWorkspaceHeader.vue'
 import BrandProfileModal from './components/BrandProfileModal.vue'
 import AppWorkspaceContent from './features/app-shell/AppWorkspaceContent.vue'
+import AuthStorageBar from './components/AuthStorageBar.vue'
 import UiToastHost from './shared/ui/UiToastHost.vue'
 import { rankFuzzyItems } from './shared/search/fuzzy-search'
 import { appIdForView } from './features/app-shell/mini-app-routes'
@@ -56,6 +57,7 @@ function handleSearchSubmit(query: string) {
     <div v-if="isDemoMode" style="position:fixed;bottom:10px;right:12px;z-index:999;padding:4px 10px;border-radius:999px;font-size:11px;background:rgba(18,19,29,.88);color:#ffad68;border:1px solid rgba(255,173,104,.35);pointer-events:none">
       Demo Mode (Local Backend Offline)
     </div>
+    <AuthStorageBar />
     <AppSidebar
       v-model:activeView="activeView"
       v-model:menuOpen="menuOpen"
