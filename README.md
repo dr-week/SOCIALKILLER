@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/Hosts-Web%20%C2%B7%20Extension%20%C2%B7%20Android-12131d?style=for-the-badge&labelColor=090a11&color=ffad68" alt="Web, Extension & Android" />
 </p>
 
-[Manifesto](#-the-manifesto--why-we-built-this) · [Workspaces](#-13-mini-app-workspaces) · [Architecture](#-architecture--3-layer-visual-bot) · [Quick Start](#-quick-start) · [CLI & Visual Bot](#-cli--developer-tooling) · [Documentation](#-documentation--7-phase-roadmap)
+[Manifesto](#-the-manifesto--why-we-built-this) · [Workspaces](#-13-mini-app-workspaces) · [Architecture](#-architecture--3-layer-visual-bot) · [Quick Start](#-quick-start) · [Contributing](./CONTRIBUTING.md) · [License (MIT)](./LICENSE)
 
 </div>
 
