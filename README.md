@@ -83,6 +83,16 @@ flowchart LR
   - **Solver Latency**: `< 2.5ms` client/server QUBO budget allocation with `±15%` shift clamping and `>2x` hourly burn circuit breakers.
   - **Modularity**: 100% of source files strictly `< 150` LOC verified on every commit (`npm run check:file-size`).
   - **Multi-Target**: Single codebase ships to Web/GitHub Pages (with zero-error offline demo fallback), Capacitor Android APK, and Chrome Extension MV3.
+  - Full interview breakdown: [`docs/CASE_STUDY.md`](./docs/CASE_STUDY.md).
+
+---
+
+## 🎯 Built For / Target Roles
+
+- **Full-Stack / Platform**: Vue 3 + TypeScript + Node.js + SQLite WAL + 15-workspace modular shell (`< 150` LOC gate).
+- **AI / Optimization Systems**: `< 2.5ms` QUBO budget solver, Thompson Sampling / UCB1 bandits, and multi-provider AI router (`Ollama → Gemini → Offline`).
+- **MarTech / AdTech**: Meta & Google Ads connectors, SHA-256 CAPI webhooks, deterministic Kill/Scale/Fatigue rules, and Paper-Trade HITL guardrails.
+- **Cross-Platform**: Capacitor Android APK + Chrome Extension MV3 + Windows 1-click launcher.
 
 ---
 

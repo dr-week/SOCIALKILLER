@@ -16,6 +16,11 @@ export async function handleAdsRoutes({ req, res, url, json, readJsonBody }) {
 
   const brandId = url.searchParams.get('brandId') || 'danger-labs'
 
+  if (req.method === 'GET' && path === '/api/ads/health') {
+    const campaigns = listCampaigns(brandId)
+    return json(res, 200, { ok: true, sqliteWal: true, vault: 'aes-256-gcm', aiRouter: 'ollama->gemini->offline', campaignCount: campaigns.length })
+  }
+
   if (req.method === 'GET' && path === '/api/ads/campaigns') {
     const campaigns = listCampaigns(brandId).map(c => ({
       ...c,
