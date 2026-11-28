@@ -11,6 +11,7 @@
         <input type="number" min="10" step="10" :value="dailyBudget" @input="$emit('update:dailyBudget', Number(($event.target as HTMLInputElement).value))" />
         <button type="button" class="ads-btn-ghost" @click="download('json')">Export JSON</button>
         <button type="button" class="ads-btn-ghost" @click="download('csv')">Export CSV</button>
+        <button type="button" class="ads-btn-ghost" @click="download('csv')">Export to Sheets</button>
       </div>
     </header>
     <p class="ads-muted">{{ frameworkPreview.summary }}</p>

@@ -6,6 +6,9 @@
       <option value="browser-offline">Browser Offline</option>
       <option value="google-drive">Google Drive Sync</option>
     </select>
+    <button type="button" @click="syncDrive" style="background:transparent;color:#54d6ee;border:1px solid rgba(84,214,238,.35);border-radius:6px;padding:2px 8px;cursor:pointer;font-size:11px">
+      Drive Sync
+    </button>
     <span style="margin-left:auto;opacity:.8">{{ currentUser.name }}</span>
     <button v-if="currentUser.provider !== 'google'" type="button" @click="signInWithGoogle" style="background:#26293d;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px">
       Sign in with Google
@@ -24,6 +27,10 @@ const { storageTarget, currentUser, setStorageTarget, refreshAuthUser, signInWit
 
 function onTargetChange(e: Event) {
   setStorageTarget((e.target as HTMLSelectElement).value as StorageTarget)
+}
+
+async function syncDrive() {
+  try { await fetch('/api/storage/gdrive/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"direction":"backup"}' }) } catch { /* offline */ }
 }
 
 onMounted(() => { refreshAuthUser() })
