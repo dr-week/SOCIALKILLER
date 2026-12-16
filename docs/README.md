@@ -1,6 +1,6 @@
 # SOCIALKILLER Documentation
 
-**Updated:** 2026-11-19
+**Updated:** 2026-12-16
 
 Product, architecture, and operating guidance for **SOCIALKILLER**. The application is one local-first website with focused mini-app workspaces; the current feature inventory distinguishes available capabilities from prototypes and roadmap work.
 
@@ -13,6 +13,7 @@ Product, architecture, and operating guidance for **SOCIALKILLER**. The applicat
 - **[GitHub toolkit adoption plan](research/GITHUB_TOOLKIT_ADOPTION_PLAN.md)**: Vetted open-source GitHub repositories (`auto-animate`, `motion-v`, `reka-ui`, `vue-sonner`, `Fuse.js`, `rou3`, `valibot`, `fast-redact`, `p-queue`, `Playwright`, `axe-core`) mapped by phase.
 - **[Mini-app architecture](product/MINI_APP_ARCHITECTURE.md)**: Audited feature inventory, workspace grouping, routing, shared context, and roadmap status.
 - **[Product scope](product/PRODUCT_SCOPE.md)**: Current capabilities and non-goals.
+- **[Browser automation recipes](automations/README.md)**: Modular click-by-click browser recipes (Meta Business Suite composer, selectors, limits, verification).
 - **[UX guide](product/UX_GUIDE.md)**: Navigation, Animation architecture, Audience UI/UX, minimalist glassmorphism, symbolic icon status rules, and safety boundaries.
 - **[Architecture](ARCHITECTURE.md)**: System boundaries, local SQLite database, and port layout (`4174` backend / `5199` frontend).
 - **[Engineering architecture](engineering/ARCHITECTURE.md)**: Runtime, data flow, and module map.
