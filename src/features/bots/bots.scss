@@ -1,0 +1,33 @@
+.bots-workspace { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.85rem; height: 100%; font-size: 14px; }
+.bots-roster-bar { display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.25rem; }
+.bot-roster-card { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.8rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: inherit; cursor: pointer; transition: all 0.24s ease; white-space: nowrap; }
+.bot-roster-card.is-active { border-color: var(--bot-accent, #6366f1); background: rgba(99, 102, 241, 0.14); }
+.bot-roster-meta { display: flex; flex-direction: column; text-align: left; }
+.bot-roster-meta small, .bots-muted { font-size: 12px; opacity: 0.72; }
+.bot-avatar-ring { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: rgba(99,102,241,0.22); border: 2px solid var(--bot-accent, #6366f1); }
+.bot-avatar-ring.is-thinking, .bot-avatar-ring.is-working { animation: botPulse 1.2s infinite ease-in-out; }
+@keyframes botPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+.bots-shell { flex: 1; display: grid; grid-template-columns: 1fr; gap: 0.75rem; min-height: 0; }
+.bots-shell.has-artifact { grid-template-columns: 1.35fr 1fr; }
+.bots-main, .bots-artifact { display: flex; flex-direction: column; border-radius: 18px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); padding: 0.85rem; min-height: 0; }
+.bots-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding-bottom: 0.65rem; border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
+.bots-title-group, .bots-controls, .bot-hitl-actions { display: flex; align-items: center; gap: 0.5rem; }
+.bots-stream { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem; padding: 0.75rem 0; }
+.bots-starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.55rem; margin-top: 0.65rem; }
+.bot-starter-card { text-align: left; padding: 0.75rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: inherit; cursor: pointer; }
+.bot-msg { max-width: 82%; padding: 0.75rem 0.95rem; border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); }
+.bot-msg.is-user { align-self: flex-end; background: rgba(99,102,241,0.22); }
+.bot-msg-meta { font-size: 11px; opacity: 0.65; margin-bottom: 0.25rem; }
+.bot-msg-text { white-space: pre-wrap; line-height: 1.45; }
+.bot-tool-card { margin-top: 0.5rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); padding: 0.45rem 0.65rem; background: rgba(0,0,0,0.2); }
+.bot-tool-head { width: 100%; display: flex; justify-content: space-between; background: transparent; border: 0; color: inherit; cursor: pointer; font-size: 12px; }
+.bot-tool-body { margin-top: 0.45rem; font-size: 12px; }
+.bots-followups { display: flex; justify-content: flex-end; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.bot-pill, .bot-pill-btn { padding: 0.25rem 0.6rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04); color: inherit; font-size: 12px; cursor: pointer; }
+.bots-composer { display: flex; gap: 0.5rem; }
+.bots-composer input { flex: 1; padding: 0.6rem 0.9rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.22); color: inherit; }
+.bot-btn-primary { padding: 0.5rem 1rem; border-radius: 18px; border: 0; background: #6366f1; color: #fff; cursor: pointer; }
+.bot-btn-ghost { padding: 0.35rem 0.75rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.16); background: transparent; color: inherit; cursor: pointer; }
+.bots-artifact-body { flex: 1; overflow: auto; white-space: pre-wrap; font-size: 13px; margin-top: 0.65rem; }
+@media (max-width: 900px) { .bots-shell.has-artifact { grid-template-columns: 1fr; } }

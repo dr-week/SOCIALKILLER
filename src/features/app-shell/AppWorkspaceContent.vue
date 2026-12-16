@@ -15,6 +15,7 @@ const AndroidBuildStudioWorkspace = defineAsyncComponent(() => import('../androi
 const LeadsWorkspace = defineAsyncComponent(() => import('../leads/LeadsWorkspace.vue'))
 const AdsWorkspace = defineAsyncComponent(() => import('../ads/AdsWorkspace.vue'))
 const AiChatWorkspace = defineAsyncComponent(() => import('../ai-chat/AiChatWorkspace.vue'))
+const BotsWorkspace = defineAsyncComponent(() => import('../bots/BotsWorkspace.vue'))
 const SocialPublisher = defineAsyncComponent(() => import('../../components/SocialPublisher.vue'))
 const CommunityInbox = defineAsyncComponent(() => import('../../components/CommunityInbox.vue'))
 const CreativeHub = defineAsyncComponent(() => import('../../components/CreativeHub.vue'))
@@ -64,6 +65,7 @@ const {
     />
     <AdsWorkspace v-else-if="(activeView as string) === 'ads'" />
     <AiChatWorkspace v-else-if="(activeView as string) === 'ai-assistant'" />
+    <BotsWorkspace v-else-if="(activeView as string) === 'bots'" />
     <CreativeHub v-else-if="activeView === 'content-studio'" :brand-handle="activeBrand.name" :search-query="search" />
     <ScriptStudioWorkspace
       v-else-if="activeView === 'script-studio'" :brand="activeBrand"
