@@ -102,12 +102,8 @@ export function useMiniAppLauncher(emit: OpenApp, getSearchQuery: () => string =
     if (match) emit('open-app', match.view)
   }
 
-  function bentoCardClass(app: MiniApp, index: number, total: number) {
-    const featured = app.id === 'bots' || app.id === 'planner' || app.id === 'content-hub'
-    if (total === 1) return 'app-card--span-full'
-    if (total === 2) return index === 0 ? 'app-card--span-2' : ''
-    if (index === total - 1 && total % 3 === 1 && !featured) return 'app-card--span-full'
-    return featured ? 'app-card--span-2' : ''
+  function bentoCardClass() {
+    return ''
   }
 
   onBeforeUnmount(() => {

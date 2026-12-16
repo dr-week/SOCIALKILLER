@@ -1,8 +1,8 @@
 .app-launcher { width: 100%; max-width: 1280px; margin: 0 auto; overflow-x: clip; }
 .launcher-heading {
   position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 12px; overflow: visible; margin-bottom: 22px;
-  padding: 8px clamp(16px, 4vw, 32px) 10px; border: 0; background: transparent; box-shadow: none;
+  justify-content: center; gap: 16px; overflow: visible; margin-bottom: 24px;
+  padding: 8px 0 0; border: 0; background: transparent; box-shadow: none;
 }
 .launcher-hero-main { position: relative; z-index: 1; display: flex; width: 100%; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 .launcher-hero-top { position: absolute; top: 14px; left: 14px; z-index: 5; display: none; align-items: center; }

@@ -64,3 +64,9 @@
 ## 2026-12-16 15:04 UTC — Combined Pill & Hero Vertical Alignment Polish
 - Removed nested pill border/background on `TopbarBrandSwitcher` inside `HeroSearchBar.vue` so the search bar and workspace selector read as one unified glassmorphic command pill.
 - Tightened `.launcher-heading` padding and spacing in `mini-app-launcher.scss`.
+
+## 2026-12-16 15:18 UTC — Symmetric 3x3 Grid, Full-Width Command Bar, Dot Removal & Blue Typing Headline
+- Removed all `.app-status-dot` indicator dots and the `Workspaces` / `9 active` heading from `MiniAppLauncher.vue`.
+- Made all 9 workspace cards uniform 1-column size in a symmetric 3×3 grid (`useMiniAppLauncher.ts`).
+- Matched `HeroSearchBar.vue` width (`100%`) to the card grid and replaced the magnifying glass with `Command`.
+- Updated `HeroHeadlineRotator.vue` with blue gradient accent (`#38bdf8` → `#60a5fa` → `#818cf8`) and smooth ease-out typing clip-path reveal.

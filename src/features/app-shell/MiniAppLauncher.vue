@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, Clock3, ExternalLink, Layers, Menu } from 'lucide-vue-next'
+import { ArrowRight, Clock3, ExternalLink, Menu } from 'lucide-vue-next'
 import HeroHeadlineRotator from './HeroHeadlineRotator.vue'
 import HeroSearchBar from './HeroSearchBar.vue'
 import { useMiniAppLauncher } from './useMiniAppLauncher'
@@ -22,7 +22,7 @@ const emit = defineEmits<{
 }>()
 
 const {
-  activeAppId, appStyle, appUrl, availableApps, bentoCardClass,
+  activeAppId, appStyle, appUrl, availableApps,
   endPress, expandedDescription, focusApp, onCardFocusOut, onPointerEnter,
   onPointerLeave, roadmapGroups, startPress, submitSearch
 } = useMiniAppLauncher(emit, () => props.searchQuery || '')
@@ -50,24 +50,17 @@ const {
       </div>
     </header>
 
-    <section aria-labelledby="available-apps">
-      <div class="section-heading">
-        <h2 id="available-apps"><Layers :size="15" style="vertical-align: -2px; margin-right: 6px; color: var(--accent-primary);" />Workspaces</h2>
-        <span>{{ availableApps.length }} active</span>
-      </div>
-      <div v-stagger="'floatUp'" class="app-grid app-grid--bento">
+    <section aria-label="Workspaces">
+      <div v-stagger="'floatUp'" class="app-grid">
         <article
-          v-for="(app, idx) in availableApps"
+          v-for="app in availableApps"
           :key="app.id"
           class="app-card"
-          :class="[
-            bentoCardClass(app, idx, availableApps.length),
-            {
-              'app-card--description-open': expandedDescription === app.id,
-              'app-card--active': activeAppId === app.id,
-              'app-card--dimmed': activeAppId !== null && activeAppId !== app.id
-            }
-          ]"
+          :class="{
+            'app-card--description-open': expandedDescription === app.id,
+            'app-card--active': activeAppId === app.id,
+            'app-card--dimmed': activeAppId !== null && activeAppId !== app.id
+          }"
           :data-app="app.id"
           :style="appStyle(app)"
           @pointerenter="onPointerEnter($event, app.id)"
@@ -81,7 +74,6 @@ const {
           <span class="app-card-art" aria-hidden="true"></span>
           <button class="app-card-open" type="button" :aria-describedby="`app-description-${app.id}`" @click="emit('open-app', app.view)">
             <span class="app-icon"><component :is="app.icon" :size="20" /></span>
-            <span class="app-status-dot" :title="app.status" aria-hidden="true"></span>
             <strong>{{ app.label }}</strong>
             <span class="launch-link">Open workspace <ArrowRight :size="14" /></span>
           </button>

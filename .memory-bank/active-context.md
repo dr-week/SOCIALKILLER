@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Polished combined search + brand pill (`HeroSearchBar.vue`: removed nested pill border/background on `TopbarBrandSwitcher`, balanced padding/divider) and tightened `.launcher-heading` vertical alignment (`mini-app-launcher.scss`).
+- Symmetric 3×3 Home grid (uniform card sizes, removed `Workspaces` heading and all indicator dots), full-width `HeroSearchBar.vue` with `Command` icon aligned flush with cards, and blue ease-out typing reveal in `HeroHeadlineRotator.vue`.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { Search } from 'lucide-vue-next'
+import { Command } from 'lucide-vue-next'
 import TopbarBrandSwitcher from '../../components/TopbarBrandSwitcher.vue'
 import type { BrandProfile } from '../../types/brand'
 
@@ -33,7 +33,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
 
 <template>
   <form class="hero-search" role="search" @submit.prevent="emit('submit', props.modelValue)">
-    <Search :size="15" class="hero-search-icon" aria-hidden="true" />
+    <Command :size="15" class="hero-search-icon" aria-hidden="true" />
     <span class="hero-search-input-wrap">
       <span class="hero-search-sizer" aria-hidden="true">{{ props.modelValue || placeholder }}</span>
       <input
@@ -61,10 +61,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
 
 <style scoped>
 .hero-search {
-  display: inline-flex;
-  width: fit-content;
-  min-width: min(500px, 100%);
-  max-width: min(860px, 100%);
+  display: flex;
+  width: 100%;
+  max-width: 100%;
   min-height: 46px;
   align-items: center;
   gap: 10px;
