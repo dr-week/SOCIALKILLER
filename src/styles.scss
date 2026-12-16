@@ -20,7 +20,7 @@ body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--bg-app)
 button, input, select { font: inherit; }
 button { color: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-.app-shell { min-height: 100vh; color: var(--ink); transition: background 0.3s ease, color 0.3s ease; }
+.app-shell { min-height: 100vh; overflow-x: clip; color: var(--ink); transition: background 0.3s ease, color 0.3s ease; }
 .mobile-brand { display: none; }
 .brand-mark { display: block; width: 35px; height: 35px; flex: 0 0 auto; padding: 2px; border-radius: 12px; background: #272727; object-fit: contain; }
 .main-area { min-width: 0; min-height: 100vh; margin-left: 244px; transition: margin-left 300ms cubic-bezier(0.22, 1, 0.36, 1); }.app-shell--collapsed .main-area { margin-left: 68px; }.app-topbar-host { display: contents; }.topbar { position: sticky; z-index: 3; top: 0; display: flex; height: calc(60px + env(safe-area-inset-top)); align-items: center; justify-content: space-between; padding: env(safe-area-inset-top) clamp(24px, 4vw, 64px) 0; border-bottom: 1px solid var(--line); background: var(--surface); backdrop-filter: blur(16px); }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrowRight, Clock3, ExternalLink, Layers } from 'lucide-vue-next'
+import HeroHeadlineRotator from './HeroHeadlineRotator.vue'
 import { useMiniAppLauncher } from './useMiniAppLauncher'
 import { vStagger } from '../../shared/motion/items'
 import type { View } from '../../types'
@@ -17,7 +18,7 @@ const {
   <main class="app-launcher">
     <header class="launcher-heading">
       <div>
-        <h1>Kill the middleman. <span class="heading-highlight">Keep 100% of your craft.</span></h1>
+        <HeroHeadlineRotator />
       </div>
     </header>
 
@@ -25,7 +26,7 @@ const {
       <div class="section-heading"><h2 id="available-apps"><Layers :size="15" style="vertical-align: -2px; margin-right: 6px; color: var(--accent-primary);" />Workspaces</h2><span>{{ availableApps.length }} active</span></div>
       <div v-for="group in appGroups" :key="group.category" class="app-category">
         <h3>{{ group.category }}</h3>
-        <div v-stagger="'floatUp'" class="app-grid">
+        <div v-stagger="'floatUp'" class="app-grid" :class="`app-grid--count-${Math.min(group.items.length, 4)}`">
           <article
             v-for="app in group.items"
             :key="app.id"

@@ -21,3 +21,9 @@
 - Created `src/shared/theme/app-colors.ts` with `createAppColorTokens(baseHex)` (`base`, `iconWellBg`, `borderGlow`, `edgeBeam`, `edgeBeamHalo`, `cardBorderHover`, `cardShadowHover`, `activeGlow`) and exact 10-section `APP_COLORS`.
 - Wired `AppSidebar.vue`, `MiniAppNavigation.vue`, `app-sidebar.scss`, `useMiniAppLauncher.ts`, and `mini-app-launcher.scss` to consume `createAppColorTokens`.
 - Removed card `i` (`Info`) buttons and hero `Sparkles` icon in `MiniAppLauncher.vue`.
+
+## 2026-12-16 13:45 UTC — Workspaces Bento Grid, 1:1 Drawer Sync, Rotating Hero & Glow Unclipping
+- Synced `useMiniAppLauncher.ts` 1:1 with `SIDEBAR_GROUPS` (9 active sections; dynamic `X active` count).
+- Added gap-free responsive bento grid rules (`app-grid--count-1..4` + `grid-auto-flow: dense`) across desktop, tablet, and mobile.
+- Created `src/features/app-shell/HeroHeadlineRotator.vue` (6s vertical slide + crossfade across 6 headlines, fixed min-height, reduced-motion safe).
+- Feathered `.launcher-heading::after` with `mask-image` and lifted `--mini-app-workspace-art` to `.main-area` with `overflow-x: clip` on `.app-shell`.

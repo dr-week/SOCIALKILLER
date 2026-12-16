@@ -1,6 +1,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { APP_NAVIGATION, ROADMAP_APPS, groupAppsByCategory } from './mini-apps'
 import type { MiniApp } from './mini-apps'
+import { SIDEBAR_GROUPS, type SidebarNavItem } from './sidebar-groups'
 import { appHref } from './app-navigation'
 import { rankFuzzyItems } from '../../shared/search/fuzzy-search'
 import { createAppColorTokens } from '../../shared/theme/app-colors'
@@ -8,11 +9,31 @@ import type { View } from '../../types'
 
 type OpenApp = (event: 'open-app', view: View) => void
 
+function toWorkspaceApp(groupLabel: string, item: SidebarNavItem): MiniApp {
+  const meta = APP_NAVIGATION.find(
+    app => app.id === item.id || app.view === item.view || item.matchViews?.includes(app.view)
+  )
+  return {
+    id: item.id,
+    label: item.label,
+    category: groupLabel,
+    description: meta?.description ?? '✦ Active workspace',
+    view: item.view,
+    icon: item.icon,
+    accent: item.accent,
+    visual: meta?.visual ?? 'aurora',
+    background: meta?.background,
+    status: 'Available',
+  }
+}
+
 export function useMiniAppLauncher(emit: OpenApp, getSearchQuery: () => string = () => '') {
   const expandedDescription = ref<string | null>(null)
   const activeAppId = ref<string | null>(null)
   let pressTimer: ReturnType<typeof setTimeout> | null = null
-  const allAvailableApps = APP_NAVIGATION.filter(app => app.id !== 'home')
+  const allAvailableApps: MiniApp[] = SIDEBAR_GROUPS.flatMap(group =>
+    group.items.filter(item => item.id !== 'home').map(item => toWorkspaceApp(group.label, item))
+  )
   const fields = (app: Omit<MiniApp, 'view'>) => [app.label, app.category, app.description]
   const availableApps = computed(() => rankFuzzyItems(allAvailableApps, getSearchQuery(), fields))
   const appGroups = computed(() => groupAppsByCategory(availableApps.value))

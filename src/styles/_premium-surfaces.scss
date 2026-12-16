@@ -6,8 +6,8 @@
     var(--bg-app);
 }
 
-.app-shell .content-wrap { background-image: var(--mini-app-workspace-art, none); }
-.app-shell[data-active-visual='aurora'] { --mini-app-workspace-art: radial-gradient(ellipse at 88% 0%, color-mix(in srgb, var(--mini-app-context-accent) 7%, transparent), transparent 38%); }
+.app-shell .main-area { background-image: var(--mini-app-workspace-art, none); }
+.app-shell[data-active-visual='aurora'] { --mini-app-workspace-art: radial-gradient(ellipse at 86% 6%, color-mix(in srgb, var(--mini-app-context-accent) 8%, transparent), transparent 58%); }
 .app-shell[data-active-visual='orbit'] { --mini-app-workspace-art: radial-gradient(ellipse at 98% 5%, color-mix(in srgb, var(--mini-app-context-accent) 8%, transparent), transparent 32%); }
 .app-shell[data-active-visual='constellation'] { --mini-app-workspace-art: linear-gradient(150deg, transparent 47%, color-mix(in srgb, var(--mini-app-context-accent) 3%, transparent) 49%, transparent 52%); }
 .app-shell[data-active-visual='nebula'] { --mini-app-workspace-art: radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--mini-app-context-accent) 9%, transparent), transparent 32%), radial-gradient(ellipse at 2% 74%, color-mix(in srgb, var(--mini-app-context-accent) 4%, transparent), transparent 34%); }

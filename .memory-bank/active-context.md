@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Created `src/shared/theme/app-colors.ts` (`createAppColorTokens(baseHex)`) as single source of truth driving Sidebar icons, `--active-edge-beam` / `--active-edge-halo`, and Apps Hub card borders/glows; removed card `i` info buttons and hero Sparkles icon.
+- Refactored Workspaces dashboard (`useMiniAppLauncher.ts`, `MiniAppLauncher.vue`, `mini-app-launcher.scss`) to sync 1:1 with `SIDEBAR_GROUPS` (`9 active`), use a gap-free responsive bento grid, rotate 6 hero headlines every 6s (`HeroHeadlineRotator.vue`), and eliminate hero/ambient glow clipping.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items
