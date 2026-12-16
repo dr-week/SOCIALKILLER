@@ -2,6 +2,7 @@
 import { defineAsyncComponent } from 'vue'
 import type { AppController } from './useAppController'
 import MiniAppLauncher from './MiniAppLauncher.vue'
+import TabbedWorkspace from './TabbedWorkspace.vue'
 
 const AudienceAuditWorkspace = defineAsyncComponent(() => import('./AudienceAuditWorkspace.vue'))
 const ConnectionsWorkspace = defineAsyncComponent(() => import('./ConnectionsWorkspace.vue'))
@@ -65,7 +66,31 @@ const {
     />
     <AdsWorkspace v-else-if="(activeView as string) === 'ads'" />
     <AiChatWorkspace v-else-if="(activeView as string) === 'ai-assistant'" />
-    <BotsWorkspace v-else-if="(activeView as string) === 'bots'" />
+    <BotsWorkspace v-else-if="activeView === 'bots'" />
+    <TabbedWorkspace v-else-if="activeView === 'insights'" :tabs="[{ id: 'audit', label: 'Audience Audit' }, { id: 'scout', label: 'Profile Scout' }]">
+      <template #default="{ activeTab }">
+        <div v-if="activeTab === 'audit'" class="audience-workspace-root"><AudienceAuditWorkspace :controller="controller" /></div>
+        <ProfileScanner v-else />
+      </template>
+    </TabbedWorkspace>
+    <TabbedWorkspace v-else-if="activeView === 'content-hub'" :tabs="[{ id: 'content', label: 'Content' }, { id: 'scripts', label: 'Scripts' }]">
+      <template #default="{ activeTab }">
+        <CreativeHub v-if="activeTab === 'content'" :brand-handle="activeBrand.name" :search-query="search" />
+        <ScriptStudioWorkspace v-else :brand="activeBrand" :script="currentScript" :journey="currentJourney" :generating-script="generatingScript" :generating-journey="generatingJourney" @generate-script="generateScript" @generate-journey="generateJourney" />
+      </template>
+    </TabbedWorkspace>
+    <TabbedWorkspace v-else-if="activeView === 'brand-assets'" :tabs="[{ id: 'assets', label: 'Assets' }, { id: 'design', label: 'Design System' }]">
+      <template #default="{ activeTab }">
+        <AssetManagerWorkspace v-if="activeTab === 'assets'" />
+        <DesignSystemWorkspace v-else :theme="currentTheme" :accent="currentAccent" @set-theme="setTheme" @set-accent="setAccent" />
+      </template>
+    </TabbedWorkspace>
+    <TabbedWorkspace v-else-if="activeView === 'automations-hub'" :tabs="[{ id: 'workflows', label: 'Workflows' }, { id: 'studio', label: 'Automation Studio' }]">
+      <template #default="{ activeTab }">
+        <WorkflowStudioWorkspace v-if="activeTab === 'workflows'" :brand-id="activeBrand.id" :brand-name="activeBrand.name" />
+        <AutomationStudioWorkspace v-else :brand-id="activeBrand.id" :brand-name="activeBrand.name" />
+      </template>
+    </TabbedWorkspace>
     <CreativeHub v-else-if="activeView === 'content-studio'" :brand-handle="activeBrand.name" :search-query="search" />
     <ScriptStudioWorkspace
       v-else-if="activeView === 'script-studio'" :brand="activeBrand"

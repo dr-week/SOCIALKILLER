@@ -74,6 +74,16 @@ const {
       </div>
     </section>
 
+    <section class="labs-section" aria-label="Labs and Dev">
+      <div class="section-heading"><h2>Labs / Dev</h2><span>Developer tools</span></div>
+      <div class="roadmap-grid">
+        <button type="button" class="roadmap-card" style="--app-accent: #72d9a8; cursor: pointer; text-align: left;" @click="emit('open-app', 'android-studio')">
+          <div><strong>Android Build Studio</strong><p>JDK/SDK Check · APK &amp; AAB Builds</p></div>
+          <span>Open</span>
+        </button>
+      </div>
+    </section>
+
     <details class="roadmap">
       <summary><span><Clock3 :size="16" /> Planned mini-apps</span><small>Roadmap only · these workspaces are not available yet</small></summary>
       <div v-for="group in roadmapGroups" :key="group.category" class="roadmap-category">

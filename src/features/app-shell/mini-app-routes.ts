@@ -18,7 +18,11 @@ export const MINI_APP_ROUTES = {
   leads: 'leads',
   ads: 'ads',
   bots: 'bots',
-  'ai-assistant': 'ai-assistant'
+  'ai-assistant': 'ai-assistant',
+  insights: 'insights',
+  'content-hub': 'content-hub',
+  'brand-assets': 'brand-assets',
+  'automations-hub': 'automations-hub'
 } as const satisfies Record<string, View>
 
 const AUDIENCE_VIEWS: readonly string[] = [

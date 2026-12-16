@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Shell refactor complete (`Bots` in 2nd drawer slot between `Apps` and `Planner`, single `60px` header, Profile auth/storage panel, animated `244px <-> 68px` logo drawer toggle).
+- Sidebar reorganized into 4 categorized groups (`CORE`: Apps + Bots; `SOCIAL MEDIA`: Planner, Engage, Insights; `CREATIVE`: Content Studio, Brand & Assets; `GROWTH & OPS`: Automations, Leads & CRM, Ads & Media) with internal tabs, Labs/Dev in Apps, and Connections/Workspaces in Settings.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

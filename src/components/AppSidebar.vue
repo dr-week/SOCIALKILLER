@@ -80,6 +80,7 @@ function selectView(view: View) { emit('update:activeView', view); closeDrawer()
       @remove-account="emit('removeAccount', $event)" @refresh-current-account="emit('refreshCurrentAccount')"
       @clean-expired-cache="emit('cleanExpiredCache')" @export-database-backup="emit('exportDatabaseBackup')"
       @trigger-restore="emit('triggerRestore')" @reset-data="emit('resetData')"
+      @open-view="selectView($event)"
     />
 
     <div class="sidebar-bottom">

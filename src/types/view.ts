@@ -29,3 +29,7 @@ export type View =
   | 'ads'
   | 'bots'
   | 'ai-assistant'
+  | 'insights'
+  | 'content-hub'
+  | 'brand-assets'
+  | 'automations-hub'

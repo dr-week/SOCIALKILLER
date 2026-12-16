@@ -20,6 +20,7 @@ const emit = defineEmits<{
   (e: 'exportDatabaseBackup'): void
   (e: 'triggerRestore'): void
   (e: 'resetData'): void
+  (e: 'openView', view: 'connections' | 'workspaces'): void
 }>()
 
 const accentOptions: Array<{ value: AccentTheme; label: string; color: string }> = [
@@ -40,6 +41,11 @@ const accentOptions: Array<{ value: AccentTheme; label: string; color: string }>
       </button>
       <h2>Settings</h2>
     </header>
+
+    <div class="settings-section" style="display:flex;gap:6px;">
+      <button type="button" class="settings-back" @click="emit('openView', 'connections')">Connections</button>
+      <button type="button" class="settings-back" @click="emit('openView', 'workspaces')">Workspaces</button>
+    </div>
 
     <div class="settings-section">
       <label class="settings-label" for="sidebar-theme"><Palette :size="14" /> Theme</label>
