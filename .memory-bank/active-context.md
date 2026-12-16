@@ -1,8 +1,9 @@
 # Active Context
 
-Latest: Completed Bots Platform Phases 3–6 (`POST /api/bots/chat`, `handleAuthRoutes` mounted in `router.mjs`, HITL `BotApprovalCard.vue`, right-hand `BotBrowserViewport.vue` with human-handoff sign-in, separate redacted `logs/` & `crashes/` folders + SQLite tables, `pnpm security:check`, and `pnpm test:bots`).
+Latest: Shipped 4-Step Autonomous Content Engine (`/api/engine/*`, 4-Agent Script Engine v2 + `absurd-lowpoly-content-engine` `/v1` sidecar bridge, RSS/metrics Bandit→QUBO watchers, `9:16` `-14 LUFS` FFmpeg/ASS + Vision QC + R2 SigV4 uploader, 6-platform short-video dispatcher, Telegram 1-tap approval + `/stop` kill switch, `"DOCTOR"` keyword → 1 Private-Reply DM → Lead CRM responder, and `ContentEngineV2Panel.vue` with static GitHub Pages Demo Mode).
 
 ## Current Focus
+- Closed-loop Content Engine runs online (`/api/engine/run` + optional `ABSURD_ENGINE_URL` sidecar) and offline on static GitHub Pages (`engine-v2-client.ts`).
 - Bots chat works both online (`/api/bots/chat` → `Ollama → Gemini → tools`) and on static GitHub Pages (`WebLLM` / local `BYOK` Gemini key / `bot-offline-responder.ts`).
 - Google Sign-In works both online (`POST /api/auth/google/verify` HttpOnly cookie) and on static GitHub Pages, isolating sandboxes by `(userId, brandId)`.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
