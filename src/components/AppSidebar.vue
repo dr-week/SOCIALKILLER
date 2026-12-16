@@ -87,9 +87,8 @@ function onLogoToggle(e: MouseEvent) { animatePressRipple(e.currentTarget as HTM
 
     <div class="sidebar-bottom">
       <div class="sidebar-footer-row">
-        <button v-if="panelMode === 'nav' && (!collapsed || isMobile)" class="settings-toggle-btn" title="Open settings" @click="panelMode = 'settings'">
-          <Settings :size="14" />
-          <span>Settings</span>
+        <button v-if="panelMode === 'nav' && (!collapsed || isMobile)" class="settings-toggle-btn" title="Settings" aria-label="Settings" @click="panelMode = 'settings'">
+          <Settings :size="15" />
         </button>
 
         <button type="button" class="profile-card" title="Account &amp; Storage Profile" @click="panelMode = panelMode === 'profile' ? 'nav' : 'profile'">

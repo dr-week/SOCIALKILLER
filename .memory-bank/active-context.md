@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Expanded modular Zuari WAAPI motion layer (`vStagger`, `vMotion`, `workspace-fade` transitions, tactile `:active` scale) across `MiniAppLauncher.vue`, `TabbedWorkspace.vue`, `SidebarProfilePanel.vue`, `SidebarSettingsPanel.vue`, `CreateBotModal.vue`, and `AdKpiRail.vue`.
+- Polished official sidebar (`app-sidebar.scss`, `MiniAppNavigation.vue`, `AppSidebar.vue`) with animated glowing orange-coral-violet right border, unified frosted-glass icon wells, glassmorphic active pill, rabbit brand glow, and compact icon-only Settings footer so `Sign in / Storage` never wraps.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

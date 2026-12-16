@@ -13,3 +13,4 @@
 - `2026-12-16`: Integrated Zuari `@zuari/presets/animations` WAAPI motion layer (`src/shared/motion/`) across drawer toggles, popovers, and bot message cards.
 - `2026-12-16`: Made Bots workspace full-bleed edge-to-edge (`content-wrap--bleed`), added draggable `BotsDrawer` resize handle (`220–380px`), centered empty state, and docked `Demo Mode` pill in Bots topbar.
 - `2026-12-16`: Expanded modular Zuari WAAPI animations (`vStagger`, `workspace-fade`, `slideIn`, `popIn`) across app launcher, tabbed hubs, sidebar panels, modals, and Ads KPI rail.
+- `2026-12-16`: Polished official sidebar with animated orange-coral-violet glowing right border, unified glass icon wells, glassmorphic active pill, and compact Settings footer.
