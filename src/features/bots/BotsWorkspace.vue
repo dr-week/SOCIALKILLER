@@ -1,69 +1,83 @@
 <template>
-  <div class="bots-workspace">
-    <BotsRosterBar :bots="bots" :activeBotId="activeBotId" :status="status" @select="selectBot" />
+  <div class="bots-shell-layout">
+    <BotsDrawer
+      :open="drawerOpen"
+      :bots="bots"
+      :threads="threads"
+      :reports="reports"
+      :activeBotId="activeBotId"
+      :activeThreadId="activeThreadId"
+      @close="drawerOpen = false"
+      @newChat="newChat"
+      @openCreate="showCreateModal = true"
+      @selectBot="selectBot"
+      @selectThread="selectThread"
+      @openReport="openReport"
+    />
 
-    <div class="bots-shell" :class="{ 'has-artifact': artifactOpen }">
-      <section class="bots-main">
-        <header class="bots-header">
-          <div class="bots-title-group">
-            <span class="bot-avatar-ring" :class="`is-${status}`">{{ activeBot.name.slice(0, 2).toUpperCase() }}</span>
-            <div>
-              <h2>{{ activeBot.name }}</h2>
-              <small class="bots-muted">{{ activeBot.role }} · {{ status }}</small>
-            </div>
-          </div>
-          <div class="bots-controls">
-            <select v-model="mode" aria-label="Bot mode">
-              <option value="Fast">Fast</option>
-              <option value="Auto">Auto</option>
-              <option value="Deep">Deep</option>
-            </select>
-            <button type="button" class="bot-btn-ghost" @click="artifactOpen = !artifactOpen">{{ artifactOpen ? 'Hide Artifact' : 'Artifact' }}</button>
-            <button type="button" class="bot-btn-ghost" @click="clearChat">New Chat</button>
-          </div>
-        </header>
+    <section class="bots-canvas">
+      <header class="bots-topbar">
+        <div class="bots-topbar-left">
+          <button v-if="!drawerOpen" type="button" class="bots-icon-btn" aria-label="Open Bots Drawer" @click="drawerOpen = true">
+            <PanelLeftOpen :size="16" />
+          </button>
+          <span class="bot-color-dot" :style="{ background: BOT_COLOR_HEX[activeBot.color] }"></span>
+          <strong>{{ activeBot.name }}</strong>
+        </div>
+        <select v-model="mode" class="bots-mode-select" aria-label="Model mode">
+          <option value="Fast">Fast</option>
+          <option value="Auto">Auto</option>
+          <option value="Deep">Deep</option>
+        </select>
+      </header>
 
-        <div class="bots-stream">
+      <div class="bots-stream">
+        <div class="bots-stream-inner">
           <div v-if="!messages.length" class="bots-empty">
-            <h3>Start an automation with {{ activeBot.name }}</h3>
-            <div class="bots-starters">
-              <button v-for="s in activeBot.starters" :key="s" type="button" class="bot-starter-card" @click="send(s)">{{ s }}</button>
+            <h2>{{ activeBot.name }}</h2>
+            <p class="bots-muted">{{ activeBot.role }}</p>
+            <div class="bots-starter-pills">
+              <button v-for="s in activeBot.starters" :key="s" type="button" class="bots-pill-btn" @click="send(s)">{{ s }}</button>
             </div>
           </div>
 
           <div v-for="m in messages" :key="m.id" :class="['bot-msg', `is-${m.role}`]">
-            <div class="bot-msg-meta">{{ m.role === 'user' ? 'You' : `${activeBot.name} (${m.provider || 'ai'})` }}</div>
+            <div v-if="m.attachments?.length" class="bots-attachments" style="margin-bottom:4px;">
+              <span v-for="a in m.attachments" :key="a.id" class="bots-att-chip">{{ a.name }}</span>
+            </div>
             <div class="bot-msg-text">{{ m.text }}</div>
-            <BotToolCard v-if="m.tool" :tool="m.tool" @decide="decideTool(m, $event)" />
           </div>
         </div>
+      </div>
 
-        <div class="bots-followups">
-          <button v-for="pill in activeBot.followUps" :key="pill" type="button" class="bot-pill-btn" @click="send(pill)">{{ pill }}</button>
-        </div>
+      <BotComposer
+        v-model="input"
+        :attachments="attachments"
+        :isRecording="isRecording"
+        :loading="status === 'thinking'"
+        @send="send()"
+        @addFiles="addFiles"
+        @removeAttachment="removeAttachment"
+        @toggleRecording="toggleRecording"
+      />
+    </section>
 
-        <form class="bots-composer" @submit.prevent="send()">
-          <input v-model="input" type="text" placeholder="Delegate a task, workflow, or draft..." />
-          <button type="submit" class="bot-btn-primary" :disabled="!input.trim() || status === 'thinking'">Send</button>
-        </form>
-      </section>
-
-      <aside v-if="artifactOpen" class="bots-artifact">
-        <header class="bots-header">
-          <strong>Artifact Preview</strong>
-          <button type="button" class="bot-btn-ghost" @click="artifactOpen = false">Close</button>
-        </header>
-        <pre class="bots-artifact-body">{{ artifactContent || 'Generated drafts, tables, and plans appear here.' }}</pre>
-      </aside>
-    </div>
+    <CreateBotModal :open="showCreateModal" @close="showCreateModal = false" @create="createBot" />
   </div>
 </template>
 
 <script setup lang="ts">
+import { PanelLeftOpen } from 'lucide-vue-next'
+import { BOT_COLOR_HEX } from './bot-roster'
 import { useBotsWorkspace } from './useBotsWorkspace'
-import BotsRosterBar from './BotsRosterBar.vue'
-import BotToolCard from './BotToolCard.vue'
+import BotsDrawer from './BotsDrawer.vue'
+import BotComposer from './BotComposer.vue'
+import CreateBotModal from './CreateBotModal.vue'
 import './bots.scss'
 
-const { bots, activeBotId, activeBot, mode, status, input, messages, artifactOpen, artifactContent, selectBot, clearChat, decideTool, send } = useBotsWorkspace()
+const {
+  bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen,
+  showCreateModal, mode, status, input, attachments, isRecording, messages,
+  selectBot, newChat, selectThread, openReport, createBot, addFiles, removeAttachment, toggleRecording, send
+} = useBotsWorkspace()
 </script>

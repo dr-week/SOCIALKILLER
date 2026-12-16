@@ -1,62 +1,58 @@
-export type BotStatus = 'idle' | 'thinking' | 'working' | 'waiting' | 'blocked' | 'done'
+export type BotStatus = 'idle' | 'thinking' | 'working' | 'waiting' | 'done'
 export type BotMode = 'Fast' | 'Auto' | 'Deep'
+export type BotColorToken = 'amber' | 'coral' | 'violet' | 'cyan' | 'slate'
+export type BotIconKey = 'bot' | 'sparkles' | 'zap' | 'compass' | 'terminal'
+
+export const BOT_COLOR_HEX: Record<BotColorToken, string> = {
+  amber: '#f59e0b',
+  coral: '#ff7b88',
+  violet: '#b495ff',
+  cyan: '#54d6ee',
+  slate: '#94a3b8',
+}
 
 export interface BotProfile {
   id: string
   name: string
   role: string
-  accent: string
+  icon: BotIconKey
+  color: BotColorToken
   starters: string[]
-  followUps: string[]
 }
 
-export const BOT_ROSTER: BotProfile[] = [
-  {
-    id: 'task-automator',
-    name: 'Task Automator',
-    role: 'Workflows · Pre-Flight · Scheduling',
-    accent: '#6366f1',
-    starters: [
-      'Check Meta 29-day window & schedule queue',
-      'Run pre-flight guard on my next Instagram post',
-      'Draft a LinkedIn automation routine',
-    ],
-    followUps: ['Open Artifact', 'Run Pre-Flight Check', 'Queue for Approval'],
-  },
-  {
-    id: 'content-ops',
-    name: 'Content Ops',
-    role: 'danger.labs Voice · Hooks · 3–5 Hashtags',
-    accent: '#ed8fff',
-    starters: [
-      'Write a danger.labs Instagram hook + 5 hashtags',
-      'Draft a LinkedIn post ending with Follow @DANGER.LABS',
-      'Rewrite caption to remove meta/process lines',
-    ],
-    followUps: ['Validate 5 Hashtags', 'Copy Caption', 'Save to Artifact'],
-  },
-  {
-    id: 'ad-strategist',
-    name: 'Ad Strategist',
-    role: 'QUBO Budget · Bandits · Paper-Trade HITL',
-    accent: '#59ddb6',
-    starters: [
-      'Run QUBO cross-channel budget split ($100/day)',
-      'Audit 3-2-2 DCT campaign CPA & fatigue',
-      'Check intraday pacing & spend guardrails',
-    ],
-    followUps: ['Simulate QUBO Split', 'Check Guardrails', 'Export Blueprint'],
-  },
-  {
-    id: 'researcher',
-    name: 'Researcher',
-    role: 'Trends · Competitor Audit · Citations',
-    accent: '#54d6ee',
-    starters: [
-      'Summarize top viral hooks from agent-knowledge/',
-      'Compare Meta Business Suite vs LinkedIn limits',
-      'Build a 7-day content sprint table',
-    ],
-    followUps: ['Expand Table', 'Copy Summary', 'Pin to Artifact'],
-  },
+export interface ChatAttachment {
+  id: string
+  name: string
+  size: number
+}
+
+export interface BotMessage {
+  id: string
+  role: 'user' | 'assistant'
+  text: string
+  provider?: string
+  attachments?: ChatAttachment[]
+}
+
+export interface BotChatThread {
+  id: string
+  botId: string
+  title: string
+  updatedAt: string
+  messages: BotMessage[]
+}
+
+export interface BotReportItem {
+  id: string
+  botId: string
+  title: string
+  content: string
+  createdAt: string
+}
+
+export const DEFAULT_BOTS: BotProfile[] = [
+  { id: 'task-automator', name: 'Task Automator', role: 'Workflows · Pre-Flight', icon: 'zap', color: 'violet', starters: ['Check Meta 29-day schedule window', 'Run pre-flight guard on next post'] },
+  { id: 'content-ops', name: 'Content Ops', role: 'danger.labs Voice · Hooks', icon: 'sparkles', color: 'coral', starters: ['Write Instagram hook + 5 hashtags', 'Draft LinkedIn post with Follow @DANGER.LABS'] },
+  { id: 'ad-strategist', name: 'Ad Strategist', role: 'QUBO · Bandits · HITL', icon: 'compass', color: 'amber', starters: ['Run QUBO $100/day budget split', 'Audit 3-2-2 DCT CPA & fatigue'] },
+  { id: 'researcher', name: 'Researcher', role: 'Trends · Citations', icon: 'terminal', color: 'cyan', starters: ['Summarize top viral hooks', 'Compare Meta vs LinkedIn limits'] },
 ]

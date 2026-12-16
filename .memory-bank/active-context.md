@@ -1,8 +1,8 @@
 # Active Context
 
 ## Current Focus
-- Removed redundant `BrandWorkspaceHeader` sub-header (`Goa, India`, `Audience Audit`, `Brand Profile`) and moved the compact `TopbarBrandSwitcher` (`DA · Danger Labs ⌄` + popover) to the top-right header.
-- 4-group sidebar (`CORE`, `SOCIAL MEDIA`, `CREATIVE`, `GROWTH & OPS`) and zero-token `.memory-bank/` active.
+- Rebuilt `src/features/bots/` into a full-height two-pane ChatGPT/Grok/Gemini workspace (`BotsDrawer.vue` + `CreateBotModal.vue` + `BotComposer.vue` + `BotsWorkspace.vue`) with zero edits to the official app drawer.
+- Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items
 - Grok's 46-file `agent-knowledge` `.zip` pending upload into `agent-knowledge/`.
