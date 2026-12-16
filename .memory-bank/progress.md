@@ -109,3 +109,4 @@
 
 - 2026-12-16: Added `pnpm bot:smoke` (scripts/bot-smoke.mjs); Google sign-in failure hints (google-gis.ts, SidebarProfilePanel.vue), Pages workflow passes VITE_GOOGLE_CLIENT_ID.
 - 2026-12-16: Added plan:new, kanban:move, CI hybrid-sdlc-gates job, PR template.
+- 2026-12-16: Regenerated package-lock.json (Pages deploy fix); added lockfile:check in pre-commit + CI.

@@ -66,4 +66,5 @@ jobs:
       - run: npm run security:check
       - run: npm run test:backend
       - run: npm run test:auth
+      - run: npm run lockfile:check
       - run: npm run bot:smoke

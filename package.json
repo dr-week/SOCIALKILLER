@@ -74,7 +74,8 @@
     "android:run": "cap run android",
     "bot:smoke": "node scripts/bot-smoke.mjs",
     "plan:new": "node scripts/plan-new.mjs",
-    "kanban:move": "node scripts/kanban-move.mjs"
+    "kanban:move": "node scripts/kanban-move.mjs",
+    "lockfile:check": "node scripts/check-lockfile-sync.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.2",
