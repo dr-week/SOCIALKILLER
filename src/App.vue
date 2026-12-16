@@ -6,7 +6,6 @@ import AppTopbar from './components/AppTopbar.vue'
 import BrandWorkspaceHeader from './components/BrandWorkspaceHeader.vue'
 import BrandProfileModal from './components/BrandProfileModal.vue'
 import AppWorkspaceContent from './features/app-shell/AppWorkspaceContent.vue'
-import AuthStorageBar from './components/AuthStorageBar.vue'
 import UiToastHost from './shared/ui/UiToastHost.vue'
 import { rankFuzzyItems } from './shared/search/fuzzy-search'
 import { appIdForView } from './features/app-shell/mini-app-routes'
@@ -16,6 +15,11 @@ import { useDemoMode } from './domain/demo-mode'
 
 const { isDemoMode } = useDemoMode()
 const demoDismissed = ref(false)
+const sidebarCollapsed = ref(localStorage.getItem('socialkiller_sidebar_collapsed') === '1')
+function toggleSidebarCollapse() {
+  sidebarCollapsed.value = !sidebarCollapsed.value
+  try { localStorage.setItem('socialkiller_sidebar_collapsed', sidebarCollapsed.value ? '1' : '0') } catch {}
+}
 const controller = useAppController()
 const {
   activeView, menuOpen, search, fileInput, backupFileInput, currentTheme, setTheme, currentAccent, setAccent,
@@ -50,6 +54,7 @@ function handleSearchSubmit(query: string) {
   <TooltipProvider :delay-duration="220">
   <div
     class="app-shell"
+    :class="{ 'app-shell--collapsed': sidebarCollapsed }"
     :data-theme="currentTheme"
     :data-accent="currentAccent"
     :data-active-visual="activeMiniApp?.visual"
@@ -59,16 +64,17 @@ function handleSearchSubmit(query: string) {
       <span>Static Demo Mode (Backend Offline)</span>
       <button type="button" aria-label="Dismiss demo notice" @click="demoDismissed = true" style="background:none;border:none;color:inherit;cursor:pointer;padding:0 2px;font-size:13px;line-height:1">×</button>
     </div>
-    <AuthStorageBar />
     <AppSidebar
       v-model:activeView="activeView"
       v-model:menuOpen="menuOpen"
+      :collapsed="sidebarCollapsed"
       :current-account-username="currentAccountUsername"
       :followers-count="followers.length"
       :database-stats="databaseStats"
       :accounts="savedAccountsList"
       :current-theme="currentTheme"
       :current-accent="currentAccent"
+      @toggle-collapse="toggleSidebarCollapse"
       @switch-account="switchAccount"
       @remove-account="removeAccount"
       @refresh-current-account="refreshCurrentAccount"

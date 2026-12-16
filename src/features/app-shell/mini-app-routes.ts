@@ -15,7 +15,10 @@ export const MINI_APP_ROUTES = {
   'asset-manager': 'asset-manager',
   'android-builder': 'android-studio',
   automations: 'automation-studio',
-  leads: 'leads'
+  leads: 'leads',
+  ads: 'ads',
+  bots: 'bots',
+  'ai-assistant': 'ai-assistant'
 } as const satisfies Record<string, View>
 
 const AUDIENCE_VIEWS: readonly string[] = [

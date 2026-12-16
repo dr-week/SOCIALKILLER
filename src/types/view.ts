@@ -26,3 +26,6 @@ export type View =
   | 'social-publisher'
   | 'community-inbox'
   | 'leads'
+  | 'ads'
+  | 'bots'
+  | 'ai-assistant'
