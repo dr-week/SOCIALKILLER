@@ -1,0 +1,1065 @@
+Date & time (IST),Platform,Account,Type,ID,Title / hook,Status,File,Caption (LinkedIn),Scheduled by,Notes,Caption (Instagram)
+2026-12-15 16:00,Instagram,danger.labs,story,S01,Your best ideas come at 2 AM / 9 AM,posted,/workspace/ig-posts/stories/dec15-poll-story.png,,Social Keeper,,
+2026-12-15 18:00,Instagram,danger.labs,feed,P1,Brain thinking at night,scheduled,/workspace/ig-posts/dec13/Brain_thinking_at_night,,Social Keeper,,
+2026-12-15 21:00,Instagram,danger.labs,story,S02,New on the feed: brain at 2:14 AM,scheduled,/workspace/ig-posts/stories/week/S02.png,,Social Keeper,,
+2026-12-16 11:00,Instagram,danger.labs,story,S03,Founders explaining their startup at a wedding,scheduled,/workspace/ig-posts/stories/week/S03.png,,Social Keeper,,
+2026-12-16 12:30,LinkedIn,linkedin:naikdishant,feed,LI-47,Museum label: Panjim hotel bill,scheduled,/workspace/ig-posts/new-batch-dec16b/P01_placard.jpg,,Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-16 15:30,Instagram,danger.labs,reel,R01,POV: just a quick small change,scheduled,/workspace/ig-posts/reels/R01-pov-quick-change.mp4,,Social Keeper,6s,
+2026-12-16 18:00,Instagram,danger.labs,feed,P2,3D render at 2:47 AM,scheduled,/workspace/ig-posts/dec13/Person_working_on_3D_render,,Social Keeper,,
+2026-12-16 18:30,LinkedIn,linkedin:naikdishant,feed,LI-48,2026 Wrapped carousel (gym; 3 images),scheduled,/workspace/ig-posts/new-batch-dec16b/P05_slide1.jpg;P05_slide2.jpg;P05_slide3.jpg,,Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-16 21:00,Instagram,danger.labs,story,S04,New on the feed: 3D toaster,scheduled,/workspace/ig-posts/stories/week/S04.png,,Social Keeper,,
+2026-12-17 09:30,LinkedIn,linkedin:naikdishant,feed,LI-01,Bengaluru traffic ball (IND v SL),scheduled,/workspace/ig-posts/new-batch-dec16b/P04_traffic_ball.jpg,,Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-17 11:00,Instagram,danger.labs,story,S05,Hot take: quick small change,scheduled,/workspace/ig-posts/stories/week/S05.png,,Social Keeper,,
+2026-12-17 13:00,Instagram,danger.labs,feed,P04,Bengaluru traffic ball (IND v SL),scheduled,/workspace/ig-posts/new-batch-dec16b/P04_traffic_ball.jpg,,Social Keeper,IG only; scheduled in MBS,
+2026-12-17 18:00,Instagram,danger.labs,feed,P3,Elevator button,scheduled,/workspace/ig-posts/dec13/Elevator_button,,Social Keeper,,
+2026-12-17 18:00,LinkedIn,linkedin:naikdishant,text,LI-T01,I built a web framework that weighs less than 2.5KB gzipped.,scheduled,,"I built a web framework that weighs less than 2.5KB gzipped.
+
+It's called Zuari, and the core idea is simple:
+no virtual DOM.
+
+When state changes, the update goes straight to the exact node that changed.
+No second copy of the page in memory. No diffing the whole tree.
+
+The lesson I keep relearning:
+constraints make better design.
+
+A size budget forces you to ask, for every feature:
+does this earn its bytes?
+
+Most projects don't need a framework this small.
+But every project benefits from asking that question.
+
+For me, building Zuari was less about beating bigger frameworks
+and more about understanding what a framework really has to do.
+
+What's a constraint (size, time, budget) that made one of your projects better?
+
+#WebDevelopment #JavaScript #BuildInPublic #OpenSource",Social Keeper,LinkedIn personal; text-only,
+2026-12-17 21:00,Instagram,danger.labs,story,S06,New on the feed: which floor,scheduled,/workspace/ig-posts/stories/week/S06.png,,Social Keeper,,
+2026-12-18 09:30,LinkedIn,linkedin:naikdishant,feed,LI-02,Delhi air snack pack,scheduled,/workspace/ig-posts/new-batch-dec16b/P02_snackpack.jpg,,Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-18 11:00,Instagram,danger.labs,story,S07,Your 2026 Client Wrapped,scheduled,/workspace/ig-posts/stories/week/S07.png,,Social Keeper,,
+2026-12-18 13:00,Instagram,danger.labs,feed,P02,Delhi air snack pack,scheduled,/workspace/ig-posts/new-batch-dec16b/P02_snackpack.jpg,,Social Keeper,IG only; scheduled in MBS,
+2026-12-18 15:30,Instagram,danger.labs,reel,R02,Logo concept v1 to v47,scheduled,/workspace/ig-posts/reels/R02-before-after-snap.mp4,,Social Keeper,6s,
+2026-12-18 18:00,Instagram,danger.labs,feed,P4,Brands posting promo meme,scheduled,/workspace/ig-posts/dec13/Brands_posting_promotional_meme,,Social Keeper,,
+2026-12-18 18:00,LinkedIn,linkedin:naikdishant,text,LI-T02,"Every AI tool launch has the same headline: ""fully autonomous.""",scheduled,,"Every AI tool launch has the same headline: ""fully autonomous.""
+
+Then you read the fine print.
+""Human review recommended.""
+
+So the agent writes the code.
+Someone checks the code.
+The agent fixes what the check found.
+Someone checks the fix.
+
+Congratulations. You've automated the typing
+and kept the thinking.
+
+That's not a failure of AI. It's how good tools work.
+The problem is the word ""autonomous"" doing marketing it can't back up.
+
+At @DANGER.LABS, I'd rather promise ""less repetitive work""
+than ""no humans needed.""
+
+The best setup I've seen isn't human vs agent.
+It's an agent that does the boring part fast,
+and a human who knows what ""done"" looks like.
+
+What's the most ""fully autonomous"" tool you've had to babysit?
+
+#AI #Automation #AIAgents #FutureOfWork",Social Keeper,LinkedIn personal; text-only; @DANGER.LABS page mention,
+2026-12-18 21:00,Instagram,danger.labs,story,S08,New on the feed: promo posts,scheduled,/workspace/ig-posts/stories/week/S08.png,,Social Keeper,,
+2026-12-19 09:30,LinkedIn,linkedin:naikdishant,feed,LI-06,Your next hire might be an automation.,scheduled,/workspace/ig-posts/linkedin-drive/Automation Over Repetition.png,"Your next hire might be an automation.
+
+Before adding headcount for copy-paste tasks, map the workflow:
+what repeats, what follows rules, and what actually needs a human decision.
+Automate the first two, and people get their time back for the third.
+
+Which task in your team gets repeated the most every week?
+Follow @DANGER.LABS for more on automation, web and design.
+
+#BusinessAutomation #WorkflowAutomation #Productivity #SmallBusiness #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-19 11:00,Instagram,danger.labs,story,S09,2027 called. Handmade is back,scheduled,/workspace/ig-posts/stories/week/S09.png,,Social Keeper,,
+2026-12-19 13:00,Instagram,danger.labs,feed,P01,Museum placard hotel bill (SAF),scheduled,/workspace/ig-posts/new-batch-dec16b/P01_placard.jpg,,Social Keeper,IG only; scheduled in MBS,
+2026-12-19 18:00,Instagram,danger.labs,feed,P5,Emergency break glass,scheduled,/workspace/ig-posts/dec13/Emergency_break,,Social Keeper,,
+2026-12-19 18:00,LinkedIn,linkedin:naikdishant,text,LI-T03,"""Can you just make it pop?""",scheduled,,"""Can you just make it pop?""
+
+Every designer, developer and freelancer has heard this sentence.
+And every time, it means something slightly different.
+
+More contrast?
+Bigger heading?
+A brighter colour?
+Or ""I'm not sure what I want, but this isn't it yet""?
+
+The fix isn't guessing faster.
+It's asking one good follow-up question:
+""What should people notice first?""
+
+That turns a vague feeling into a clear goal.
+Once you know what should stand out,
+the design decisions get much easier.
+
+Clients aren't wrong for using fuzzy words.
+They see the result, not the layers behind it.
+Translating is part of the job.
+
+What's the vaguest piece of feedback you've ever had to decode?
+
+#FreelancerLife #DesignFeedback #ClientWork #UXDesign",Social Keeper,LinkedIn personal; text-only,
+2026-12-19 21:00,Instagram,danger.labs,story,S10,New on the feed: break glass,scheduled,/workspace/ig-posts/stories/week/S10.png,,Social Keeper,,
+2026-12-20 09:30,LinkedIn,linkedin:naikdishant,feed,LI-07,"Billions go into AI supercomputers. My prompt: ""make this email sound less angry.""",scheduled,/workspace/ig-posts/dec13/Thermal_printer_printing_receipt_83c1a411.png,"Billions go into AI supercomputers. My prompt: ""make this email sound less angry.""
+
+And honestly, that's fine.
+The biggest return from AI for most businesses isn't a moonshot. It's small, practical wins: faster replies, cleaner workflows, less manual work.
+Start with the boring tasks that eat your week.
+
+What's the most ordinary thing you use AI for?
+Follow @DANGER.LABS for more on AI, automation and design.
+
+#AITools #BusinessAutomation #Productivity #TechHumor #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-20 11:00,Instagram,danger.labs,story,S11,This or that: Sunday plan,scheduled,/workspace/ig-posts/stories/week/S11.png,,Social Keeper,,
+2026-12-20 13:00,Instagram,danger.labs,feed,SB-S03,Uttarayan countdown (uncles reserved rooftops),scheduled,/workspace/ig-posts/seasonal-batch/S03_countdown_kites.jpg,,Social Keeper,IG only; scheduled in MBS,
+2026-12-20 15:30,Instagram,danger.labs,reel,R03,Where did all your startup money go,scheduled,/workspace/ig-posts/reels/R03-where-did-the-money-go.mp4,,Social Keeper,6s,
+2026-12-20 18:00,Instagram,danger.labs,feed,P6,Thermal printer AI receipt,scheduled,/workspace/ig-posts/dec13/Thermal_printer,,Social Keeper,,
+2026-12-20 21:00,Instagram,danger.labs,story,S12,New on the feed: AI receipt,scheduled,/workspace/ig-posts/stories/week/S12.png,,Social Keeper,,
+2026-12-21 09:30,LinkedIn,linkedin:naikdishant,feed,LI-03,Baraat crossing sign,scheduled,/workspace/ig-posts/new-batch-dec16b/P07_baraat_sign.jpg,,Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-21 11:00,Instagram,danger.labs,story,S13,Backup check Monday,scheduled,/workspace/ig-posts/stories/week/S13.png,,Social Keeper,,
+2026-12-21 13:00,Instagram,danger.labs,feed,P07,Baraat crossing sign,scheduled,/workspace/ig-posts/new-batch-dec16b/P07_baraat_sign.jpg,,Social Keeper,IG only; scheduled in MBS,
+2026-12-21 18:00,Instagram,danger.labs,feed,P7,Film strip 2026,scheduled,/workspace/ig-posts/dec13/Film_strip,,Social Keeper,,
+2026-12-21 21:00,Instagram,danger.labs,story,S14,New on the feed: 2026 in two frames,scheduled,/workspace/ig-posts/stories/week/S14.png,,Social Keeper,,
+2026-12-22 09:30,LinkedIn,linkedin:naikdishant,feed,LI-04,Freebuff AI tools referral post,scheduled,,,Social Keeper,LinkedIn personal; text + link preview,
+2026-12-22 13:00,Instagram,danger.labs,feed,P02,Cricket: 276/3 then 7 for 64 (carousel),scheduled,/workspace/ig-posts/new-batch-dec16/P02_slide1.jpg;P02_slide2.jpg,,Social Keeper,IG only,
+2026-12-22 15:30,Instagram,danger.labs,reel,R04,AI won't replace every designer. These 6 survive,scheduled,/workspace/ig-posts/reels/R04-designers-who-survive-ai.mp4,,Social Keeper,12s; scheduled in MBS (IG only),
+2026-12-22 18:00,Instagram,danger.labs + FB Danger.lab,reel,EXT,Corporate meetings!,scheduled,,,not Social Keeper,pre-existing,
+2026-12-23 09:30,LinkedIn,linkedin:naikdishant,feed,LI-05,Planet Shaadi documentary (Indian father),scheduled,/workspace/ig-posts/new-batch-dec16b/P03_documentary.jpg,,Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-23 13:00,Instagram,danger.labs,feed,P01,Office chai break,deleted,/workspace/ig-posts/new-batch-dec16/P01.jpg,,Social Keeper,IG only,
+2026-12-23 13:00,Instagram,danger.labs,feed,NB-P03,Planet Shaadi documentary (Indian father),scheduled,/workspace/ig-posts/new-batch-dec16b/P03_documentary.jpg,,Social Keeper,IG only; scheduled in MBS,
+2026-12-23 18:00,Instagram,danger.labs + FB Danger.lab,reel,EXT,Hope your agency can do AI editing!,scheduled,,,not Social Keeper,pre-existing,
+2026-12-24 09:30,LinkedIn,linkedin:naikdishant,feed,LI-08,Stop planning. Execute now.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (6).jpeg,"Stop planning. Execute now.
+
+Planning feels like progress, but a rough version in front of real users teaches more than another week of slides.
+Ship small, watch what happens, and improve from there.
+
+What's one project you've been planning longer than building?
+Follow @DANGER.LABS for more on building, automation and design.
+
+#BuildInPublic #Execution #Startups #ProductDesign #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-24 13:00,Instagram,danger.labs,feed,P03,Year in Search: Gold rate today,scheduled,/workspace/ig-posts/new-batch-dec16/P03.jpg,,Social Keeper,IG only,
+2026-12-24 15:30,Instagram,danger.labs,reel,FUN01,Goa's new chai (ketchup chai loop),scheduled,/workspace/ig-posts/reels/fun/FUN01-ketchup-chai.mp4,,Social Keeper,IG only; self-made SFX,
+2026-12-24 18:00,Instagram,danger.labs + FB Danger.lab,reel,EXT,On boarding clients is not easy!,scheduled,,,not Social Keeper,pre-existing,
+2026-12-25 09:30,LinkedIn,linkedin:naikdishant,feed,LI-09,"Me: ""I'll sleep early tonight.""",scheduled,/workspace/ig-posts/dec13/Person_working_on_3D_render_2336a4c4.png,"Me: ""I'll sleep early tonight.""
+Me at 2:47 AM: making a 3D toaster render look like a movie trailer.
+
+Designers know the trap: one more light, one more material, one more render.
+The craft is real, but knowing when it's ""done enough"" is a skill too.
+
+What's the detail you've lost sleep over?
+Follow @DANGER.LABS for more design and studio humour.
+
+#3DDesign #DesignerLife #Rendering #CreativeProcess #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-25 13:00,Instagram,danger.labs,feed,P04,9 AM metro,deleted,/workspace/ig-posts/new-batch-dec16/P04.jpg,,Social Keeper,IG only,
+2026-12-25 18:00,Instagram,danger.labs + FB Danger.lab,reel,EXT,Everything is a gym session!,scheduled,,,not Social Keeper,pre-existing,
+2026-12-26 09:30,LinkedIn,linkedin:naikdishant,feed,LI-10,Your customer has been waiting for 4 hours.,scheduled,/workspace/ig-posts/linkedin-drive/Danger Labs_ Stop Keeping Customers Waiting.png,"Your customer has been waiting for 4 hours.
+
+Enquiries don't wait for you to become available.
+An instant auto-reply, a routed lead and a scheduled follow-up keep the conversation alive until a person can step in.
+Speed of response is part of the customer experience.
+
+How fast does your business usually reply to a new enquiry?
+Follow @DANGER.LABS for more on automation and customer experience.
+
+#CustomerExperience #LeadManagement #BusinessAutomation #SmallBusiness #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-26 13:00,Instagram,danger.labs,feed,P05,UPI 24.72 billion,scheduled,/workspace/ig-posts/new-batch-dec16/P05.jpg,,Social Keeper,IG only,
+2026-12-26 18:00,Instagram,danger.labs + FB Danger.lab,reel,EXT,Everything is a philosophy lesson!,scheduled,,,not Social Keeper,pre-existing,
+2026-12-27 09:30,LinkedIn,linkedin:naikdishant,feed,LI-11,Spending three hours on aggressive edits instead of setting up a softbox.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (17).jpeg,"Spending three hours on aggressive edits instead of setting up a softbox.
+
+""Fix it in post"" is the most expensive sentence in production.
+Getting the light, framing and setup right at the start saves hours later, in photo, video and web builds alike.
+
+What's your team's version of ""we'll fix it later""?
+Follow @DANGER.LABS for more on design and production.
+
+#PostProduction #Photography #DesignProcess #ContentCreation #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-27 13:00,Instagram,danger.labs,feed,P06,Mummy calling: Khana khaya?,deleted,/workspace/ig-posts/new-batch-dec16/P06.jpg,,Social Keeper,IG only,
+2026-12-27 13:00,Instagram,danger.labs,feed,NB-P05,2026 Wrapped gym edition (carousel),scheduled,/workspace/ig-posts/new-batch-dec16b/P05_slide1.jpg;P05_slide2.jpg;P05_slide3.jpg,,Social Keeper,IG only; scheduled in MBS,
+2026-12-27 18:00,Instagram,danger.labs + FB Danger.lab,reel,EXT,Elevate!,scheduled,,,not Social Keeper,pre-existing,
+2026-12-28 09:30,LinkedIn,linkedin:naikdishant,feed,LI-12,"Brands posting ""BUY NOW 20% OFF"" for the 47th time, wondering why nobody cares.",scheduled,/workspace/ig-posts/dec13/Brands_posting_promotional_meme_684c3796.png,"Brands posting ""BUY NOW 20% OFF"" for the 47th time, wondering why nobody cares.
+
+People share stories, behind-the-scenes and useful takes, not the same discount banner again.
+Show the process, the people and the problem you solve, and the offer lands better when it comes.
+
+What kind of brand content do you actually stop scrolling for?
+Follow @DANGER.LABS for more on content, design and marketing.
+
+#ContentMarketing #SocialMediaMarketing #BrandBuilding #DigitalMarketing #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-28 13:00,Instagram,danger.labs,feed,P07,67 meme,deleted,/workspace/ig-posts/new-batch-dec16/P07.jpg,,Social Keeper,IG only,
+2026-12-28 13:00,Instagram,danger.labs,feed,NB-P06,LOST: 2026 notice,scheduled,/workspace/ig-posts/new-batch-dec16b/P06_lost_notice.jpg,,Social Keeper,IG only; scheduled in MBS,
+2026-12-28 18:00,Instagram,danger.labs + FB Danger.lab,reel,EXT,So called group project!,scheduled,,,not Social Keeper,pre-existing,
+2026-12-29 09:30,LinkedIn,linkedin:naikdishant,feed,LI-13,I just spent 8 hours building a custom script to save myself 5 minutes of actual work.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (18).jpeg,"I just spent 8 hours building a custom script to save myself 5 minutes of actual work.
+
+We've all been there.
+Automation pays off when the task repeats often enough, so estimate the time saved before you build.
+Sometimes the smartest optimisation is knowing what not to automate.
+
+What's the most over-engineered solution you've built?
+Follow @DANGER.LABS for more on automation and workflows.
+
+#Automation #WorkflowOptimization #Developers #Productivity #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-29 18:00,Instagram,danger.labs + FB Danger.lab,reel,EXT,Car stage 1 mods!,scheduled,,,not Social Keeper,pre-existing,
+2026-12-30 09:30,LinkedIn,linkedin:naikdishant,feed,LI-14,Welcome to the Museum of Weird Websites.,scheduled,/workspace/ig-posts/linkedin-drive/Museum of Weird Websites.png,"Welcome to the Museum of Weird Websites.
+
+Auto-playing everything, tiny text, hidden navigation, pop-ups on pop-ups.
+A website should be easy to use on the first visit, especially on a phone.
+Good design is mostly removing friction.
+
+What's the worst website experience you've had recently?
+Follow @DANGER.LABS for more on web design and user experience.
+
+#WebDesign #UXDesign #WebsiteDesign #UIDesign #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-30 13:00,Instagram,danger.labs,feed,SB-S01,Out-of-office auto-reply card,scheduled,/workspace/ig-posts/seasonal-batch/S01_autoreply.jpg,,Social Keeper,IG only; scheduled in MBS,
+2026-12-30 18:00,Instagram,danger.labs + FB Danger.lab,reel,EXT,Traditional communication system!,scheduled,,,not Social Keeper,pre-existing,
+2026-12-31 09:30,LinkedIn,linkedin:naikdishant,feed,LI-15,Which floor are you pressing today?,scheduled,/workspace/ig-posts/dec13/Elevator_button_starting_new_idea_c9734378.png,"Which floor are you pressing today?
+1. Overthink
+2. Drink coffee
+3. Start new idea
+4. Finish old one
+
+Starting something new is exciting. Finishing is where the value is.
+Most of us have a few half-built projects waiting on floor 4.
+
+Which floor is your team on right now?
+Follow @DANGER.LABS for more studio humour and builder lessons.
+
+#Productivity #BuildInPublic #FounderLife #WorkHumor #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-31 18:00,Instagram,danger.labs + FB Danger.lab,reel,EXT,Old Menu problem!,scheduled,,,not Social Keeper,pre-existing,
+2027-01-01 09:30,LinkedIn,linkedin:naikdishant,feed,LI-16,"""Good enough"" shipped today beats ""perfect"" shipped next year.",scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (7).jpeg,"""Good enough"" shipped today beats ""perfect"" shipped next year.
+
+Perfectionism often hides fear of feedback.
+Real feedback only comes once something is live, and that's what makes the next version better.
+
+Have you ever delayed a launch trying to make it perfect?
+Follow @DANGER.LABS for more on shipping and product design.
+
+#Perfectionism #ShipIt #ProductDevelopment #Startups #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-01 ?,Instagram,danger.labs + FB Danger.lab,reel,EXT,No reviews online!,scheduled,,,not Social Keeper,pre-existing; time not seen,
+2027-01-02 09:30,LinkedIn,linkedin:naikdishant,feed,LI-17,We found your customer. They couldn't find you.,scheduled,/workspace/ig-posts/linkedin-drive/Lost & Found_ Get Discovered Locally.png,"We found your customer. They couldn't find you.
+
+People search for businesses like yours every day.
+If your Google listing, website and contact details are incomplete, they find a competitor instead.
+Local discovery starts with being easy to find.
+
+When did you last search for your own business online?
+Follow @DANGER.LABS for more on local SEO, web and design.
+
+#LocalSEO #GoogleBusinessProfile #SmallBusiness #OnlinePresence #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-03 09:30,LinkedIn,linkedin:naikdishant,feed,LI-18,My brain at 1:00 PM: silence.,scheduled,/workspace/ig-posts/dec13/Brain_thinking_at_night_graphic_cf189509.png,"My brain at 1:00 PM: silence.
+My brain at 2:14 AM: what if we redesign everything from scratch?
+
+Every designer, developer and founder knows this switch.
+The trick is writing the idea down, then judging it in daylight before rebuilding everything.
+
+When do your best ideas show up?
+Follow @DANGER.LABS for more creative studio humour.
+
+#DesignerLife #DeveloperLife #CreativeProcess #FounderLife #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-03 13:00,Instagram,danger.labs,feed,SB-S02,January 2027 trailer + spoilers (carousel),scheduled,/workspace/ig-posts/seasonal-batch/S02_slide1_trailer.jpg;S02_slide2_spoilers.jpg;S02_slide3_twist.jpg,,Social Keeper,IG only; scheduled in MBS,
+2027-01-04 09:30,LinkedIn,linkedin:naikdishant,feed,LI-19,"Stop calling your basic feature a ""revolution.""",scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (22).jpeg,"Stop calling your basic feature a ""revolution.""
+
+Buzzwords fade fast. Clear explanations last.
+Tell people exactly what it does, who it's for and what changes for them.
+Plain language is a competitive advantage.
+
+What's a buzzword you'd happily retire?
+Follow @DANGER.LABS for more on marketing and design.
+
+#Marketing #Copywriting #BrandMessaging #ClearCommunication #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-05 09:30,LinkedIn,linkedin:naikdishant,feed,LI-20,Open for business. Invisible online.,scheduled,"/workspace/ig-posts/linkedin-drive/Invisible Online, Open for Business (1).png","Open for business. Invisible online.
+
+A great product doesn't help if people can't find it.
+A clear website, consistent profiles and a simple way to get in touch turn interest into enquiries.
+Visibility is part of the business, not an afterthought.
+
+Is your business easy to find online today?
+Follow @DANGER.LABS for more on web presence and design.
+
+#OnlinePresence #SmallBusiness #WebDesign #DigitalMarketing #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-05 13:00,Instagram,danger.labs,feed,SB-S05,CES Lunch Box Pro keynote parody,scheduled,/workspace/ig-posts/seasonal-batch/S05_ces_tiffin.jpg,,Social Keeper,IG only; scheduled in MBS,
+2027-01-06 09:30,LinkedIn,linkedin:naikdishant,feed,LI-21,Constant pings steal 40% of your cognitive energy.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (12).jpeg,"Constant pings steal 40% of your cognitive energy.
+
+Deep work needs quiet.
+Batching notifications, blocking focus time and automating routine updates protect the hours where real work happens.
+
+How do you protect your focus during the workday?
+Follow @DANGER.LABS for more on focus, automation and productivity.
+
+#DeepWork #Focus #Productivity #DigitalWellbeing #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-07 09:30,LinkedIn,linkedin:naikdishant,feed,LI-22,Your food got dressed up. Your menu didn't.,scheduled,/workspace/ig-posts/linkedin-drive/Menu Makeover_ Before and After.png,"Your food got dressed up. Your menu didn't.
+
+A menu is a sales tool, not just a list.
+Clear layout, readable type, good photos and a logical order help customers decide faster and order more confidently.
+
+Does your menu do your food justice?
+Follow @DANGER.LABS for more on design for local businesses.
+
+#MenuDesign #RestaurantMarketing #GraphicDesign #SmallBusiness #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-07 15:30,Instagram,danger.labs,story,DB01-F1,DANGER BRIEF #01 cover,scheduled,/workspace/ig-posts/stories/brief-series/week01/DB01_F1_cover.png,,Social Keeper,,
+2027-01-07 15:31,Instagram,danger.labs,story,DB01-F2,Brief: Tadka & Chill,scheduled,/workspace/ig-posts/stories/brief-series/week01/DB01_F2_brief01.png,,Social Keeper,,
+2027-01-07 15:32,Instagram,danger.labs,story,DB01-F3,Brief: Rep & Regret,scheduled,/workspace/ig-posts/stories/brief-series/week01/DB01_F3_brief02.png,,Social Keeper,,
+2027-01-07 15:33,Instagram,danger.labs,story,DB01-F4,Brief: Snooze Technologies,scheduled,/workspace/ig-posts/stories/brief-series/week01/DB01_F4_brief03.png,,Social Keeper,,
+2027-01-07 15:34,Instagram,danger.labs,story,DB01-F5,Pick one. Make it yours,scheduled,/workspace/ig-posts/stories/brief-series/week01/DB01_F5_close.png,,Social Keeper,,
+2027-01-08 09:30,LinkedIn,linkedin:naikdishant,feed,LI-23,2026: AI builds supercomputers.,scheduled,/workspace/ig-posts/dec13/Film_strip_on_lightbox_34dcdfc2.png,"2026: AI builds supercomputers.
+Also 2026: backing up data on 1920s film.
+
+Tech keeps moving forward, and old formats keep coming back.
+In design, film and storage, the retro look often makes something more memorable.
+
+Are you team retro or team cutting-edge?
+Follow @DANGER.LABS for more design, film and tech takes.
+
+#FilmAesthetic #DesignTrends #TechTrends #GraphicDesign #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-09 09:30,LinkedIn,linkedin:naikdishant,feed,LI-24,Team brainstorming: where great ideas go...,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (19).jpeg,"Team brainstorming: where great ideas go...
+
+Too often, good ideas get lost between the meeting and the follow-up.
+Capture every idea in one place, assign an owner and set a next step, and brainstorming turns into output.
+
+How does your team track ideas after a brainstorm?
+Follow @DANGER.LABS for more on teamwork, automation and design.
+
+#Brainstorming #Teamwork #Collaboration #Productivity #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-09 13:00,Instagram,danger.labs,feed,SB-S04,Resolution tracker prediction,scheduled,/workspace/ig-posts/seasonal-batch/S04_resolution_tracker.jpg,,Social Keeper,IG only; scheduled in MBS,
+2027-01-10 09:30,LinkedIn,linkedin:naikdishant,feed,LI-25,Marketing budget spent. Customer not located.,scheduled,/workspace/ig-posts/linkedin-drive/Marketing Budget Under Investigation.png,"Marketing budget spent. Customer not located.
+
+Spending more doesn't fix unclear targeting or a weak landing page.
+Track where each lead comes from, and make sure the page they land on answers their question.
+
+Do you know which part of your marketing actually brings customers?
+Follow @DANGER.LABS for more on marketing, web and automation.
+
+#MarketingROI #DigitalMarketing #LeadGeneration #SmallBusiness #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-11 09:30,LinkedIn,linkedin:naikdishant,feed,LI-26,The art of deep focus.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (13).jpeg,"The art of deep focus.
+
+Stop multitasking and burning out.
+Start doing work that actually moves the needle, in half the time.
+One task, one block of time, fewer interruptions.
+
+What's the one task that moves your business forward most?
+Follow @DANGER.LABS for more on focus and productivity.
+
+#DeepFocus #Productivity #TimeManagement #WorkSmarter #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-12 09:30,LinkedIn,linkedin:naikdishant,feed,LI-27,Your customers shouldn't have to solve a puzzle to buy from you.,scheduled,"/workspace/ig-posts/linkedin-drive/Escape the Maze, Buy Now.png","Your customers shouldn't have to solve a puzzle to buy from you.
+
+Every extra click, confusing menu or hidden button is a chance to lose a sale.
+A clear path from landing page to checkout is one of the highest-return design fixes.
+
+How many clicks does it take to buy from your website?
+Follow @DANGER.LABS for more on web design and conversion.
+
+#UXDesign #ConversionRate #WebDesign #Ecommerce #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-13 09:30,LinkedIn,linkedin:naikdishant,feed,LI-28,You aren't competing for clicks. You're competing for seconds of their life.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (4).jpeg,"You aren't competing for clicks. You're competing for seconds of their life.
+
+The first screen, the first line and the first frame decide whether someone stays.
+Design for clarity first, then for style.
+
+What makes you stop scrolling on a post or a website?
+Follow @DANGER.LABS for more on design and attention.
+
+#AttentionEconomy #DesignThinking #ContentStrategy #UXDesign #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-14 09:30,LinkedIn,linkedin:naikdishant,feed,LI-29,In case of emergency: break glass.,scheduled,/workspace/ig-posts/dec13/Emergency_break.png,"In case of emergency: break glass.
+
+Every creative needs a CTRL + Z, and every system needs a way back.
+Version history, backups and staging environments are the unglamorous tools that save projects.
+
+What's your emergency fix when something breaks?
+Follow @DANGER.LABS for more design and developer humour.
+
+#DesignerLife #DeveloperLife #VersionControl #WorkHumor #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-15 09:30,LinkedIn,linkedin:naikdishant,feed,LI-30,Your product is auditioning against 50 others.,scheduled,/workspace/ig-posts/linkedin-drive/Packaging Spotlight_ Stand Out Among Many.png,"Your product is auditioning against 50 others.
+
+On a shelf or in a feed, packaging gets a moment to earn attention.
+Make your packaging stand out before customers even try your product.
+
+Does your packaging stand out from the competition?
+Follow @DANGER.LABS for more on branding and packaging design.
+
+#PackagingDesign #Branding #ProductDesign #SmallBusiness #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-16 09:30,LinkedIn,linkedin:naikdishant,feed,LI-31,Double your output in half the time.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (10).jpeg,"Double your output in half the time.
+
+Peak flow isn't about working longer. It's about removing friction.
+Clear goals, fewer interruptions and automated busywork make deep focus easier to reach.
+
+What helps you get into flow?
+Follow @DANGER.LABS for more on productivity and automation.
+
+#FlowState #Productivity #DeepWork #Automation #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-17 09:30,LinkedIn,linkedin:naikdishant,feed,LI-32,Your presentation needs immediate attention.,scheduled,/workspace/ig-posts/linkedin-drive/Presentation Surgery_ From Clutter to Clarity.png,"Your presentation needs immediate attention.
+
+Too many ideas on one slide means none of them land.
+One message per slide, clear hierarchy and visuals that support the point turn a cluttered deck into a clear one.
+
+What's the most common presentation mistake you see?
+Follow @DANGER.LABS for more on presentation and design.
+
+#PresentationDesign #SlideDesign #BusinessCommunication #GraphicDesign #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-18 09:30,LinkedIn,linkedin:naikdishant,feed,LI-33,Nobody wants a drill. They want a hole in the wall.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (5).jpeg,"Nobody wants a drill. They want a hole in the wall.
+
+Sell the transformation, not the tool.
+Customers care about the outcome: more time, more customers, less hassle.
+Lead with that, then explain how you get them there.
+
+How do you describe what your product does for people?
+Follow @DANGER.LABS for more on marketing and design.
+
+#Marketing #ValueProposition #Copywriting #Branding #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-19 09:30,LinkedIn,linkedin:naikdishant,feed,LI-34,Your business has an identity crisis.,scheduled,/workspace/ig-posts/linkedin-drive/Danger Labs_ Business Identity Passport.png,"Your business has an identity crisis.
+
+Different logo on Instagram, old colours on the website, a new font on every poster.
+A consistent brand identity makes a business look established and easier to remember.
+Give your brand one identity, everywhere.
+
+Is your brand consistent across every platform?
+Follow @DANGER.LABS for more on branding and design.
+
+#BrandIdentity #Branding #BrandConsistency #GraphicDesign #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-20 09:30,LinkedIn,linkedin:naikdishant,feed,LI-35,Waking up at 5 AM guarantees success. Or at least guarantees you'll be completely exhausted by noon.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (21).jpeg,"Waking up at 5 AM guarantees success. Or at least guarantees you'll be completely exhausted by noon.
+
+Early starts aren't the goal. Consistent, focused work is.
+Find the hours when you do your best thinking and protect them.
+
+Are you a morning person or a night owl when it comes to work?
+Follow @DANGER.LABS for more on productivity and work culture.
+
+#Productivity #WorkLifeBalance #MorningRoutine #WorkCulture #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-21 09:30,LinkedIn,linkedin:naikdishant,feed,LI-36,Turn repetitive work into a self-running business.,scheduled,/workspace/ig-posts/linkedin-drive/Self-Running Business Automation.png,"Turn repetitive work into a self-running business.
+
+Automate enquiries on WhatsApp and email, manage leads and clients, and keep follow-ups on track.
+Custom automation saves time, reduces manual work and helps you grow faster.
+
+Which part of your business would you automate first?
+Follow @DANGER.LABS for more on business automation.
+
+#BusinessAutomation #Automation #LeadManagement #SmallBusiness #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-22 09:30,LinkedIn,linkedin:naikdishant,feed,LI-37,Silence notifications. Protect your attention.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (11).jpeg,"Silence notifications. Protect your attention.
+
+Attention is the most valuable resource in knowledge work.
+Every interruption costs time to get back into focus, so decide when you're reachable.
+
+Do you keep notifications on during focused work?
+Follow @DANGER.LABS for more on focus and productivity.
+
+#Focus #Productivity #DeepWork #AttentionManagement #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-23 09:30,LinkedIn,linkedin:naikdishant,feed,LI-38,Bragging about never sleeping doesn't mean you hustle.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (2).jpeg,"Bragging about never sleeping doesn't mean you hustle.
+It means you suck at time management.
+
+Long hours are often a symptom of unclear priorities and manual processes.
+Better systems beat longer days.
+
+Do you think long hours still get glorified too much?
+Follow @DANGER.LABS for more on productivity and work culture.
+
+#WorkCulture #HustleCulture #TimeManagement #Productivity #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-24 09:30,LinkedIn,linkedin:naikdishant,feed,LI-39,Buying the top. FOMO.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (14).jpeg,"Buying the top. FOMO.
+Until gravity remembers your business.
+
+Chasing every trend, tool or platform can drain time and budget.
+Pick what fits your goals, test it properly, and skip the rest.
+
+Which trend did you jump on too quickly?
+Follow @DANGER.LABS for more on business, tech and design.
+
+#FOMO #BusinessStrategy #TechTrends #Startups #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-25 09:30,LinkedIn,linkedin:naikdishant,feed,LI-40,Your comfort zone sends flowers.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (16).jpeg,"Your comfort zone sends flowers.
+Your potential sent a resignation letter.
+
+Excuses feel safe in the moment, but they quietly delay the work that matters.
+Start small, start today.
+
+What's one thing you've been putting off?
+Follow @DANGER.LABS for more on growth and building.
+
+#ComfortZone #PersonalGrowth #Motivation #Productivity #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-26 09:30,LinkedIn,linkedin:naikdishant,feed,LI-41,Waiting for inspiration?,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (1).jpeg,"Waiting for inspiration?
+
+Good luck with that. Your bills aren't waiting. Build the system.
+Motivation comes and goes. Routines, checklists and automated workflows keep things moving on the slow days.
+
+What keeps you working when motivation is low?
+Follow @DANGER.LABS for more on systems and productivity.
+
+#Discipline #Systems #Productivity #Motivation #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-26 13:00,Instagram,danger.labs,feed,SB-S06,Budget Day countdown calendar,draft,/workspace/ig-posts/seasonal-batch/S06_budget_countdown.jpg,,Social Keeper,"IG only; NOT scheduled: MBS max date is 14 Jan 2027; saved as MBS draft,  schedule on/after ~27 Dec",
+2027-01-27 09:30,LinkedIn,linkedin:naikdishant,feed,LI-42,Build the pipeline. Link in bio.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (8).jpeg,"Build the pipeline. Link in bio.
+
+Scaling isn't about doing more of everything. It's about building systems that handle more without breaking.
+Pipelines, automations and clear processes let growth happen without chaos.
+
+What breaks first when your business grows?
+Follow @DANGER.LABS for more on scaling and automation.
+
+#Scaling #BusinessSystems #Automation #Growth #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-28 09:30,LinkedIn,linkedin:naikdishant,feed,LI-43,Utility over luxury. Facts over fluff.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (9).jpeg,"Utility over luxury. Facts over fluff.
+
+People don't need more promises. They need to know what works and why.
+Show the result, explain the process, and let the facts do the selling.
+
+Do you prefer marketing that shows proof or tells a story?
+Follow @DANGER.LABS for more on marketing and design.
+
+#Marketing #BrandStrategy #ContentMarketing #Design #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-29 09:30,LinkedIn,linkedin:naikdishant,feed,LI-44,You can achieve absolutely anything you set your mind to.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (23).jpeg,"You can achieve absolutely anything you set your mind to.
+Except answering those 4,000 unread emails.
+
+Ambition is easy to declare and hard to organise.
+Filters, templates and automated replies shrink the inbox so the important messages get answered.
+
+How many unread emails are sitting in your inbox right now?
+Follow @DANGER.LABS for more on productivity and automation.
+
+#InboxZero #EmailManagement #Productivity #Automation #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-30 09:30,LinkedIn,linkedin:naikdishant,feed,LI-45,"A beautiful, warm place where your biggest ambitions go to peacefully die.",scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (24).jpeg,"A beautiful, warm place where your biggest ambitions go to peacefully die.
+
+Comfort keeps things predictable, and predictable rarely grows a business or a skill.
+Small experiments outside the routine are how new things start.
+
+What's one comfort you've outgrown this year?
+Follow @DANGER.LABS for more on growth and building.
+
+#ComfortZone #GrowthMindset #PersonalGrowth #Motivation #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2027-01-31 09:30,LinkedIn,linkedin:naikdishant,feed,LI-46,Keep grinding 24/7. Your future grave is going to look incredibly successful.,scheduled,/workspace/ig-posts/linkedin-drive/DANGER01 (26).jpeg,"Keep grinding 24/7. Your future grave is going to look incredibly successful.
+
+Dark joke, real point.
+Sustainable output comes from rest, focus and systems, not from never stopping.
+
+How do you switch off after work?
+Follow @DANGER.LABS for more on work culture and productivity.
+
+#HustleCulture #WorkLifeBalance #Burnout #Wellbeing #DangerLabs",Social Keeper,LinkedIn personal; @DANGER.LABS page mention,
+2026-12-16 13:00,Instagram,danger.labs,feed,NB2-P01,Cat at ATM: forgot PIN after paying for 14 AI tools,scheduled,OWN SOCIAL MEDIA/03_Cat_staring_at_ATM_camera.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Fourteen AI subscriptions and I still can't remember my own PIN. 💳🐈
+
+The tools are not the problem. Knowing which ones actually earn their keep is.
+
+Which subscription are you cancelling before the new year? 👇
+
+#AITools #FreelanceLife #CreatorEconomy #WorkHumor #DangerLabs"
+2026-12-25 13:00,Instagram,danger.labs,feed,NB2-P02,Baby macaque in pipe: $500M marketing vs 40-slide brand deck,scheduled,OWN SOCIAL MEDIA/01_Baby_macaque_looking_down_bucket.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"A 40-slide deck never made anyone feel something. 🐒
+
+People remember one clear idea, one strong visual and one line they can repeat.
+
+If your brand deck needs a table of contents, the idea is still hiding.
+
+#Branding #MarketingTips #SmallBusiness #ContentMarketing #DangerLabs"
+2026-12-29 13:00,Instagram,danger.labs,feed,NB2-P03,Alarm clock at 6:24 AM: what if we rebrand everything,scheduled,OWN SOCIAL MEDIA/02_Alarm_clock_on_nightstand.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"6:24 AM. The alarm goes off. My brain: 'what if we rebrand everything?' ⏰
+
+Good ideas love quiet mornings. Bad ones love 6 AM panic.
+
+Write it down, then judge it after chai.
+
+#DesignLife #FreelanceLife #CreativeProcess #WorkHumor #DangerLabs"
+2026-12-31 13:00,Instagram,danger.labs,feed,NB2-P04,"Cat in car wash: watching ad spend burn, link is broken",scheduled,OWN SOCIAL MEDIA/04_Cat_in_car_wash.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Spending on ads while the landing page is broken is a special kind of pain. 🧼🐈
+
+Traffic is easy to buy. A page that turns it into enquiries takes work.
+
+Check where the clicks land before you raise the budget.
+
+#DigitalMarketing #WebDesign #SmallBusiness #MarketingHumor #DangerLabs"
+2027-01-01 13:00,Instagram,danger.labs,feed,NB2-P05,"Fox in subway: brand isn't underrated, content is boring",scheduled,OWN SOCIAL MEDIA/05_Fox_standing_in_subway_car.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Your brand is fine. The way you talk about it is putting people to sleep. 🦊
+
+One boring post after another, and even loyal followers scroll past.
+
+Say something you actually believe. The right people will stop.
+
+#PersonalBranding #ContentStrategy #MarketingHumor #CreatorEconomy #DangerLabs"
+2027-01-02 13:00,Instagram,danger.labs,feed,NB2-P06,Capybara in claw machine: gave 100 strangers anxiety,scheduled,OWN SOCIAL MEDIA/06_Capybara_wearing_headphones.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Loud creators get views. Useful creators get clients. 🎧
+
+You can chase the trend of the week, or build one thing people keep coming back for.
+
+The second one pays rent.
+
+#ContentCreator #CreatorEconomy #PersonalBranding #MarketingTips #DangerLabs"
+2027-01-02 18:00,Instagram,danger.labs,feed,NB2-P07,"Coaster: cancelled the 1-hour call, sent a 10-second voice note",scheduled,OWN SOCIAL MEDIA/07_Coaster_with_text_on_glass.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"The fastest way to lose a client: a one-hour call for something a voice note could fix. ☎️
+
+Send the short update. Save the meeting for decisions.
+
+Your calendar and your client will thank you.
+
+#FreelanceLife #ClientWork #RemoteWork #WorkHumor #DangerLabs"
+2027-01-03 18:00,Instagram,danger.labs,feed,NB2-P08,Car mirror: client says make the logo 2% bigger,scheduled,OWN SOCIAL MEDIA/08_Car_mirror_text_reflection.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"The brief said 'make the logo bigger'. The result says everything. 🚗
+
+Small feedback often hides a bigger question: what should people notice first?
+
+Ask that once, and half the revisions disappear.
+
+#DesignFeedback #DesignHumor #BrandDesign #FreelanceLife #DangerLabs"
+2027-01-04 13:00,Instagram,danger.labs,feed,NB2-P09,"Frog slamming rulebook: 42 rules, tiny budget",scheduled,OWN SOCIAL MEDIA/09_Frog_slamming_rulebook.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Forty-two rules and a tiny budget. That is most content briefs in one picture. 🐸
+
+Rules keep things consistent. A clear goal keeps things good.
+
+When both exist, the work gets easier.
+
+#ContentStrategy #BrandGuidelines #MarketingHumor #SmallBusiness #DangerLabs"
+2027-01-04 18:00,Instagram,danger.labs,feed,NB2-P10,"Hard case: $40,000 marketing stack, 10% off link in bio",scheduled,OWN SOCIAL MEDIA/10_Hard_case_marketing.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"A big marketing budget on a small offer is still a small offer. 💼
+
+Spend more on the reason people should care. The '10% off' can wait.
+
+What is the one reason your customer should pick you?
+
+#MarketingTips #BrandStrategy #SmallBusiness #DigitalMarketing #DangerLabs"
+2027-01-05 18:00,Instagram,danger.labs,feed,NB2-P11,Goose falling into pool: do anything for views,scheduled,OWN SOCIAL MEDIA/11_Goose_falling_into_pool.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Doing anything for views is a fast way to lose the plot. 🪿
+
+One wild clip can bring a spike. A clear voice brings the right people.
+
+Pick the second one.
+
+#CreatorEconomy #SocialMediaMarketing #ContentCreator #MarketingHumor #DangerLabs"
+2027-01-06 13:00,Instagram,danger.labs,feed,NB2-P12,Husky scanner: explaining ROI to my nephew has Canva,scheduled,OWN SOCIAL MEDIA/12_Husky_looking_through_scanner.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Explaining ROI to someone who thinks Canva is a designer is a full-contact sport. 🐺
+
+Start with the goal, show the before and after, then talk money.
+
+The work speaks better when you frame it right.
+
+#FreelanceLife #DesignHumor #ClientWork #WebDesign #DangerLabs"
+2027-01-06 18:00,Instagram,danger.labs,feed,NB2-P13,"Ice cube and placard: AI ice maker, Wi-Fi still dead",scheduled,OWN SOCIAL MEDIA/13_Ice_cube_and_placard.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"A fancy AI gadget in the house and the Wi-Fi still drops every evening. 🧊
+
+New tools are fun. The unglamorous fixes are what actually save your day.
+
+Fix the basics first.
+
+#AITools #TechHumor #Productivity #WorkHumor #DangerLabs"
+2027-01-07 13:00,Instagram,danger.labs,feed,NB2-P14,"Analog gauge: cortisol 0.00, deadline in 10 mins, chai",scheduled,OWN SOCIAL MEDIA/14_Industrial_analog_dial_gauge.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Cortisol at zero, deadline in ten minutes, chai in hand. ☕
+
+That calm is not luck. It is a checklist, a backup file and a clear next step.
+
+Panic feels busy. Prep actually works.
+
+#FreelanceLife #DesignLife #Productivity #WorkHumor #DangerLabs"
+2027-01-07 18:00,Instagram,danger.labs,feed,NB2-P15,Kangaroo vs rooster: 5 PM log off is a myth,scheduled,OWN SOCIAL MEDIA/15_Kangaroo_fighting_rooster.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"It is 5 PM. You are logging off. The group chat has other plans. 🦘
+
+A quick reply at 11 PM teaches everyone that you are always available.
+
+Set the boundary once. It gets easier.
+
+#WorkLifeBalance #FreelanceLife #RemoteWork #WorkHumor #DangerLabs"
+2027-01-08 13:00,Instagram,danger.labs,feed,NB2-P16,"Koala surgeon: 25 companies hacked, you still use Password123",scheduled,OWN SOCIAL MEDIA/16_Koala_holding_clipboard.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Password123 is not a security plan. 🐨
+
+Use a password manager, turn on two-step login and stop reusing the same password everywhere.
+
+Ten minutes now saves a very bad week.
+
+#CyberSecurity #OnlineSafety #SmallBusiness #Productivity #DangerLabs"
+2027-01-08 18:00,Instagram,danger.labs,feed,NB2-P17,Matte black can: why your ad failed,scheduled,OWN SOCIAL MEDIA/17_Matte_black_beverage_can.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Most ads fail at the hook. The rest fail at giving people a reason to care. 🥫
+
+Before the offer, answer one question: why should anyone stop scrolling?
+
+Fix that line first.
+
+#AdCopy #DigitalMarketing #MarketingHumor #ContentMarketing #DangerLabs"
+2027-01-09 18:00,Instagram,danger.labs,feed,NB2-P18,Microwave: 00:01 bomb defused,scheduled,OWN SOCIAL MEDIA/18_Microwave_bomb_defused.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"The timer hits 00:01 and your whole day resets. 🍿
+
+Sometimes the win is just getting to the end of the task.
+
+Take it.
+
+#WorkHumor #FreelanceLife #Productivity #OfficeHumor #DangerLabs"
+2027-01-10 13:00,Instagram,danger.labs,feed,NB2-P19,Milk carton in fridge: refreshing reel views every 2 mins,scheduled,OWN SOCIAL MEDIA/19_Milk_carton_inside_fridge.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Opening the fridge four times expecting new food is me refreshing analytics every two minutes. 🥛
+
+Checking more does not change the number. Making the next post does.
+
+Step away from the dashboard.
+
+#CreatorEconomy #SocialMediaMarketing #ContentCreator #WorkHumor #DangerLabs"
+2027-01-10 18:00,Instagram,danger.labs,feed,NB2-P20,"Orange door hanger: do not disturb, 3 business days to recover",scheduled,OWN SOCIAL MEDIA/20_Orange_door_hanger.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"One phone call can cost a whole afternoon of focus. 🚪
+
+Block time for deep work and let calls wait.
+
+The work gets better when your brain gets a full hour.
+
+#DeepWork #FreelanceLife #Productivity #WorkHumor #DangerLabs"
+2027-01-11 13:00,Instagram,danger.labs,feed,NB2-P21,"Orange envelope: dear Santa, size no revisions",scheduled,OWN SOCIAL MEDIA/21_Orange_envelope_black_mailbox.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"My size is 'no revisions'. 📮
+
+Every freelancer has one client who loves the work and one who loves to change it.
+
+Write a clear scope. It is the kindest thing you can do for both of you.
+
+#FreelanceLife #ClientWork #DesignHumor #SmallBusiness #DangerLabs"
+2027-01-11 18:00,Instagram,danger.labs,feed,NB2-P22,"Package on doorstep: brief says go viral by 5 PM, budget $0",scheduled,OWN SOCIAL MEDIA/22_Package_on_doorstep.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"The brief: go viral by 5 PM with a zero budget. 📦
+
+Virality is a result. It is not a deliverable.
+
+Set goals you can plan for: reach, saves, replies, enquiries.
+
+#MarketingHumor #FreelanceLife #ContentMarketing #SmallBusiness #DangerLabs"
+2027-01-12 13:00,Instagram,danger.labs,feed,NB2-P23,Orange slip under wiper: dead battery? grout bhar denge,scheduled,OWN SOCIAL MEDIA/23_Orange_slip_under_car_wiper.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Dead battery? Grout. 3 AM stress? Grout. No leads? Grout. 🛠️
+
+One simple fix cannot solve every problem, even if the plumber says so.
+
+For leads, it takes a clear offer and a place to land.
+
+#SmallBusiness #MarketingTips #WebDesign #WorkHumor #DangerLabs"
+2027-01-12 18:00,Instagram,danger.labs,feed,NB2-P24,Smartphone: client quick 2 min call,scheduled,OWN SOCIAL MEDIA/24_Person_holding_smartphone.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"'Quick 2-minute call' is never two minutes. 📞
+
+Ask for the question in writing. You will answer it in two lines and get on with the work.
+
+Your focus will thank you.
+
+#FreelanceLife #ClientWork #Productivity #WorkHumor #DangerLabs"
+2027-01-13 13:00,Instagram,danger.labs,feed,NB2-P25,"Pigeon on photocopier: founder is CEO, CFO, editor, HR, intern",scheduled,OWN SOCIAL MEDIA/25_Pigeon_on_photocopier.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"Being CFO, editor, HR, sales and intern at the same time is the real founder life. 🕊️
+
+You cannot do all of it well. Pick two to be great at and automate or skip the rest.
+
+A calm founder beats a busy one.
+
+#SmallBusiness #FounderLife #Productivity #Automation #DangerLabs"
+2027-01-13 18:00,Instagram,danger.labs,feed,NB2-P26,Pug closing laptop: my cousin does this for $5 on Fiverr,scheduled,OWN SOCIAL MEDIA/26_Pug_closing_laptop.png,,Buffy,IG only; scheduled in MBS; FB page unticked,"'My cousin does this for $5 on Fiverr.' 🐶
+
+Cheap gets a file. You are paying for the thinking, the fixes and the person who picks up the call.
+
+Price your work like it matters.
+
+#FreelanceLife #DesignHumor #SmallBusiness #Pricing #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P27,Raccoon handcuffed at counter: trapped by the algorithm,draft,OWN SOCIAL MEDIA/27_Raccoon_wearing_handcuffs.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"Two hours of scrolling feels like rest and works like a tax on your sleep. 🦝
+
+The app is built to keep you. You still hold the exit button.
+
+Close it and go make the thing.
+
+#DigitalDetox #CreatorLife #ContentCreator #WorkHumor #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P28,"Pill bottle: Rx Daily Algorithm, one rage bait post",draft,OWN SOCIAL MEDIA/28_Prescription_pill_bottle.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"One small silly picture a day beats one perfect post a month. 💊
+
+Short. Honest. A little unhinged. That is what people share.
+
+What should tomorrow's dose be about?
+
+#ContentCreator #MarketingHumor #SocialMediaMarketing #CreatorEconomy #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P29,"Smartphone: 14 missed calls, urgent rebrand",draft,OWN SOCIAL MEDIA/29_Smartphone_on_glass_table.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"Fourteen missed calls and every one says urgent. 🚨
+
+A rebrand is a decision, not an emergency.
+
+Reply once, with a time and a price.
+
+#FreelanceLife #ClientWork #Boundaries #WorkHumor #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P30,"Split-flap board: marketing report 2026, impressions 67, budget 67,000",draft,OWN SOCIAL MEDIA/30_Split_flap_board.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"Reach without a sale is a number with good lighting. 📊
+
+Count the enquiries, not the impressions.
+
+A small budget spent on the right people beats a big one spent on everyone.
+
+#MarketingTips #DigitalMarketing #SmallBusiness #Analytics #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P31,Stamp: subject 45-min call for a 2-word edit,draft,OWN SOCIAL MEDIA/31_Stamp_printing_text.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"A 45-minute call for a two-word edit. We have all been in that meeting. ✉️
+
+Send it in writing. Most edits are one sentence, not one hour.
+
+Save the call for the big decisions.
+
+#FreelanceLife #ClientWork #DesignHumor #WorkHumor #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P32,Car mirror: copying your competitor is obvious,draft,OWN SOCIAL MEDIA/32_Warning_text_on_car_mirror.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"Following a competitor is fine. Looking like their reflection is a problem. 🚗
+
+Your audience can tell a copy in one scroll.
+
+Take the format if it helps. Bring your own point of view.
+
+#Branding #ContentStrategy #MarketingHumor #SmallBusiness #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P33,X-ray knee: patient said just boost the post,draft,OWN SOCIAL MEDIA/33_Xray_of_knee_joint.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"Boosting a post does not fix a weak hook. It just pays to show it to more people. 🦴
+
+Fix the idea first. Then spend.
+
+#DigitalMarketing #AdCopy #MarketingHumor #SmallBusiness #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P34,Street sign: 8 hours of sleep or 42-min toaster video,draft,OWN SOCIAL MEDIA/34_Street_sign_in_morning_fog.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"It is 1 AM and you are watching a 42-minute video about toasters. 🌙
+
+One of those choices makes tomorrow better. The other is also very interesting.
+
+Close the tab. Sleep wins.
+
+#Sleep #Productivity #WorkHumor #CreatorLife #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P35,"White mouse with luggage: if everything is urgent, nothing is",draft,OWN SOCIAL MEDIA/35_White_mouse_riding_baggage.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"When every message says urgent, the word stops working. 🧳
+
+Ask which one actually needs you today.
+
+The other ten can wait until morning.
+
+#Productivity #Boundaries #WorkHumor #FreelanceLife #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P36,Snack pouch in vending machine: bad ads vs good branding,draft,OWN SOCIAL MEDIA/36_Snack_pouch_in_vending_machine.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"Discounts get a buyer once. A brand gets them to pay full price. 🍫
+
+Build the reason first. The offer can come after.
+
+#Branding #MarketingTips #SmallBusiness #ContentMarketing #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P37,Armored kitten: last brain cell defending an idea from the make-it-pop committee,draft,OWN SOCIAL MEDIA/37_Armored_kitten_defending_idea.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"One good idea walks into a room with nine opinions. 🐱
+
+'Make it pop' is not feedback. Ask what should stand out first.
+
+Protect the idea until it ships.
+
+#DesignLife #FreelanceLife #CreativeProcess #WorkHumor #DangerLabs"
+TBD,Instagram,danger.labs,feed,NB2-P38,"Black can: why your ad failed, real value not established",draft,OWN SOCIAL MEDIA/38_Black_aluminum_beverage_can.png,,Buffy,Caption ready; not scheduled yet (29-day limit),"Stock footage, a discount and zero reason to care. That is the whole ad. 🥫
+
+One real detail about your customer beats a hundred generic clips.
+
+Start there.
+
+#AdCopy #DigitalMarketing #MarketingHumor #ContentMarketing #DangerLabs"
+2026-12-16 13:00,Facebook,Danger.lab,feed,NB2-P01-FB,Cat at ATM: forgot PIN after paying for 14 AI tools,scheduled,OWN SOCIAL MEDIA/03_Cat_staring_at_ATM_camera.png,,Buffy,FB copy of NB2-P01; scheduled in MBS,"Fourteen AI subscriptions and I still can't remember my own PIN. 💳🐈
+
+The tools are not the problem. Knowing which ones actually earn their keep is.
+
+Which subscription are you cancelling before the new year? 👇
+
+#AITools #FreelanceLife #CreatorEconomy #WorkHumor #DangerLabs"
+2026-12-25 13:00,Facebook,Danger.lab,feed,NB2-P02-FB,Baby macaque in pipe: $500M marketing vs 40-slide brand deck,scheduled,OWN SOCIAL MEDIA/01_Baby_macaque_looking_down_bucket.png,,Buffy,FB copy of NB2-P02; scheduled in MBS,"A 40-slide deck never made anyone feel something. 🐒
+
+People remember one clear idea, one strong visual and one line they can repeat.
+
+If your brand deck needs a table of contents, the idea is still hiding.
+
+#Branding #MarketingTips #SmallBusiness #ContentMarketing #DangerLabs"
+2026-12-29 13:00,Facebook,Danger.lab,feed,NB2-P03-FB,Alarm clock at 6:24 AM: what if we rebrand everything,scheduled,OWN SOCIAL MEDIA/02_Alarm_clock_on_nightstand.png,,Buffy,FB copy of NB2-P03; scheduled in MBS,"6:24 AM. The alarm goes off. My brain: 'what if we rebrand everything?' ⏰
+
+Good ideas love quiet mornings. Bad ones love 6 AM panic.
+
+Write it down, then judge it after chai.
+
+#DesignLife #FreelanceLife #CreativeProcess #WorkHumor #DangerLabs"
+2026-12-31 13:00,Facebook,Danger.lab,feed,NB2-P04-FB,"Cat in car wash: watching ad spend burn, link is broken",scheduled,OWN SOCIAL MEDIA/04_Cat_in_car_wash.png,,Buffy,FB copy of NB2-P04; scheduled in MBS,"Spending on ads while the landing page is broken is a special kind of pain. 🧼🐈
+
+Traffic is easy to buy. A page that turns it into enquiries takes work.
+
+Check where the clicks land before you raise the budget.
+
+#DigitalMarketing #WebDesign #SmallBusiness #MarketingHumor #DangerLabs"
+2027-01-01 13:00,Facebook,Danger.lab,feed,NB2-P05-FB,"Fox in subway: brand isn't underrated, content is boring",scheduled,OWN SOCIAL MEDIA/05_Fox_standing_in_subway_car.png,,Buffy,FB copy of NB2-P05; scheduled in MBS,"Your brand is fine. The way you talk about it is putting people to sleep. 🦊
+
+One boring post after another, and even loyal followers scroll past.
+
+Say something you actually believe. The right people will stop.
+
+#PersonalBranding #ContentStrategy #MarketingHumor #CreatorEconomy #DangerLabs"
+2027-01-02 13:00,Facebook,Danger.lab,feed,NB2-P06-FB,Capybara in claw machine: gave 100 strangers anxiety,scheduled,OWN SOCIAL MEDIA/06_Capybara_wearing_headphones.png,,Buffy,FB copy of NB2-P06; scheduled in MBS,"Loud creators get views. Useful creators get clients. 🎧
+
+You can chase the trend of the week, or build one thing people keep coming back for.
+
+The second one pays rent.
+
+#ContentCreator #CreatorEconomy #PersonalBranding #MarketingTips #DangerLabs"
+2027-01-02 18:00,Facebook,Danger.lab,feed,NB2-P07-FB,"Coaster: cancelled the 1-hour call, sent a 10-second voice note",scheduled,OWN SOCIAL MEDIA/07_Coaster_with_text_on_glass.png,,Buffy,FB copy of NB2-P07; scheduled in MBS,"The fastest way to lose a client: a one-hour call for something a voice note could fix. ☎️
+
+Send the short update. Save the meeting for decisions.
+
+Your calendar and your client will thank you.
+
+#FreelanceLife #ClientWork #RemoteWork #WorkHumor #DangerLabs"
+2027-01-03 18:00,Facebook,Danger.lab,feed,NB2-P08-FB,Car mirror: client says make the logo 2% bigger,scheduled,OWN SOCIAL MEDIA/08_Car_mirror_text_reflection.png,,Buffy,FB copy of NB2-P08; scheduled in MBS,"The brief said 'make the logo bigger'. The result says everything. 🚗
+
+Small feedback often hides a bigger question: what should people notice first?
+
+Ask that once, and half the revisions disappear.
+
+#DesignFeedback #DesignHumor #BrandDesign #FreelanceLife #DangerLabs"
+2027-01-04 13:00,Facebook,Danger.lab,feed,NB2-P09-FB,"Frog slamming rulebook: 42 rules, tiny budget",scheduled,OWN SOCIAL MEDIA/09_Frog_slamming_rulebook.png,,Buffy,FB copy of NB2-P09; scheduled in MBS,"Forty-two rules and a tiny budget. That is most content briefs in one picture. 🐸
+
+Rules keep things consistent. A clear goal keeps things good.
+
+When both exist, the work gets easier.
+
+#ContentStrategy #BrandGuidelines #MarketingHumor #SmallBusiness #DangerLabs"
+2027-01-04 18:00,Facebook,Danger.lab,feed,NB2-P10-FB,"Hard case: $40,000 marketing stack, 10% off link in bio",scheduled,OWN SOCIAL MEDIA/10_Hard_case_marketing.png,,Buffy,FB copy of NB2-P10; scheduled in MBS,"A big marketing budget on a small offer is still a small offer. 💼
+
+Spend more on the reason people should care. The '10% off' can wait.
+
+What is the one reason your customer should pick you?
+
+#MarketingTips #BrandStrategy #SmallBusiness #DigitalMarketing #DangerLabs"
+2027-01-05 18:00,Facebook,Danger.lab,feed,NB2-P11-FB,Goose falling into pool: do anything for views,scheduled,OWN SOCIAL MEDIA/11_Goose_falling_into_pool.png,,Buffy,FB copy of NB2-P11; scheduled in MBS,"Doing anything for views is a fast way to lose the plot. 🪿
+
+One wild clip can bring a spike. A clear voice brings the right people.
+
+Pick the second one.
+
+#CreatorEconomy #SocialMediaMarketing #ContentCreator #MarketingHumor #DangerLabs"
+2027-01-06 13:00,Facebook,Danger.lab,feed,NB2-P12-FB,Husky scanner: explaining ROI to my nephew has Canva,scheduled,OWN SOCIAL MEDIA/12_Husky_looking_through_scanner.png,,Buffy,FB copy of NB2-P12; scheduled in MBS,"Explaining ROI to someone who thinks Canva is a designer is a full-contact sport. 🐺
+
+Start with the goal, show the before and after, then talk money.
+
+The work speaks better when you frame it right.
+
+#FreelanceLife #DesignHumor #ClientWork #WebDesign #DangerLabs"
+2027-01-06 18:00,Facebook,Danger.lab,feed,NB2-P13-FB,"Ice cube and placard: AI ice maker, Wi-Fi still dead",scheduled,OWN SOCIAL MEDIA/13_Ice_cube_and_placard.png,,Buffy,FB copy of NB2-P13; scheduled in MBS,"A fancy AI gadget in the house and the Wi-Fi still drops every evening. 🧊
+
+New tools are fun. The unglamorous fixes are what actually save your day.
+
+Fix the basics first.
+
+#AITools #TechHumor #Productivity #WorkHumor #DangerLabs"
+2027-01-07 13:00,Facebook,Danger.lab,feed,NB2-P14-FB,"Analog gauge: cortisol 0.00, deadline in 10 mins, chai",scheduled,OWN SOCIAL MEDIA/14_Industrial_analog_dial_gauge.png,,Buffy,FB copy of NB2-P14; scheduled in MBS,"Cortisol at zero, deadline in ten minutes, chai in hand. ☕
+
+That calm is not luck. It is a checklist, a backup file and a clear next step.
+
+Panic feels busy. Prep actually works.
+
+#FreelanceLife #DesignLife #Productivity #WorkHumor #DangerLabs"
+2027-01-07 18:00,Facebook,Danger.lab,feed,NB2-P15-FB,Kangaroo vs rooster: 5 PM log off is a myth,scheduled,OWN SOCIAL MEDIA/15_Kangaroo_fighting_rooster.png,,Buffy,FB copy of NB2-P15; scheduled in MBS,"It is 5 PM. You are logging off. The group chat has other plans. 🦘
+
+A quick reply at 11 PM teaches everyone that you are always available.
+
+Set the boundary once. It gets easier.
+
+#WorkLifeBalance #FreelanceLife #RemoteWork #WorkHumor #DangerLabs"
+2027-01-08 13:00,Facebook,Danger.lab,feed,NB2-P16-FB,"Koala surgeon: 25 companies hacked, you still use Password123",scheduled,OWN SOCIAL MEDIA/16_Koala_holding_clipboard.png,,Buffy,FB copy of NB2-P16; scheduled in MBS,"Password123 is not a security plan. 🐨
+
+Use a password manager, turn on two-step login and stop reusing the same password everywhere.
+
+Ten minutes now saves a very bad week.
+
+#CyberSecurity #OnlineSafety #SmallBusiness #Productivity #DangerLabs"
+2027-01-08 18:00,Facebook,Danger.lab,feed,NB2-P17-FB,Matte black can: why your ad failed,scheduled,OWN SOCIAL MEDIA/17_Matte_black_beverage_can.png,,Buffy,FB copy of NB2-P17; scheduled in MBS,"Most ads fail at the hook. The rest fail at giving people a reason to care. 🥫
+
+Before the offer, answer one question: why should anyone stop scrolling?
+
+Fix that line first.
+
+#AdCopy #DigitalMarketing #MarketingHumor #ContentMarketing #DangerLabs"
+2027-01-09 18:00,Facebook,Danger.lab,feed,NB2-P18-FB,Microwave: 00:01 bomb defused,scheduled,OWN SOCIAL MEDIA/18_Microwave_bomb_defused.png,,Buffy,FB copy of NB2-P18; scheduled in MBS,"The timer hits 00:01 and your whole day resets. 🍿
+
+Sometimes the win is just getting to the end of the task.
+
+Take it.
+
+#WorkHumor #FreelanceLife #Productivity #OfficeHumor #DangerLabs"
+2027-01-10 13:00,Facebook,Danger.lab,feed,NB2-P19-FB,Milk carton in fridge: refreshing reel views every 2 mins,scheduled,OWN SOCIAL MEDIA/19_Milk_carton_inside_fridge.png,,Buffy,FB copy of NB2-P19; scheduled in MBS,"Opening the fridge four times expecting new food is me refreshing analytics every two minutes. 🥛
+
+Checking more does not change the number. Making the next post does.
+
+Step away from the dashboard.
+
+#CreatorEconomy #SocialMediaMarketing #ContentCreator #WorkHumor #DangerLabs"
+2027-01-10 18:00,Facebook,Danger.lab,feed,NB2-P20-FB,"Orange door hanger: do not disturb, 3 business days to recover",scheduled,OWN SOCIAL MEDIA/20_Orange_door_hanger.png,,Buffy,FB copy of NB2-P20; scheduled in MBS,"One phone call can cost a whole afternoon of focus. 🚪
+
+Block time for deep work and let calls wait.
+
+The work gets better when your brain gets a full hour.
+
+#DeepWork #FreelanceLife #Productivity #WorkHumor #DangerLabs"
+2027-01-11 13:00,Facebook,Danger.lab,feed,NB2-P21-FB,"Orange envelope: dear Santa, size no revisions",scheduled,OWN SOCIAL MEDIA/21_Orange_envelope_black_mailbox.png,,Buffy,FB copy of NB2-P21; scheduled in MBS,"My size is 'no revisions'. 📮
+
+Every freelancer has one client who loves the work and one who loves to change it.
+
+Write a clear scope. It is the kindest thing you can do for both of you.
+
+#FreelanceLife #ClientWork #DesignHumor #SmallBusiness #DangerLabs"
+2027-01-11 18:00,Facebook,Danger.lab,feed,NB2-P22-FB,"Package on doorstep: brief says go viral by 5 PM, budget $0",scheduled,OWN SOCIAL MEDIA/22_Package_on_doorstep.png,,Buffy,FB copy of NB2-P22; scheduled in MBS,"The brief: go viral by 5 PM with a zero budget. 📦
+
+Virality is a result. It is not a deliverable.
+
+Set goals you can plan for: reach, saves, replies, enquiries.
+
+#MarketingHumor #FreelanceLife #ContentMarketing #SmallBusiness #DangerLabs"
+2027-01-12 13:00,Facebook,Danger.lab,feed,NB2-P23-FB,Orange slip under wiper: dead battery? grout bhar denge,scheduled,OWN SOCIAL MEDIA/23_Orange_slip_under_car_wiper.png,,Buffy,FB copy of NB2-P23; scheduled in MBS,"Dead battery? Grout. 3 AM stress? Grout. No leads? Grout. 🛠️
+
+One simple fix cannot solve every problem, even if the plumber says so.
+
+For leads, it takes a clear offer and a place to land.
+
+#SmallBusiness #MarketingTips #WebDesign #WorkHumor #DangerLabs"
+2027-01-12 18:00,Facebook,Danger.lab,feed,NB2-P24-FB,Smartphone: client quick 2 min call,scheduled,OWN SOCIAL MEDIA/24_Person_holding_smartphone.png,,Buffy,FB copy of NB2-P24; scheduled in MBS,"'Quick 2-minute call' is never two minutes. 📞
+
+Ask for the question in writing. You will answer it in two lines and get on with the work.
+
+Your focus will thank you.
+
+#FreelanceLife #ClientWork #Productivity #WorkHumor #DangerLabs"
+2027-01-13 13:00,Facebook,Danger.lab,feed,NB2-P25-FB,"Pigeon on photocopier: founder is CEO, CFO, editor, HR, intern",scheduled,OWN SOCIAL MEDIA/25_Pigeon_on_photocopier.png,,Buffy,FB copy of NB2-P25; scheduled in MBS,"Being CFO, editor, HR, sales and intern at the same time is the real founder life. 🕊️
+
+You cannot do all of it well. Pick two to be great at and automate or skip the rest.
+
+A calm founder beats a busy one.
+
+#SmallBusiness #FounderLife #Productivity #Automation #DangerLabs"
+2027-01-13 18:00,Facebook,Danger.lab,feed,NB2-P26-FB,Pug closing laptop: my cousin does this for $5 on Fiverr,scheduled,OWN SOCIAL MEDIA/26_Pug_closing_laptop.png,,Buffy,FB copy of NB2-P26; scheduled in MBS,"'My cousin does this for $5 on Fiverr.' 🐶
+
+Cheap gets a file. You are paying for the thinking, the fixes and the person who picks up the call.
+
+Price your work like it matters.
+
+#FreelanceLife #DesignHumor #SmallBusiness #Pricing #DangerLabs"
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P27-LI,Raccoon handcuffed at counter: trapped by the algorithm,draft,OWN SOCIAL MEDIA/27_Raccoon_wearing_handcuffs.png,"Two hours of scrolling feels like rest. It works like a tax on your sleep.
+
+The app is built to keep you. You still hold the exit button.
+
+Follow @DANGER.LABS for more on attention and better work.
+
+#DigitalDetox #DeepWork #AttentionEconomy #WorkCulture #DangerLabs",Buffy,LinkedIn caption ready; target Feb 1 2027 9:30 AM; blocked by daily limit Dec 16,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P28-LI,"Pill bottle: Rx Daily Algorithm, one rage bait post",draft,OWN SOCIAL MEDIA/28_Prescription_pill_bottle.png,"One small silly picture a day beats one perfect post a month.
+
+Short. Honest. A little unhinged. That is what people share.
+
+What should tomorrow's dose be about?
+
+Follow @DANGER.LABS for more on content and consistency.
+
+#ContentCreation #Consistency #CreatorEconomy #MarketingHumor #DangerLabs",Buffy,LinkedIn caption ready; target Feb 2 2027 9:30 AM,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P29-LI,"Smartphone: 14 missed calls, urgent rebrand",draft,OWN SOCIAL MEDIA/29_Smartphone_on_glass_table.png,"14 missed calls and the word 'urgent rebrand' is not a brief. It is a countdown to a bad decision.
+
+Rebranding starts with a real problem, not panic. Ask what is not working before changing the logo.
+
+Follow @DANGER.LABS for more on branding and design.
+
+#BrandStrategy #Rebranding #DesignThinking #ClientWork #DangerLabs",Buffy,LinkedIn caption ready; target Feb 3 2027 9:30 AM,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P30-LI,"Marketing report: impressions 67, budget spent 67,000",draft,OWN SOCIAL MEDIA/30_Split_flap_board.png,"67 impressions for Rs 67,000 is not a marketing report. It is a receipt for guesswork.
+
+Spend buys attention only when the message and the landing page do their job. Track what happens after the click.
+
+Follow @DANGER.LABS for more on marketing that earns its budget.
+
+#MarketingMetrics #ROI #DigitalMarketing #PaidAds #DangerLabs",Buffy,LinkedIn caption ready; target Feb 4 2027 9:30 AM,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P31-LI,Stamp: 45-min call for a 2-word edit,draft,OWN SOCIAL MEDIA/31_Stamp_printing_text.png,"A 45-minute call for a two-word edit is a feature of bad process, not client service.
+
+Clear written notes save everyone time. Send the question in writing; you will often answer it in two lines.
+
+Follow @DANGER.LABS for more on client work and focus.
+
+#ClientManagement #FreelanceLife #Communication #Productivity #DangerLabs",Buffy,LinkedIn caption ready; target Feb 5 2027 9:30 AM,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P32-LI,Car mirror: copying your competitor is more obvious than it appears,draft,OWN SOCIAL MEDIA/32_Warning_text_on_car_mirror.png,"Your customers can spot a copy before you can.
+
+Studying competitors is useful. Becoming a blurry copy of them gives people no reason to choose you. Start from what you do better.
+
+Follow @DANGER.LABS for more on positioning and brand.
+
+#BrandPositioning #Strategy #CompetitiveAdvantage #Marketing #DangerLabs",Buffy,LinkedIn caption ready; target Feb 6 2027 9:30 AM,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P33-LI,X-ray: patient said 'just boost the post',draft,OWN SOCIAL MEDIA/33_Xray_of_knee_joint.png,"'Just boost the post' is not a strategy. It is a prayer with a budget.
+
+Boosting a weak post only makes a weak post travel farther. Fix the offer, the hook and the landing page first.
+
+Follow @DANGER.LABS for more on fixing marketing before spending.
+
+#MarketingStrategy #PaidSocial #SmallBusiness #Growth #DangerLabs",Buffy,LinkedIn caption ready; target Feb 7 2027 9:30 AM,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P34-LI,"Street sign: 8 hours sleep, 42-min toaster video",draft,OWN SOCIAL MEDIA/34_Street_sign_in_morning_fog.png,"Eight hours of sleep and a 42-minute video on how toasters work. That is the internet at 7 AM.
+
+Not everything needs to be consumed. Some of your best ideas show up when the input stops.
+
+Follow @DANGER.LABS for more on better work and attention.
+
+#ContentDiet #Sleep #Focus #Creativity #DangerLabs",Buffy,LinkedIn caption ready; target Feb 8 2027 9:30 AM,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P35-LI,"White mouse riding baggage: if everything is urgent, nothing is",draft,OWN SOCIAL MEDIA/35_White_mouse_riding_baggage.png,"If everything is urgent, nothing is.
+
+A business that treats every message as a fire trains everyone to ignore the important ones. Define what urgency actually means.
+
+Follow @DANGER.LABS for more on operations and calm work.
+
+#WorkCulture #Productivity #Operations #BusinessProcess #DangerLabs",Buffy,LinkedIn caption ready; target Feb 9 2027 9:30 AM,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P36-LI,Snack pouch: bad ads vs good branding,draft,OWN SOCIAL MEDIA/36_Snack_pouch_in_vending_machine.png,"Discounts can buy a first order. Only good branding makes people pay full price.
+
+A clear value and a story worth remembering do more than a red banner. Build the reason before the sale.
+
+Follow @DANGER.LABS for more on branding and marketing.
+
+#BrandValue #Pricing #MarketingTips #Positioning #DangerLabs",Buffy,LinkedIn caption ready; target Feb 10 2027 9:30 AM,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P37-LI,Armored kitten: last brain cell defending one good idea,draft,OWN SOCIAL MEDIA/37_Armored_kitten_defending_idea.png,"One good idea is easy to kill. It only takes one 'make it pop' comment.
+
+Before a review, write down what should be noticed first. Feedback that has a goal is easier to use.
+
+Follow @DANGER.LABS for more on design feedback and creative work.
+
+#DesignFeedback #CreativeProcess #DesignThinking #ClientWork #DangerLabs",Buffy,LinkedIn caption ready; target Feb 11 2027 9:30 AM,
+TBD,LinkedIn,linkedin:naikdishant,feed,NB2-P38-LI,"Black can: why your ad failed, real value not established",draft,OWN SOCIAL MEDIA/38_Black_aluminum_beverage_can.png,"Your ad failed because the real value was never established.
+
+Stock footage, a discount and zero reason to care is not an offer. One real detail about your customer beats a hundred generic clips.
+
+Follow @DANGER.LABS for more on copywriting and ads.
+
+#AdCopy #Copywriting #ValueProposition #MarketingHumor #DangerLabs",Buffy,LinkedIn caption ready; target Feb 12 2027 9:30 AM,
