@@ -27,3 +27,7 @@
 - Added gap-free responsive bento grid rules (`app-grid--count-1..4` + `grid-auto-flow: dense`) across desktop, tablet, and mobile.
 - Created `src/features/app-shell/HeroHeadlineRotator.vue` (6s vertical slide + crossfade across 6 headlines, fixed min-height, reduced-motion safe).
 - Feathered `.launcher-heading::after` with `mask-image` and lifted `--mini-app-workspace-art` to `.main-area` with `overflow-x: clip` on `.app-shell`.
+
+## 2026-12-16 14:24 UTC — Smooth-Ease Animations Across UI/UX
+- Unified `--ease-smooth` (`cubic-bezier(0.22, 1, 0.36, 1)`) in `src/styles/_motion-tokens.scss` and `src/shared/motion/motion.scss` (`workspace-fade`, `panel-slide`, `popover-ease`, tactile press curves, reduced-motion guard).
+- Added smooth `panel-slide` transition in `AppSidebar.vue`, `popover-ease` in `TopbarBrandSwitcher.vue`, `modalBackdropFade`/`modalCardPop` in `brand-profile-modal.scss`, and smooth card/tooltip easing in `mini-app-launcher.scss`.

@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Refactored Workspaces dashboard (`useMiniAppLauncher.ts`, `MiniAppLauncher.vue`, `mini-app-launcher.scss`) to sync 1:1 with `SIDEBAR_GROUPS` (`9 active`), use a gap-free responsive bento grid, rotate 6 hero headlines every 6s (`HeroHeadlineRotator.vue`), and eliminate hero/ambient glow clipping.
+- Unified smooth-ease animations (`--ease-smooth: cubic-bezier(0.22, 1, 0.36, 1)`) across the UI/UX (`_motion-tokens.scss`, `motion.scss`, `AppSidebar.vue` `panel-slide`, `TopbarBrandSwitcher.vue` `popover-ease`, `brand-profile-modal.scss` modal pop, and `mini-app-launcher.scss` card/tooltip curves).
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

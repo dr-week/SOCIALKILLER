@@ -84,18 +84,20 @@ function onLogoToggle(e: MouseEvent) { animatePressRipple(e.currentTarget as HTM
       </button>
     </div>
 
-    <MiniAppNavigation v-if="panelMode === 'nav'" :active-view="activeView" :collapsed="collapsed && !isMobile" @select="selectView" />
-    <SidebarProfilePanel v-else-if="panelMode === 'profile'" @back="panelMode = 'nav'" />
-    <SidebarSettingsPanel
-      v-else
-      :current-theme="currentTheme" :current-accent="currentAccent" :database-stats="databaseStats"
-      :accounts="accounts" :current-account-username="currentAccountUsername"
-      @back="panelMode = 'nav'" @set-theme="emit('setTheme', $event)" @set-accent="emit('setAccent', $event)"
-      @remove-account="emit('removeAccount', $event)" @refresh-current-account="emit('refreshCurrentAccount')"
-      @clean-expired-cache="emit('cleanExpiredCache')" @export-database-backup="emit('exportDatabaseBackup')"
-      @trigger-restore="emit('triggerRestore')" @reset-data="emit('resetData')"
-      @open-view="selectView($event)"
-    />
+    <Transition name="panel-slide" mode="out-in">
+      <MiniAppNavigation v-if="panelMode === 'nav'" :active-view="activeView" :collapsed="collapsed && !isMobile" @select="selectView" />
+      <SidebarProfilePanel v-else-if="panelMode === 'profile'" @back="panelMode = 'nav'" />
+      <SidebarSettingsPanel
+        v-else
+        :current-theme="currentTheme" :current-accent="currentAccent" :database-stats="databaseStats"
+        :accounts="accounts" :current-account-username="currentAccountUsername"
+        @back="panelMode = 'nav'" @set-theme="emit('setTheme', $event)" @set-accent="emit('setAccent', $event)"
+        @remove-account="emit('removeAccount', $event)" @refresh-current-account="emit('refreshCurrentAccount')"
+        @clean-expired-cache="emit('cleanExpiredCache')" @export-database-backup="emit('exportDatabaseBackup')"
+        @trigger-restore="emit('triggerRestore')" @reset-data="emit('resetData')"
+        @open-view="selectView($event)"
+      />
+    </Transition>
 
     <div class="sidebar-bottom">
       <div class="sidebar-footer-row">

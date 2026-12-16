@@ -55,36 +55,38 @@ onBeforeUnmount(() => {
       <ChevronDown :size="14" class="brand-chev" :class="{ 'is-open': open }" />
     </button>
 
-    <div v-if="open" v-motion="'popIn'" class="brand-popover" role="menu">
-      <div class="brand-pop-head">BRAND SANDBOXES</div>
-      <button v-for="b in brands" :key="b.id" type="button" role="menuitem" class="brand-pop-item" :class="{ 'is-active': b.id === activeBrand.id }" @click="onSelect(b.id)">
-        <span class="brand-mono-sm">{{ b.name.slice(0, 2).toUpperCase() }}</span>
-        <span class="brand-pop-name">{{ b.name }}</span>
-        <Check v-if="b.id === activeBrand.id" :size="14" class="brand-check" />
-      </button>
-      <button v-if="!creating" type="button" class="brand-pop-add" @click="creating = true">
-        <Plus :size="13" /> New Brand Sandbox
-      </button>
-      <form v-else class="brand-pop-form" @submit.prevent="submitCreate">
-        <input v-model="newName" type="text" placeholder="Brand name..." autofocus maxlength="60" />
-        <button type="submit">Add</button>
-      </form>
-    </div>
+    <Transition name="popover-ease">
+      <div v-if="open" class="brand-popover" role="menu">
+        <div class="brand-pop-head">BRAND SANDBOXES</div>
+        <button v-for="b in brands" :key="b.id" type="button" role="menuitem" class="brand-pop-item" :class="{ 'is-active': b.id === activeBrand.id }" @click="onSelect(b.id)">
+          <span class="brand-mono-sm">{{ b.name.slice(0, 2).toUpperCase() }}</span>
+          <span class="brand-pop-name">{{ b.name }}</span>
+          <Check v-if="b.id === activeBrand.id" :size="14" class="brand-check" />
+        </button>
+        <button v-if="!creating" type="button" class="brand-pop-add" @click="creating = true">
+          <Plus :size="13" /> New Brand Sandbox
+        </button>
+        <form v-else class="brand-pop-form" @submit.prevent="submitCreate">
+          <input v-model="newName" type="text" placeholder="Brand name..." autofocus maxlength="60" />
+          <button type="submit">Add</button>
+        </form>
+      </div>
+    </Transition>
   </div>
 </template>
 
 <style scoped>
 .brand-switcher { position: relative; }
-.brand-pill { display: inline-flex; height: 36px; align-items: center; gap: 8px; padding: 0 11px 0 6px; border: 1px solid var(--glass-border); border-radius: 999px; background: var(--surface-raised); color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 600; transition: border-color .16s, background .16s; }
+.brand-pill { display: inline-flex; height: 36px; align-items: center; gap: 8px; padding: 0 11px 0 6px; border: 1px solid var(--glass-border); border-radius: 999px; background: var(--surface-raised); color: var(--ink); cursor: pointer; font-size: 12px; font-weight: 600; transition: border-color 240ms var(--ease-smooth), background 240ms var(--ease-smooth), transform 200ms var(--ease-smooth); }
 .brand-pill:hover { border-color: var(--accent-primary); }
 .brand-mono, .brand-mono-sm { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 999px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: #fff; font-size: 10px; font-weight: 800; }
 .brand-mono-sm { width: 22px; height: 22px; font-size: 9px; }
 .brand-label { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.brand-chev { opacity: .7; transition: transform .18s ease; }
+.brand-chev { opacity: .7; transition: transform 240ms var(--ease-smooth); }
 .brand-chev.is-open { transform: rotate(180deg); }
 .brand-popover { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; min-width: 228px; padding: 8px; border-radius: 16px; border: 1px solid var(--glass-border); background: var(--glass-bg, rgba(16, 17, 26, 0.96)); backdrop-filter: blur(20px); box-shadow: 0 14px 36px rgba(0, 0, 0, .4); display: grid; gap: 4px; }
 .brand-pop-head { padding: 4px 8px; font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
-.brand-pop-item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; font-size: 12.5px; text-align: left; }
+.brand-pop-item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; font-size: 12.5px; text-align: left; transition: background 200ms var(--ease-smooth); }
 .brand-pop-item:hover, .brand-pop-item.is-active { background: var(--surface-raised); }
 .brand-pop-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brand-check { color: var(--accent-primary); }

@@ -34,18 +34,18 @@
   position: relative; isolation: isolate; min-width: 0; min-height: 190px; overflow: visible;
   border: 1px solid color-mix(in srgb, var(--app-border-glow) 45%, var(--glass-border)); border-radius: 20px;
   background: linear-gradient(145deg, color-mix(in srgb, var(--app-accent) 6%, var(--surface-card)), var(--surface));
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .13); transition: opacity .24s ease, filter .24s ease, transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .13); transition: opacity 280ms var(--ease-smooth), filter 280ms var(--ease-smooth), transform 300ms var(--ease-smooth), border-color 280ms var(--ease-smooth), box-shadow 300ms var(--ease-smooth);
 }
 .app-card-open { position: relative; z-index: 1; display: flex; width: 100%; min-height: inherit; flex-direction: column; align-items: flex-start; padding: 18px; border: 0; border-radius: inherit; background: transparent; color: var(--ink); cursor: pointer; text-align: left; }
-.app-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--app-border-glow); border-radius: 14px 14px 14px 6px; background: var(--app-icon-well-bg); color: var(--app-accent); box-shadow: 0 0 24px var(--app-icon-well-bg); }
+.app-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--app-border-glow); border-radius: 14px 14px 14px 6px; background: var(--app-icon-well-bg); color: var(--app-accent); box-shadow: 0 0 24px var(--app-icon-well-bg); transition: box-shadow 280ms var(--ease-smooth), transform 280ms var(--ease-smooth); }
 .app-card:nth-child(3n + 2) .app-icon { border-radius: 50% 50% 13px 13px; }
 .app-card:nth-child(3n) .app-icon { border-radius: 13px 6px 13px 13px; }
 .app-status-dot { position: absolute; z-index: 1; top: 20px; right: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--app-accent); box-shadow: 0 0 10px var(--app-border-glow); }
 .app-card strong { margin-top: 14px; font: 700 15px Manrope, sans-serif; letter-spacing: -.02em; }
-.launch-link { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 13px; color: var(--app-accent); font-size: 10px; font-weight: 700; transition: opacity .16s ease; }
-.app-new-tab { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--glass-border); border-radius: 50%; background: var(--glass-bg); color: var(--muted); text-decoration: none; transition: color .16s ease, border-color .16s ease; }
+.launch-link { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 13px; color: var(--app-accent); font-size: 10px; font-weight: 700; transition: opacity 220ms var(--ease-smooth), transform 220ms var(--ease-smooth); }
+.app-new-tab { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--glass-border); border-radius: 50%; background: var(--glass-bg); color: var(--muted); text-decoration: none; transition: color 220ms var(--ease-smooth), border-color 220ms var(--ease-smooth), transform 220ms var(--ease-smooth); }
 .app-new-tab:hover { border-color: var(--app-border-glow); color: var(--app-accent); }
-.app-tooltip { position: absolute; z-index: 2; right: 56px; bottom: 13px; left: 16px; padding: 5px 8px; border-left: 2px solid var(--app-border-glow); border-radius: 0 7px 7px 0; background: linear-gradient(90deg, var(--app-icon-well-bg), transparent); color: var(--muted); font-size: 9px; line-height: 1.4; opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity .16s ease, transform .16s ease, visibility .16s ease; visibility: hidden; }
+.app-tooltip { position: absolute; z-index: 2; right: 56px; bottom: 13px; left: 16px; padding: 5px 8px; border-left: 2px solid var(--app-border-glow); border-radius: 0 7px 7px 0; background: linear-gradient(90deg, var(--app-icon-well-bg), transparent); color: var(--muted); font-size: 9px; line-height: 1.4; opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity 220ms var(--ease-smooth), transform 220ms var(--ease-smooth), visibility 220ms var(--ease-smooth); visibility: hidden; }
 .app-tooltip span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .app-tooltip--open,.app-card-open:focus-visible ~ .app-tooltip { opacity: 1; transform: translateY(0); visibility: visible; }
 .app-card:hover .launch-link,.app-card--description-open .launch-link,.app-card-open:focus-visible .launch-link { opacity: 0; }

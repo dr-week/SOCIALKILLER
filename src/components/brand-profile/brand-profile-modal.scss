@@ -8,6 +8,7 @@
   padding: 16px;
   background: rgba(5, 8, 16, 0.72);
   backdrop-filter: blur(8px);
+  animation: modalBackdropFade 220ms var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 .modal-card {
@@ -21,6 +22,7 @@
   background: var(--glass-bg, rgba(17, 20, 30, 0.86));
   backdrop-filter: blur(22px);
   box-shadow: var(--card-shadow, 0 20px 44px rgba(0, 0, 0, 0.55));
+  animation: modalCardPop 280ms var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 .modal-head {
