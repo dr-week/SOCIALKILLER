@@ -84,7 +84,7 @@ watch(activeView, (nextView, prevView) => {
     />
     <AdsWorkspace v-else-if="(activeView as string) === 'ads'" />
     <AiChatWorkspace v-else-if="(activeView as string) === 'ai-assistant'" />
-    <BotsWorkspace v-else-if="activeView === 'bots'" />
+    <BotsWorkspace v-else-if="activeView === 'bots'" :key="activeBrand.id" :brand-id="activeBrand.id" :brand-name="activeBrand.name" />
     <TabbedWorkspace v-else-if="activeView === 'insights'" :tabs="[{ id: 'audit', label: 'Audience Audit' }, { id: 'scout', label: 'Profile Scout' }]">
       <template #default="{ activeTab }">
         <div v-if="activeTab === 'audit'" class="audience-workspace-root"><AudienceAuditWorkspace :controller="controller" /></div>

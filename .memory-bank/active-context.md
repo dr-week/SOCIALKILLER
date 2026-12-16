@@ -1,6 +1,6 @@
 # Active Context
 
-Latest: Bots phase 1 done (runtime selector + streaming + Stop). Next: phase 2 thread store/turn-batcher/brand sandbox.
+Latest: Bots phase 2 done (brand sandboxes, turn batching, context builder). Next: thread rename/delete UI, Google sign-in, logs/crash DB.
 
 ## Current Focus
 - Added in-browser WebGPU AI engine (`@mlc-ai/web-llm`, `src/features/bots/browser-llm.worker.ts`, `src/features/bots/browser-llm.adapter.ts`) with OPFS progress tracking and `StreamEvent` compatibility.

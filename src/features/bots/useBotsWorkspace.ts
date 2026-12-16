@@ -5,20 +5,19 @@ import {
 } from './bot-roster'
 import { readRuntime, runReply, RUNTIME_KEY, type BotRuntime } from './bot-runtime'
 import { useChatStateMachine } from './chat-state-machine'
+import { readBrandJson, writeBrandJson } from './brand-namespace'
+import { createTurnBatcher } from './turn-batcher'
+import { runTurn } from './bot-turn'
 
 const BOTS_KEY = 'sk_bots_custom_v2'
 const THREADS_KEY = 'sk_bots_threads_v2'
 const REPORTS_KEY = 'sk_bots_reports_v2'
 const DRAWER_W_KEY = 'sk_bots_drawer_w'
 
-function readJson<T>(key: string, fallback: T): T {
-  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback } catch { return fallback }
-}
-
-export function useBotsWorkspace() {
-  const bots = ref<BotProfile[]>(readJson(BOTS_KEY, DEFAULT_BOTS))
-  const threads = ref<BotChatThread[]>(readJson(THREADS_KEY, []))
-  const reports = ref<BotReportItem[]>(readJson(REPORTS_KEY, []))
+export function useBotsWorkspace(brandId = 'default', brandName = 'Brand') {
+  const bots = ref<BotProfile[]>(readBrandJson(BOTS_KEY, brandId, DEFAULT_BOTS))
+  const threads = ref<BotChatThread[]>(readBrandJson(THREADS_KEY, brandId, []))
+  const reports = ref<BotReportItem[]>(readBrandJson(REPORTS_KEY, brandId, []))
   const activeBotId = ref(bots.value[0]?.id || DEFAULT_BOTS[0].id)
   const activeThreadId = ref<string | null>(threads.value[0]?.id || null)
   const drawerOpen = ref(true)
@@ -35,9 +34,9 @@ export function useBotsWorkspace() {
   const machine = useChatStateMachine()
   watch(runtime, v => { try { localStorage.setItem(RUNTIME_KEY, v) } catch {} })
 
-  watch(bots, v => { try { localStorage.setItem(BOTS_KEY, JSON.stringify(v)) } catch {} }, { deep: true })
-  watch(threads, v => { try { localStorage.setItem(THREADS_KEY, JSON.stringify(v.slice(0, 30))) } catch {} }, { deep: true })
-  watch(reports, v => { try { localStorage.setItem(REPORTS_KEY, JSON.stringify(v.slice(0, 20))) } catch {} }, { deep: true })
+  watch(bots, v => { writeBrandJson(BOTS_KEY, brandId, v) }, { deep: true })
+  watch(threads, v => { writeBrandJson(THREADS_KEY, brandId, v.slice(0, 30)) }, { deep: true })
+  watch(reports, v => { writeBrandJson(REPORTS_KEY, brandId, v.slice(0, 20)) }, { deep: true })
 
   const activeBot = computed(() => bots.value.find(b => b.id === activeBotId.value) || bots.value[0])
   const activeThread = computed(() => threads.value.find(t => t.id === activeThreadId.value) || null)
@@ -94,7 +93,17 @@ export function useBotsWorkspace() {
     }
   }
 
-  async function send(promptText?: string) {
+  const batcher = createTurnBatcher(async (joined) => {
+    const thread = batchThread
+    if (!thread) return
+    status.value = 'thinking'
+    await runTurn({ thread, text: joined, bot: activeBot.value, brandName, mode: mode.value, runtime: runtime.value, machine, reports })
+    status.value = 'done'; machine.setPhase('idle')
+  })
+  let batchThread: BotChatThread | null = null
+
+  /** Adds the user message instantly; replies are batched so rapid messages cost one call. */
+  function send(promptText?: string) {
     const text = (promptText ?? input.value).trim()
     if ((!text && !attachments.value.length) || status.value === 'thinking') return
     if (!promptText) input.value = ''
@@ -104,29 +113,19 @@ export function useBotsWorkspace() {
       threads.value.unshift(thread); activeThreadId.value = thread.id
     }
     thread.messages.push({ id: `u_${Date.now()}`, role: 'user', text: text || '(attached files)', attachments: [...attachments.value] })
-    attachments.value = []; status.value = 'thinking'
-    const signal = machine.beginTurn()
-    const reply = { id: `a_${Date.now()}`, role: 'assistant' as const, text: '', provider: runtime.value as string }
-    try {
-      const r = await runReply({
-        runtime: runtime.value, botId: activeBot.value.id, mode: mode.value,
-        system: activeBot.value.instructions || '', text, signal,
-        onToken: t => { if (!reply.text) thread!.messages.push(reply); reply.text = t; machine.setPhase('streaming') },
-      })
-      if (!thread.messages.includes(reply)) thread.messages.push(reply)
-      reply.text = r.text; reply.provider = r.provider
-      if (r.text.length > 160) reports.value.unshift({ id: `rep_${Date.now()}`, botId: activeBot.value.id, title: thread.title, content: r.text, createdAt: new Date().toISOString() })
-    } catch {
-      if (signal.aborted) { if (!thread.messages.includes(reply)) thread.messages.push({ ...reply, text: '(stopped)' }) }
-      else {
-        if (!thread.messages.includes(reply)) thread.messages.push(reply)
-        reply.provider = 'offline-demo'
-        reply.text = `[Demo Mode · ${activeBot.value.name} (${mode.value})]\nReady to execute "${text}". Connect your local backend or pick Instant Local (WebLLM).`
-      }
-    } finally { status.value = 'done'; machine.setPhase('idle') }
+    attachments.value = []
+    batchThread = thread
+    status.value = 'waiting'
+    batcher.push(text || '(attached files)')
   }
 
-  function stop() { machine.stop(); status.value = 'done' }
+  function renameThread(id: string, title: string) { const t = threads.value.find(x => x.id === id); if (t && title.trim()) t.title = title.trim() }
+  function deleteThread(id: string) {
+    threads.value = threads.value.filter(t => t.id !== id)
+    if (activeThreadId.value === id) activeThreadId.value = null
+  }
+
+  function stop() { batcher.cancel(); machine.stop(); status.value = 'done' }
 
   function setDrawerWidth(w: number) {
     drawerWidth.value = Math.min(380, Math.max(220, Math.round(w)))
@@ -134,5 +133,5 @@ export function useBotsWorkspace() {
   }
   function resetDrawerWidth() { setDrawerWidth(260) }
 
-  return { bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth, showCreateModal, editingBot, mode, status, runtime, stop, input, attachments, isRecording, messages, selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send }
+  return { bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth, showCreateModal, editingBot, mode, status, runtime, stop, renameThread, deleteThread, input, attachments, isRecording, messages, selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send }
 }

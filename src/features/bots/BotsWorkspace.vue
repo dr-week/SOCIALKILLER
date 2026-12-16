@@ -41,7 +41,7 @@
                 <option value="Auto">Auto · Active Agent</option>
                 <option value="Deep">Deep · Active Agent</option>
               </select>
-              <BotRuntimeBar v-model:runtime="runtime" :busy="status === 'thinking'" @stop="stop" />
+              <BotRuntimeBar v-model:runtime="runtime" :busy="status === 'thinking' || status === 'waiting'" @stop="stop" />
             </div>
           </div>
         </div>
@@ -104,10 +104,11 @@ import BotComposer from './BotComposer.vue'
 import CreateBotModal from './CreateBotModal.vue'
 import './bots.scss'
 
+const props = withDefaults(defineProps<{ brandId?: string; brandName?: string }>(), { brandId: 'default', brandName: 'Brand' })
 const { isDemoMode } = useDemoMode()
 const {
   bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth,
   showCreateModal, editingBot, mode, status, runtime, stop, input, attachments, isRecording, messages,
   selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send
-} = useBotsWorkspace()
+} = useBotsWorkspace(props.brandId, props.brandName)
 </script>

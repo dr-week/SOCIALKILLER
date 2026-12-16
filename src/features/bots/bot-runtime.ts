@@ -17,6 +17,7 @@ export interface ReplyRequest {
   mode: string
   system: string
   text: string
+  history?: Array<{ role: string; content: string }>
   signal: AbortSignal
   onToken: (token: string) => void
 }
@@ -26,6 +27,7 @@ export async function runReply(req: ReplyRequest): Promise<{ text: string; provi
   if (req.runtime === 'local') {
     const messages = [
       { role: 'system', content: req.system || 'You are a concise social-media marketing assistant.' },
+      ...(req.history || []),
       { role: 'user', content: req.text },
     ]
     let out = ''
