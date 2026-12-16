@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.hero-headline-stage { display: flex; min-height: 46px; align-items: center; }
+.hero-headline-stage { display: flex; min-height: 46px; align-items: center; justify-content: center; text-align: center; }
 .hero-headline { margin: 0; font: 750 clamp(24px, 2.7vw, 34px)/1.18 Manrope, sans-serif; letter-spacing: -.045em; }
 .heading-highlight { background: linear-gradient(100deg, #72d9f3, #bd9aff 55%, #ff9aab); background-clip: text; color: transparent; -webkit-background-clip: text; }
 

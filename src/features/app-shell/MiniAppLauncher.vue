@@ -2,7 +2,6 @@
 import { ArrowRight, Clock3, ExternalLink, Layers, Menu } from 'lucide-vue-next'
 import HeroHeadlineRotator from './HeroHeadlineRotator.vue'
 import HeroSearchBar from './HeroSearchBar.vue'
-import TopbarBrandSwitcher from '../../components/TopbarBrandSwitcher.vue'
 import { useMiniAppLauncher } from './useMiniAppLauncher'
 import { vStagger } from '../../shared/motion/items'
 import type { BrandProfile } from '../../types/brand'
@@ -37,21 +36,17 @@ const {
         <button type="button" class="mobile-menu-trigger" aria-label="Open navigation" @click="emit('toggleMenu')">
           <Menu :size="18" />
         </button>
-        <TopbarBrandSwitcher
-          v-if="activeBrand && brands?.length"
-          class="hero-brand-switcher"
-          :brands="brands"
-          :active-brand="activeBrand"
-          @select-brand="emit('selectBrand', $event)"
-          @create-brand="(name, focus) => emit('createBrand', name, focus)"
-        />
       </div>
       <div class="launcher-hero-main">
         <HeroHeadlineRotator />
         <HeroSearchBar
           :model-value="searchQuery || ''"
+          :active-brand="activeBrand"
+          :brands="brands"
           @update:model-value="emit('update:searchQuery', $event)"
           @submit="submitSearch"
+          @select-brand="emit('selectBrand', $event)"
+          @create-brand="(name, focus) => emit('createBrand', name, focus)"
         />
       </div>
     </header>

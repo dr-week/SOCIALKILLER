@@ -24,8 +24,8 @@
   -webkit-mask-image: radial-gradient(circle at center, #000 32%, transparent 72%);
   content: '';
 }
-.launcher-hero-main { position: relative; z-index: 1; width: 100%; padding-right: 170px; }
-.launcher-hero-top { position: absolute; top: 20px; right: 24px; z-index: 5; display: flex; align-items: center; gap: 12px; }
+.launcher-hero-main { position: relative; z-index: 1; display: flex; width: 100%; flex-direction: column; align-items: center; text-align: center; }
+.launcher-hero-top { position: absolute; top: 18px; left: 18px; z-index: 5; display: none; align-items: center; }
 .mobile-menu-trigger { display: none; width: 36px; height: 36px; align-items: center; justify-content: center; border: 1px solid var(--glass-border); border-radius: 10px; background: var(--surface-raised); color: var(--ink); cursor: pointer; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
 .section-heading h2 { margin: 0; font-size: 15px; }
@@ -77,9 +77,8 @@
   .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
-  .launcher-heading { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .launcher-hero-top { position: relative; top: auto; right: auto; width: 100%; justify-content: space-between; }
-  .launcher-hero-main { padding-right: 0; }
+  .launcher-heading { flex-direction: column; align-items: center; gap: 14px; }
+  .launcher-hero-top { display: flex; position: relative; top: auto; left: auto; width: 100%; justify-content: flex-start; }
   .mobile-menu-trigger { display: inline-flex; }
 }
 @media (max-width: 620px) {

@@ -52,3 +52,7 @@
 - Added `getSidebarIndex(view)` in `sidebar-groups.ts` and dynamic `view-slide-down` / `view-slide-up` (`320ms cubic-bezier(0.2, 0.0, 0, 1.0)`) in `AppWorkspaceContent.vue` & `motion.scss`.
 - Updated sidebar drawer & `.main-area` to `400ms cubic-bezier(0.32, 0.72, 0, 1)` with staggered `40ms` label fade-in on open and instant fade on close in `MiniAppNavigation.vue`.
 - Updated `.brand-orbital` to `6s linear` rim + `3.5s` `-2px` micro-float, plus `280ms cubic-bezier(0.05, 0.7, 0.1, 1.0)` click spring (`brand-mark--spring`) in `AppSidebar.vue` & `app-sidebar.scss`.
+
+## 2026-12-16 14:52 UTC — Combined Centered Expanding Search & Workspace Pill
+- Merged `TopbarBrandSwitcher` inside `HeroSearchBar.vue` (right-aligned behind a `1px` divider).
+- Added CSS `inline-grid` text sizer so the combined pill expands horizontally as the user types while staying center-aligned beneath the centered `HeroHeadlineRotator.vue`.
