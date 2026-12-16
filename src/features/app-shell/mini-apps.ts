@@ -51,7 +51,8 @@ export const APP_NAVIGATION: MiniApp[] = [
   { id: 'automations', label: 'Automation Studio', category: 'Operate', description: '✦ Triggers · ◈ Conditions · ▹ Auto-Drafts', view: MINI_APP_ROUTES.automations, icon: GitBranch, accent: '#b495ff', visual: 'flow', background: automationsBackground, status: 'Available' },
   { id: 'android-builder', label: 'Android Build Studio', category: 'Build', description: '✦ JDK/SDK Check · ◈ APK & AAB Builds', view: MINI_APP_ROUTES['android-builder'], icon: Smartphone, accent: '#72d9a8', visual: 'isometric', background: androidBuilderBackground, status: 'Available' },
   { id: 'leads', label: 'Leads & CRM', category: 'Grow', description: '✦ Comment-to-Lead · ◈ Kanban Pipeline · ▹ CSV Export', view: MINI_APP_ROUTES.leads, icon: Target, accent: '#59ddb6', visual: 'flow', status: 'Available' },
-  { id: 'ads', label: 'Ads & Media Buying', category: 'Grow', description: '✦ QUBO Budget · ◈ Bandits · ▹ Paper-Trade HITL', view: 'ads' as any, icon: ChartNoAxesCombined, accent: '#6366f1', visual: 'radar', status: 'Available' }
+  { id: 'ads', label: 'Ads & Media Buying', category: 'Grow', description: '✦ QUBO Budget · ◈ Bandits · ▹ Paper-Trade HITL', view: 'ads' as any, icon: ChartNoAxesCombined, accent: '#6366f1', visual: 'radar', status: 'Available' },
+  { id: 'ai-assistant', label: 'AI Bot & Copilot', category: 'Scale', description: '✦ Grok/GPT-Style Chat · ◈ Copywriter · ▹ Ad Strategist', view: 'ai-assistant' as any, icon: Bot, accent: '#ff7b88', visual: 'nebula', status: 'Available' }
 ]
 
 export const ROADMAP_APPS: Array<Omit<MiniApp, 'view'>> = [
