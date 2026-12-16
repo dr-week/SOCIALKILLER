@@ -84,6 +84,7 @@
     "@capacitor/filesystem": "^8.1.3",
     "@capacitor/share": "^8.0.3",
     "@formkit/auto-animate": "^0.10.2",
+    "@mlc-ai/web-llm": "^0.2.89",
     "@primevue/themes": "^4.5.4",
     "@zuari/dom": "file:vendor/zuari/zuari-dom-0.1.0.tgz",
     "@zuari/glyphs": "file:vendor/zuari/zuari-glyphs-0.1.0.tgz",

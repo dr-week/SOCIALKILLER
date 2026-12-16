@@ -74,3 +74,6 @@
 ## 2026-12-16 15:42 UTC — Ease-In-Out Motion Unification & Bots Orchestration Modules
 - Standardized `_motion-tokens.scss` and `src/shared/motion/tokens.ts` on `ease-in-out` (`cubic-bezier(0.42, 0, 0.58, 1)` / `cubic-bezier(0.65, 0, 0.35, 1)`), updating `HeroHeadlineRotator.vue`, `app-sidebar.scss`, and `styles.scss`.
 - Created micro-modular Bots orchestration: `src/features/bots/chat-state-machine.ts` (`MAX_TOOL_STEPS = 4`), `sse-stream.client.ts`, `tool-registry.ts`, `hitl-gate.ts`, and `workers/chat-proxy/provider-router.ts` (`Gemini → OpenRouter → Groq` failover).
+
+## 2026-12-16 15:52 UTC — In-Browser WebLLM Worker & Adapter
+- Installed `@mlc-ai/web-llm` (`0.2.89`) and created `src/features/bots/browser-llm.worker.ts` + `src/features/bots/browser-llm.adapter.ts` (`< 150` LOC each) for zero-API-key WebGPU streaming chat with `navigator.gpu` check and OPFS download progress.

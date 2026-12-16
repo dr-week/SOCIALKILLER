@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Unified all UI/UX animations onto `ease-in-out` (`_motion-tokens.scss`, `tokens.ts`, `HeroHeadlineRotator.vue`, `app-sidebar.scss`, `styles.scss`) and scaffolded micro-modular Bots orchestration (`chat-state-machine.ts`, `sse-stream.client.ts`, `tool-registry.ts`, `hitl-gate.ts`, `workers/chat-proxy/provider-router.ts`).
+- Added in-browser WebGPU AI engine (`@mlc-ai/web-llm`, `src/features/bots/browser-llm.worker.ts`, `src/features/bots/browser-llm.adapter.ts`) with OPFS progress tracking and `StreamEvent` compatibility.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items
