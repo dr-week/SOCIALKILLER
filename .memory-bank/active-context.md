@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Symmetric 3×3 Home grid (uniform card sizes, removed `Workspaces` heading and all indicator dots), full-width `HeroSearchBar.vue` with `Command` icon aligned flush with cards, and blue ease-out typing reveal in `HeroHeadlineRotator.vue`.
+- Unified all UI/UX animations onto `ease-in-out` (`_motion-tokens.scss`, `tokens.ts`, `HeroHeadlineRotator.vue`, `app-sidebar.scss`, `styles.scss`) and scaffolded micro-modular Bots orchestration (`chat-state-machine.ts`, `sse-stream.client.ts`, `tool-registry.ts`, `hitl-gate.ts`, `workers/chat-proxy/provider-router.ts`).
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

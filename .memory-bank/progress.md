@@ -70,3 +70,7 @@
 - Made all 9 workspace cards uniform 1-column size in a symmetric 3×3 grid (`useMiniAppLauncher.ts`).
 - Matched `HeroSearchBar.vue` width (`100%`) to the card grid and replaced the magnifying glass with `Command`.
 - Updated `HeroHeadlineRotator.vue` with blue gradient accent (`#38bdf8` → `#60a5fa` → `#818cf8`) and smooth ease-out typing clip-path reveal.
+
+## 2026-12-16 15:42 UTC — Ease-In-Out Motion Unification & Bots Orchestration Modules
+- Standardized `_motion-tokens.scss` and `src/shared/motion/tokens.ts` on `ease-in-out` (`cubic-bezier(0.42, 0, 0.58, 1)` / `cubic-bezier(0.65, 0, 0.35, 1)`), updating `HeroHeadlineRotator.vue`, `app-sidebar.scss`, and `styles.scss`.
+- Created micro-modular Bots orchestration: `src/features/bots/chat-state-machine.ts` (`MAX_TOOL_STEPS = 4`), `sse-stream.client.ts`, `tool-registry.ts`, `hitl-gate.ts`, and `workers/chat-proxy/provider-router.ts` (`Gemini → OpenRouter → Groq` failover).

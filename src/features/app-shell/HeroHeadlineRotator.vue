@@ -42,7 +42,7 @@ onBeforeUnmount(() => {
 
 .hero-headline-enter-active,
 .hero-headline-leave-active {
-  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 420ms cubic-bezier(0.16, 1, 0.3, 1), clip-path 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 420ms var(--ease-in-out-cubic, cubic-bezier(0.65, 0, 0.35, 1)), transform 420ms var(--ease-in-out-cubic, cubic-bezier(0.65, 0, 0.35, 1)), clip-path 480ms var(--ease-in-out-cubic, cubic-bezier(0.65, 0, 0.35, 1));
 }
 .hero-headline-enter-from { opacity: 0; transform: translateY(6px); clip-path: inset(0 100% 0 0); }
 .hero-headline-enter-to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }

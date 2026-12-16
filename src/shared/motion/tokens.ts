@@ -11,9 +11,9 @@ export interface MotionPreset {
 }
 
 export const MOTION_EASING = {
-  smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
-  spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-  brush: 'cubic-bezier(0.16, 1, 0.3, 1)',
+  smooth: 'cubic-bezier(0.42, 0, 0.58, 1)',
+  spring: 'cubic-bezier(0.65, 0, 0.35, 1)',
+  brush: 'cubic-bezier(0.42, 0, 0.58, 1)',
 } as const
 
 export const ZUARI_ANIMATION_PRESETS: Record<MotionPresetName, MotionPreset> = {
