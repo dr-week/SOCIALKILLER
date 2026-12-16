@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Polished official sidebar (`app-sidebar.scss`, `MiniAppNavigation.vue`, `AppSidebar.vue`) with animated glowing orange-coral-violet right border, unified frosted-glass icon wells, glassmorphic active pill, rabbit brand glow, and compact icon-only Settings footer so `Sign in / Storage` never wraps.
+- Restored per-item sidebar colors from shared `app-colors.ts` (synced with `mini-apps.ts`) and bound `--active-accent` on `.sidebar` so the active pill and animated right-edge glowing border shift color smoothly (`350ms ease`) across sections.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

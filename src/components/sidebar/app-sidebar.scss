@@ -25,9 +25,16 @@
   bottom: 0;
   width: 1px;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 0%, #FF6B35 28%, #FF4D6D 55%, #7C3AED 78%, transparent 100%);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--active-accent, #FF6B35) 30%,
+    color-mix(in srgb, var(--active-accent, #FF6B35) 65%, #7C3AED) 62%,
+    transparent 100%
+  );
   background-size: 100% 220%;
   animation: sidebarEdgeFlow 7s linear infinite;
+  transition: background 350ms ease;
 }
 
 .sidebar::before {

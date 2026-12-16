@@ -4,6 +4,7 @@ import {
   Images, LineChart, MessageSquareText, PanelsTopLeft, Target
 } from 'lucide-vue-next'
 import type { View } from '../../types'
+import { APP_COLORS } from './app-colors'
 
 export interface SidebarNavItem {
   id: string
@@ -23,31 +24,31 @@ export const SIDEBAR_GROUPS: SidebarNavGroup[] = [
   {
     label: 'CORE',
     items: [
-      { id: 'home', label: 'Apps', view: 'app-launcher', icon: PanelsTopLeft, accent: '#ff7b88' },
-      { id: 'bots', label: 'Bots', view: 'bots', icon: Bot, accent: '#6366f1', matchViews: ['ai-assistant'] },
+      { id: 'home', label: 'Apps', view: 'app-launcher', icon: PanelsTopLeft, accent: APP_COLORS.home },
+      { id: 'bots', label: 'Bots', view: 'bots', icon: Bot, accent: APP_COLORS.bots, matchViews: ['ai-assistant'] },
     ],
   },
   {
     label: 'SOCIAL MEDIA',
     items: [
-      { id: 'planner', label: 'Planner', view: 'social-publisher', icon: CalendarDays, accent: '#ff7b88' },
-      { id: 'engage', label: 'Engage', view: 'community-inbox', icon: MessageSquareText, accent: '#b495ff' },
-      { id: 'insights', label: 'Insights', view: 'insights', icon: LineChart, accent: '#59ddb6', matchViews: ['overview', 'profile-scout'] },
+      { id: 'planner', label: 'Planner', view: 'social-publisher', icon: CalendarDays, accent: APP_COLORS.planner },
+      { id: 'engage', label: 'Engage', view: 'community-inbox', icon: MessageSquareText, accent: APP_COLORS.engage },
+      { id: 'insights', label: 'Insights', view: 'insights', icon: LineChart, accent: APP_COLORS.insights, matchViews: ['overview', 'profile-scout'] },
     ],
   },
   {
     label: 'CREATIVE',
     items: [
-      { id: 'content-hub', label: 'Content Studio', view: 'content-hub', icon: Clapperboard, accent: '#ed8fff', matchViews: ['content-studio', 'script-studio'] },
-      { id: 'brand-assets', label: 'Brand & Assets', view: 'brand-assets', icon: Images, accent: '#59ddb6', matchViews: ['asset-manager', 'design-system'] },
+      { id: 'content-hub', label: 'Content Studio', view: 'content-hub', icon: Clapperboard, accent: APP_COLORS['content-hub'], matchViews: ['content-studio', 'script-studio'] },
+      { id: 'brand-assets', label: 'Brand & Assets', view: 'brand-assets', icon: Images, accent: APP_COLORS['brand-assets'], matchViews: ['asset-manager', 'design-system'] },
     ],
   },
   {
     label: 'GROWTH & OPS',
     items: [
-      { id: 'automations-hub', label: 'Automations', view: 'automations-hub', icon: GitBranch, accent: '#b495ff', matchViews: ['workflows', 'automation-studio'] },
-      { id: 'leads', label: 'Leads & CRM', view: 'leads', icon: Target, accent: '#59ddb6' },
-      { id: 'ads', label: 'Ads & Media', view: 'ads', icon: ChartNoAxesCombined, accent: '#6366f1' },
+      { id: 'automations-hub', label: 'Automations', view: 'automations-hub', icon: GitBranch, accent: APP_COLORS['automations-hub'], matchViews: ['workflows', 'automation-studio'] },
+      { id: 'leads', label: 'Leads & CRM', view: 'leads', icon: Target, accent: APP_COLORS.leads },
+      { id: 'ads', label: 'Ads & Media', view: 'ads', icon: ChartNoAxesCombined, accent: APP_COLORS.ads },
     ],
   },
 ]
