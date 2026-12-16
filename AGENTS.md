@@ -1,19 +1,21 @@
 # SOCIALKILLER (FoundryDesk) — Repository Rules for AI Agents
 
-## 1. Non-Negotiable Architecture Invariants
-- **Strict `< 150` LOC Gate**: Every source file must stay strictly below `150` lines (`npm run check:file-size`).
+## 1. Mandatory Session Startup
+Before planning or editing any task, read these three compact files:
+1. `.memory-bank/product-context.md`
+2. `.memory-bank/system-architecture.md`
+3. `.memory-bank/active-context.md`
+
+## 2. Non-Negotiable Architecture Invariants
+- **Strict `< 150` LOC Gate**: Every source file must stay strictly below `150` lines (`pnpm check:file-size`).
+- **Package Manager**: Use `pnpm` (or `npm` scripts cleanly without breaking lockfiles).
 - **`$0/month` Local-First Hosting**: Static GitHub Pages (`https://dr-week.github.io/SOCIALKILLER/`) must gracefully fall back to Demo Mode when `/api/*` is offline.
 - **No Guessing**: Always inspect active files before editing. Do not edit dead/unused components.
 - **Safety-First Ad Buying**: Paper-Trade HITL default (`±15%` max budget shift, `>2x` hourly burn circuit breaker).
 
-## 2. Mandatory SDLC & Verification Gate
-- **One Atomic Task**: Complete every checklist item before declaring done.
-- **Local Hooks**: `.githooks/pre-commit` enforces `check:file-size` + `lint`; `.githooks/commit-msg` enforces Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`).
-- **Before Finishing**: Always run `npm run check:file-size && npm run build && npm run lint` and report:
-  1. Exact file paths edited
-  2. Confirmation of every requested checklist item
-  3. Build/lint result and commit SHA
-
-## 3. Living Context & Docs
-- Update `docs/CONTEXT_LEDGER.md` when system state, invariants, or next priorities change.
-- Keep all docs categorized under Diátaxis (`docs/adr/`, `docs/AUTOMATION_RUNBOOK.md`, `docs/CONTEXT_LEDGER.md`).
+## 3. Mandatory SDLC, Memory & Verification Gate
+- **Local Hooks**: `.githooks/pre-commit` (`check:file-size` + `lint`), `.githooks/commit-msg` (Conventional Commits), `.githooks/post-commit` (zero-token append to `.memory-bank/commit-log.md`).
+- **Before Finishing**:
+  1. Run `pnpm context:check && pnpm check:file-size && pnpm build && pnpm lint`.
+  2. Update `.memory-bank/active-context.md` and append a timestamped entry to `.memory-bank/progress.md`.
+  3. Report exact file paths edited, checklist confirmation, build/lint result, and commit SHA.

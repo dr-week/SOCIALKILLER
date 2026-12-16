@@ -1,0 +1,7 @@
+# Progress Ledger
+
+- `2026-11-28` (`5d98360`): Implemented 5-Phase Micro-Modular Ad Buying AI (`qubo-budget-solver.mjs`, `bandit-allocator.mjs`, `spend-guardrails.mjs`, `AdsWorkspace.vue`, `release-apk.yml`).
+- `2026-12-16` (`d9e3d7f` / `f09846d` / `5daf643` / `55e54d4`): Operationalized `agent-knowledge/` (`platform-scheduling-rules.mjs`, `danger-labs-voice-guard.mjs`, `posting-history-loader.mjs`, `pre-flight-guard.mjs`, `bot-selector-registry.mjs`) and shipped `AI Bot & Copilot`.
+- `2026-12-16` (`d535a12`): Implemented 7-layer SDLC automation pipeline (`.githooks/`, parallel `ci.yml`, `security.yml`, `e2e-smoke.yml`, `dependabot.yml`, `release-drafter.yml`, post-deploy Pages smoke check).
+- `2026-12-16` (`6fe7d1d` / `5945946`): Unified `60px` header, moved auth/storage to `SidebarProfilePanel.vue`, added animated logo drawer toggle, and placed `Bots` at 2nd drawer position between `Apps` and `Planner`.
+- `2026-12-16`: Initialized `.memory-bank/` and zero-token `post-commit` logging (`scripts/log-commit.mjs`, `scripts/context-check.mjs`).

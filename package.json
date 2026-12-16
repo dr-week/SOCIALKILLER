@@ -31,6 +31,7 @@
     "launch": "node auto-launch.mjs",
     "diagnose": "node scripts/diagnostics.mjs",
     "check:file-size": "node scripts/check-file-size.mjs",
+    "context:check": "node scripts/context-check.mjs",
     "check:file-size:report": "node scripts/check-file-size.mjs --verbose",
     "monolith:audit": "node scripts/monolith-audit.mjs",
     "repo:map": "node scripts/repo-map.mjs",
