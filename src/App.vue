@@ -3,7 +3,6 @@ import { computed, ref } from 'vue'
 import { TooltipProvider } from 'reka-ui'
 import AppSidebar from './components/AppSidebar.vue'
 import AppTopbar from './components/AppTopbar.vue'
-import BrandWorkspaceHeader from './components/BrandWorkspaceHeader.vue'
 import BrandProfileModal from './components/BrandProfileModal.vue'
 import AppWorkspaceContent from './features/app-shell/AppWorkspaceContent.vue'
 import UiToastHost from './shared/ui/UiToastHost.vue'
@@ -91,24 +90,14 @@ function handleSearchSubmit(query: string) {
         v-model:menuOpen="menuOpen"
         v-model:searchQuery="search"
         :has-data="followers.length > 0 || following.length > 0"
+        :brands="brands"
+        :active-brand="activeBrand"
         @update:active-view="activeView = $event"
         @search-submit="handleSearchSubmit"
+        @select-brand="selectBrand"
+        @create-brand="createCompanyWorkspace"
       />
       <div class="content-wrap">
-        <BrandWorkspaceHeader
-          :brands="brands"
-          :archived-brands="archivedBrands"
-          :active-brand="activeBrand"
-          :audience-handle="currentAccountUsername"
-          :audience-followers-count="followers.length"
-          :audience-unfollowers-count="notFollowingBack.length"
-          @select-brand="selectBrand"
-          @create-brand="createCompanyWorkspace"
-          @archive-brand="brandId => updateWorkspaceArchive(brandId, true)"
-          @restore-brand="brandId => updateWorkspaceArchive(brandId, false)"
-          @open-profile-modal="showProfileModal = true"
-          @open-audience="activeView = 'overview'"
-        />
         <BrandProfileModal
           v-if="showProfileModal"
           :brand="activeBrand"

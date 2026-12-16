@@ -6,3 +6,4 @@
 - `2026-12-16` (`6fe7d1d` / `5945946`): Unified `60px` header, moved auth/storage to `SidebarProfilePanel.vue`, added animated logo drawer toggle, and placed `Bots` at 2nd drawer position between `Apps` and `Planner`.
 - `2026-12-16`: Initialized `.memory-bank/` and zero-token `post-commit` logging (`scripts/log-commit.mjs`, `scripts/context-check.mjs`).
 - `2026-12-16`: Reorganized sidebar into 4 categorized groups (10 items) with `TabbedWorkspace.vue`, `Labs / Dev` in Apps, and `Connections` / `Workspaces` in Settings.
+- `2026-12-16`: Removed `BrandWorkspaceHeader` sub-header bar and added top-right `TopbarBrandSwitcher.vue` pill & popover.

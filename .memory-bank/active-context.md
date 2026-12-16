@@ -1,8 +1,8 @@
 # Active Context
 
 ## Current Focus
-- Sidebar reorganized into 4 categorized groups (`CORE`: Apps + Bots; `SOCIAL MEDIA`: Planner, Engage, Insights; `CREATIVE`: Content Studio, Brand & Assets; `GROWTH & OPS`: Automations, Leads & CRM, Ads & Media) with internal tabs, Labs/Dev in Apps, and Connections/Workspaces in Settings.
-- Zero-token `.memory-bank/` and `post-commit` logging active.
+- Removed redundant `BrandWorkspaceHeader` sub-header (`Goa, India`, `Audience Audit`, `Brand Profile`) and moved the compact `TopbarBrandSwitcher` (`DA · Danger Labs ⌄` + popover) to the top-right header.
+- 4-group sidebar (`CORE`, `SOCIAL MEDIA`, `CREATIVE`, `GROWTH & OPS`) and zero-token `.memory-bank/` active.
 
 ## Known Open Items
 - Grok's 46-file `agent-knowledge` `.zip` pending upload into `agent-knowledge/`.
