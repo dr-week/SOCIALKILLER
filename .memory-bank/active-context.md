@@ -1,11 +1,11 @@
 # Active Context
 
-Latest: Shipped 4-Step Autonomous Content Engine (`/api/engine/*`, 4-Agent Script Engine v2 + `absurd-lowpoly-content-engine` `/v1` sidecar bridge, RSS/metrics Bandit→QUBO watchers, `9:16` `-14 LUFS` FFmpeg/ASS + Vision QC + R2 SigV4 uploader, 6-platform short-video dispatcher, Telegram 1-tap approval + `/stop` kill switch, `"DOCTOR"` keyword → 1 Private-Reply DM → Lead CRM responder, and `ContentEngineV2Panel.vue` with static GitHub Pages Demo Mode).
+Latest: Shipped 5-Stage Hybrid SDLC (`specs/KANBAN.md` WIP `<=2`, `pnpm sdlc:check`, `pnpm sdlc:triage`, `.github/skills/hybrid-sdlc/SKILL.md`, ADR `0002`) + zero-clutter ecosystem micro-modules (`cc0-asset-hub.mjs` + `Cc0AssetSearchBar.vue` in Content Studio, `audio-dsp-filters.mjs`, `director/cast-lock.mjs`, `contact-sheet-qc.mjs` `3x2` Vision QC saving 83% tokens, `social-pulse-watcher.mjs` 30-day HN/Reddit pulse, and `CLI-Anything` `sdlc` / `cast-audit` commands).
 
 ## Current Focus
-- Closed-loop Content Engine runs online (`/api/engine/run` + optional `ABSURD_ENGINE_URL` sidecar) and offline on static GitHub Pages (`engine-v2-client.ts`).
-- Bots chat works both online (`/api/bots/chat` → `Ollama → Gemini → tools`) and on static GitHub Pages (`WebLLM` / local `BYOK` Gemini key / `bot-offline-responder.ts`).
-- Google Sign-In works both online (`POST /api/auth/google/verify` HttpOnly cookie) and on static GitHub Pages, isolating sandboxes by `(userId, brandId)`.
+- Hybrid SDLC enforces `specs/<feature>.md` contracts, `WIP <= 2` Kanban isolation, `dev` branch CI verification, and SQLite `bot_crashes` → Backlog triage.
+- Closed-loop Content Engine + Content Studio CC0 Asset Finder run online and gracefully fall back to static GitHub Pages Demo Mode.
+- Bots chat (`Ollama → Gemini → WebLLM`) and Google Sign-In (`(userId, brandId)` tenancy) active.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

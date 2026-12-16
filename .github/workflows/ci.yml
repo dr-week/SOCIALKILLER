@@ -2,10 +2,10 @@ name: Project verification
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, dev]
     paths-ignore: ['docs/**', 'agent-knowledge/**', '*.md']
   pull_request:
-    branches: [main, master]
+    branches: [main, master, dev]
 
 permissions:
   contents: read

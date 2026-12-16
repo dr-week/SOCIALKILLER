@@ -8,6 +8,7 @@ import {
   type CreativeVideoItem
 } from '../domain/creative-hub'
 import CreativeVideoCard from './creative-hub/CreativeVideoCard.vue'
+import Cc0AssetSearchBar from './creative-hub/Cc0AssetSearchBar.vue'
 
 const props = defineProps<{
   brandHandle?: string
@@ -47,6 +48,8 @@ function getCaptionsForItem(item: CreativeVideoItem): string[] {
     <div class="panel-heading">
       <h2><Sparkles :size="16" style="vertical-align: -2px; margin-right: 6px; color: #c084fc;" />Content Studio</h2>
     </div>
+
+    <Cc0AssetSearchBar />
 
     <div class="creative-filter-bar">
       <div class="category-chips">

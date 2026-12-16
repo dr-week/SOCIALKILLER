@@ -26,6 +26,14 @@ declare global {
   }
 }
 
+export function getGisHint(): string {
+  if (!PUBLIC_GOOGLE_CLIENT_ID) return 'Google Client ID missing: set VITE_GOOGLE_CLIENT_ID.'
+  if (typeof window !== 'undefined' && !window.google?.accounts?.id) {
+    return 'Google script blocked or offline. Check ad-blockers/network, or continue as Guest (Demo Mode).'
+  }
+  return `If Google shows origin_mismatch, add ${typeof window !== 'undefined' ? window.location.origin : 'this origin'} to Authorized JavaScript origins.`
+}
+
 let scriptPromise: Promise<GisAccountsId | null> | null = null
 let activeCallback: ((credential: string) => void) | null = null
 let initialized = false

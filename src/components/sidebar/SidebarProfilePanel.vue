@@ -27,6 +27,7 @@
       <span>Sign out</span>
     </button>
 
+    <p v-if="currentUser.provider !== 'google'" class="profile-error">{{ gisHint }}</p>
     <p v-if="authError" class="profile-error">{{ authError }}</p>
 
     <label class="profile-field">
@@ -49,7 +50,7 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { ArrowLeft, LogIn, LogOut, RefreshCw } from 'lucide-vue-next'
 import { useUserStorage, type StorageTarget } from '../../domain/storage/user-storage'
-import { mountGoogleSignInButton } from '../../domain/storage/google-gis'
+import { mountGoogleSignInButton, getGisHint } from '../../domain/storage/google-gis'
 import { vMotion } from '../../shared/motion/surfaces'
 
 defineEmits<{ (event: 'back'): void }>()
@@ -57,12 +58,14 @@ const { storageTarget, currentUser, authError, setStorageTarget, refreshAuthUser
 const syncing = ref(false)
 const gisBtnRef = ref<HTMLElement | null>(null)
 const gisMounted = ref(false)
+const gisHint = ref('')
 const initials = computed(() => currentUser.value.name.slice(0, 2).toUpperCase())
 
 async function tryMountGis() {
   await nextTick()
   if (currentUser.value.provider === 'google' || !gisBtnRef.value) return
   gisMounted.value = await mountGoogleSignInButton(gisBtnRef.value, applyGoogleCredential)
+  gisHint.value = getGisHint()
 }
 
 function onTargetChange(e: Event) {

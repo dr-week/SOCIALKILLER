@@ -17,12 +17,14 @@ import { getDailySpendUsd, ENGINE_PROFILES } from '../media/media-profiles.mjs'
 import { dispatchToSixPlatforms } from '../posting/short-video-matrix.mjs'
 import { buildTelegramApprovalCard, sendTelegramMessage, handleTelegramBotCommand } from '../integrations/telegram/telegram-approval-bot.mjs'
 import { processKeywordCommentLead } from '../marketing/leads/keyword-lead-responder.mjs'
+import { handleContentEngineExtraRoutes } from './content-engine-extra-routes.mjs'
 
 export async function handleContentEngineRoutes({ req, res, url, json, readJsonBody }) {
   if (!url.pathname.startsWith('/api/engine')) return false
   const brandId = url.searchParams.get('brandId') || 'danger-labs'
 
   try {
+    if (await handleContentEngineExtraRoutes({ req, res, url, json, readJsonBody, brandId })) return true
     if (req.method === 'GET' && url.pathname === '/api/engine/status') {
       const sidecar = await pingAbsurdEngine()
       const bandit = computeBanditSlotAndPatternWeights(brandId)
