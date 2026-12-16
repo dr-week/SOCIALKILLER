@@ -1,3 +1,5 @@
+import { captionTemplate, helpTemplate, scriptTemplate, topicOf } from './offline-templates'
+
 export interface OfflineReplyInput {
   text: string
   botName: string
@@ -18,6 +20,11 @@ export function buildConversationalOfflineReply(input: OfflineReplyInput): strin
   if (/^(hi|hello|hey|yo|namaste|good\s+(morning|afternoon|evening)|can we talk|are you there)\b/i.test(lower)) {
     return `${header}\nHey! Yes — I'm online inside your isolated "${input.brandName}" workspace. Tell me your client's website, ask me to draft an Instagram or LinkedIn post, check the 29-day Meta schedule window, or open the Live Browser pane on the right to connect accounts.`
   }
+
+  if (/\b(script|reel|tiktok|shorts?|video)\b/.test(lower)) return `${header}\n${scriptTemplate(topicOf(raw), input.brandName)}`
+  if (/\b(caption|post)\b/.test(lower) && !/\b(instagram|linkedin)\b/.test(lower)) return `${header}\n${captionTemplate(topicOf(raw), input.brandName)}`
+  if (/\b(help|what can you do|capabilities|features)\b/.test(lower)) return `${header}\n${helpTemplate(input.brandName)}`
+  if (/^(thanks|thank you|thx|ok(ay)?|cool)\b/.test(lower)) return `${header}\nAnytime! Want a script, a caption, or a pre-flight check next?`
 
   if (/\b(onboard|client|website|design system)\b/.test(lower)) {
     return `${header}\nClient onboarding flow for "${input.brandName}":\n1. Share the client website URL to extract brand colors, typography, and tone.\n2. Open "Live Browser" (top-right) to connect LinkedIn, Instagram/Meta, or Slack via OAuth / 1-time human-handoff sign-in.\n3. Create a draft-first posting schedule (HITL approval stays ON by default).`
