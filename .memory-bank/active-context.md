@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Restored per-item sidebar colors from shared `app-colors.ts` (synced with `mini-apps.ts`) and bound `--active-accent` on `.sidebar` so the active pill and animated right-edge glowing border shift color smoothly (`350ms ease`) across sections.
+- Synced `app-colors.ts`, `mini-apps.ts`, and `sidebar-groups.ts` to the exact 10 per-icon hex colors (`#F43F5E` through `#6366F1`) and bound `--active-accent` + `--active-accent-glow` dynamically to both the active pill and right-edge glow line.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

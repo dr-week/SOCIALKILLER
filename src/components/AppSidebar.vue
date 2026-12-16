@@ -7,7 +7,7 @@ import SidebarProfilePanel from './sidebar/SidebarProfilePanel.vue'
 import MiniAppNavigation from './sidebar/MiniAppNavigation.vue'
 import { useUserStorage } from '../domain/storage/user-storage'
 import { animatePressRipple } from '../shared/motion/items'
-import { getActiveAccent } from '../features/app-shell/app-colors'
+import { getActiveAccent, getActiveAccentGlow } from '../features/app-shell/app-colors'
 
 const props = defineProps<{
   activeView: View
@@ -45,6 +45,7 @@ const avatarInitials = computed(() => currentUser.value.name.slice(0, 2).toUpper
 const profileTitle = computed(() => currentUser.value.name || 'Local Guest')
 const profileSubtitle = computed(() => currentUser.value.provider === 'google' ? 'Google Sync' : 'Sign in / Storage')
 const activeAccent = computed(() => getActiveAccent(props.activeView))
+const activeAccentGlow = computed(() => getActiveAccentGlow(props.activeView))
 
 watch(() => props.menuOpen, isOpen => { if (!isOpen) panelMode.value = 'nav' })
 onMounted(() => { mobileMedia = window.matchMedia('(max-width: 820px)'); updateMobile(); mobileMedia.addEventListener('change', updateMobile) })
@@ -61,7 +62,7 @@ function onLogoToggle(e: MouseEvent) { animatePressRipple(e.currentTarget as HTM
     id="navigation-drawer"
     class="sidebar"
     :class="{ 'sidebar--open': menuOpen, 'sidebar--collapsed': collapsed && !isMobile }"
-    :style="{ '--active-accent': activeAccent }"
+    :style="{ '--active-accent': activeAccent, '--active-accent-glow': activeAccentGlow }"
     :aria-hidden="isMobile && !menuOpen"
     :tabindex="isMobile ? -1 : undefined"
     :role="isMobile ? 'dialog' : undefined"

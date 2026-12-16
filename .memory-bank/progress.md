@@ -15,3 +15,4 @@
 - `2026-12-16`: Expanded modular Zuari WAAPI animations (`vStagger`, `workspace-fade`, `slideIn`, `popIn`) across app launcher, tabbed hubs, sidebar panels, modals, and Ads KPI rail.
 - `2026-12-16`: Polished official sidebar with animated orange-coral-violet glowing right border, unified glass icon wells, glassmorphic active pill, and compact Settings footer.
 - `2026-12-16`: Created `app-colors.ts` single source of truth; restored per-item icon tints and wired dynamic `--active-accent` to active pill + right-edge glow.
+- `2026-12-16`: Updated `app-colors.ts` to exact 10 hex colors, synced `mini-apps.ts` to `APP_COLORS`, and bound `--active-accent-glow` to active pill & right-edge light line.
