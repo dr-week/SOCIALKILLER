@@ -13,21 +13,16 @@
       <strong class="ads-kpi-value">${{ totals.cpa }}</strong>
     </div>
     <div class="ads-kpi-card">
-      <span class="ads-kpi-label">Avg CTR</span>
+      <span class="ads-kpi-label">Avg CTR · Pacing</span>
       <strong class="ads-kpi-value">{{ totals.ctr }}%</strong>
-    </div>
-    <div v-if="telemetry" class="ads-kpi-card">
-      <span class="ads-kpi-label">Intraday Pacing</span>
-      <strong class="ads-kpi-value">{{ telemetry.pacingLabel }}</strong>
+      <span class="ads-badge">{{ pacingStatus }}</span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { TelemetryStatus } from '../../domain/ads/ads-simulator'
-
 defineProps<{
   totals: { spend: string; roas: string; cpa: string; ctr: string }
-  telemetry?: TelemetryStatus
+  pacingStatus: string
 }>()
 </script>
