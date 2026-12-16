@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowRight, Clock3, ExternalLink, Info, Layers, Sparkles } from 'lucide-vue-next'
+import { ArrowRight, Clock3, ExternalLink, Layers } from 'lucide-vue-next'
 import { useMiniAppLauncher } from './useMiniAppLauncher'
 import { vStagger } from '../../shared/motion/items'
 import type { View } from '../../types'
@@ -7,9 +7,9 @@ import type { View } from '../../types'
 const props = defineProps<{ activeBrandName: string; searchQuery?: string }>()
 const emit = defineEmits<{ (event: 'open-app', view: View): void }>()
 const {
-  activeAppId, appGroups, appStyle, appUrl, availableApps, clearAppFocus,
+  activeAppId, appGroups, appStyle, appUrl, availableApps,
   endPress, expandedDescription, focusApp, onCardFocusOut, onPointerEnter,
-  onPointerLeave, roadmapGroups, startPress, toggleDescription
+  onPointerLeave, roadmapGroups, startPress
 } = useMiniAppLauncher(emit, () => props.searchQuery || '')
 </script>
 
@@ -17,7 +17,7 @@ const {
   <main class="app-launcher">
     <header class="launcher-heading">
       <div>
-        <h1><Sparkles :size="20" style="vertical-align: -3px; margin-right: 8px; color: var(--accent-primary);" />Kill the middleman. <span class="heading-highlight">Keep 100% of your craft.</span></h1>
+        <h1>Kill the middleman. <span class="heading-highlight">Keep 100% of your craft.</span></h1>
       </div>
     </header>
 
@@ -55,15 +55,6 @@ const {
             <a class="app-new-tab" :href="appUrl(app.view)" target="_blank" rel="noopener noreferrer" :aria-label="`Open ${app.label} in a new tab`" title="Open in a new tab">
               <ExternalLink :size="14" />
             </a>
-            <button
-              class="app-info-toggle"
-              type="button"
-              :aria-describedby="`app-description-${app.id}`"
-              :aria-label="`${expandedDescription === app.id ? 'Hide' : 'Show'} ${app.label} description`"
-              :aria-controls="`app-description-${app.id}`"
-              :aria-expanded="expandedDescription === app.id"
-              @click="toggleDescription(app.id)"
-            ><Info :size="15" /></button>
             <div
               :id="`app-description-${app.id}`"
               class="app-tooltip"

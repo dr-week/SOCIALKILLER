@@ -3,6 +3,7 @@ import { onBeforeUnmount, ref } from 'vue'
 import type { View } from '../../types'
 import { SIDEBAR_GROUPS, type SidebarNavItem } from '../../features/app-shell/sidebar-groups'
 import { isAudienceView } from '../../features/app-shell/mini-app-routes'
+import { createAppColorTokens } from '../../shared/theme/app-colors'
 
 defineProps<{ activeView: View; collapsed?: boolean }>()
 const emit = defineEmits<{ (event: 'select', view: View): void }>()
@@ -19,6 +20,15 @@ function isActive(item: SidebarNavItem, activeView: View) {
   if (item.view === activeView) return true
   if (item.matchViews?.includes(activeView)) return true
   return item.id === 'insights' && isAudienceView(activeView)
+}
+
+function itemStyle(accent: string) {
+  const tokens = createAppColorTokens(accent)
+  return {
+    '--app-accent': tokens.base,
+    '--app-icon-well-bg': tokens.iconWellBg,
+    '--app-border-glow': tokens.borderGlow,
+  }
 }
 
 onBeforeUnmount(() => { if (scrollTimer) clearTimeout(scrollTimer) })
@@ -39,7 +49,7 @@ onBeforeUnmount(() => { if (scrollTimer) clearTimeout(scrollTimer) })
         type="button"
         class="mini-app-nav-item"
         :class="{ 'mini-app-nav-item--active': isActive(item, activeView) }"
-        :style="{ '--app-accent': item.accent }"
+        :style="itemStyle(item.accent)"
         :title="collapsed ? item.label : undefined"
         :aria-current="isActive(item, activeView) ? 'page' : undefined"
         @click="emit('select', item.view)"
@@ -64,9 +74,9 @@ onBeforeUnmount(() => { if (scrollTimer) clearTimeout(scrollTimer) })
 .mini-app-nav-item { display: flex; min-height: 40px; align-items: center; gap: 10px; padding: 0 9px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--muted); cursor: pointer; font-size: 12.5px; font-weight: 600; text-align: left; transition: transform .16s ease, background .25s ease, color .25s ease, border-color .35s ease, box-shadow .35s ease; }
 .mini-app-navigation--collapsed .mini-app-nav-item { justify-content: center; padding: 0; }
 .mini-app-nav-item:hover { transform: translateX(2px); background: rgba(255, 255, 255, 0.04); color: var(--ink); }
-.mini-app-nav-item:hover .mini-app-nav-icon { border-color: color-mix(in srgb, var(--app-accent) 42%, transparent); background: color-mix(in srgb, var(--app-accent) 16%, transparent); color: var(--app-accent); }
-.mini-app-nav-item--active { border-color: color-mix(in srgb, var(--active-accent, var(--app-accent)) 48%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--active-accent, var(--app-accent)) 20%, transparent), color-mix(in srgb, var(--active-accent, var(--app-accent)) 7%, transparent)); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 18px var(--active-accent-glow, rgba(249, 115, 22, 0.25)); color: var(--ink); }
-.mini-app-nav-icon { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--app-accent) 22%, rgba(255, 255, 255, 0.06)); background: color-mix(in srgb, var(--app-accent) 11%, rgba(255, 255, 255, 0.03)); color: var(--app-accent); transition: background .25s ease, color .25s ease, border-color .35s ease, box-shadow .35s ease; }
-.mini-app-nav-item--active .mini-app-nav-icon { border-color: color-mix(in srgb, var(--active-accent, var(--app-accent)) 55%, transparent); background: color-mix(in srgb, var(--active-accent, var(--app-accent)) 24%, transparent); color: var(--active-accent, var(--app-accent)); box-shadow: 0 0 14px var(--active-accent-glow, rgba(249, 115, 22, 0.28)); }
-@media (prefers-reduced-motion: reduce) { .mini-app-navigation::-webkit-scrollbar-thumb, .mini-app-nav-item { transition: none; } .mini-app-nav-item:hover { transform: none; } }
+.mini-app-nav-item:hover .mini-app-nav-icon { border-color: var(--app-border-glow); background: color-mix(in srgb, var(--app-accent) 20%, transparent); color: var(--app-accent); }
+.mini-app-nav-item--active { border-color: var(--active-border-glow, var(--app-border-glow)); background: linear-gradient(135deg, color-mix(in srgb, var(--active-accent, var(--app-accent)) 20%, transparent), color-mix(in srgb, var(--active-accent, var(--app-accent)) 7%, transparent)); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 18px var(--active-accent-glow, rgba(249, 115, 22, 0.25)); color: var(--ink); }
+.mini-app-nav-icon { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--app-border-glow) 50%, rgba(255, 255, 255, 0.06)); background: var(--app-icon-well-bg); color: var(--app-accent); transition: background .25s ease, color .25s ease, border-color .35s ease, box-shadow .35s ease; }
+.mini-app-nav-item--active .mini-app-nav-icon { border-color: var(--active-border-glow, var(--app-border-glow)); background: color-mix(in srgb, var(--active-accent, var(--app-accent)) 24%, transparent); color: var(--active-accent, var(--app-accent)); box-shadow: 0 0 14px var(--active-accent-glow, rgba(249, 115, 22, 0.28)); }
+@media (prefers-reduced-motion: reduce) { .mini-app-navigation::-webkit-scrollbar-thumb, .mini-app-nav-item, .mini-app-nav-icon { transition: none; } .mini-app-nav-item:hover { transform: none; } }
 </style>

@@ -28,8 +28,8 @@
   background: linear-gradient(
     180deg,
     transparent 0%,
-    var(--active-accent, #FF6B35) 30%,
-    color-mix(in srgb, var(--active-accent, #FF6B35) 65%, #7C3AED) 62%,
+    var(--active-edge-beam, rgba(244, 63, 94, 0.85)) 32%,
+    var(--active-accent, #F43F5E) 54%,
     transparent 100%
   );
   background-size: 100% 220%;
@@ -40,7 +40,14 @@
 .sidebar::before {
   right: -4px;
   width: 8px;
-  opacity: 0.38;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--active-edge-halo, rgba(244, 63, 94, 0.35)) 32%,
+    var(--active-edge-halo, rgba(244, 63, 94, 0.35)) 64%,
+    transparent 100%
+  );
+  background-size: 100% 220%;
   filter: blur(6px);
 }
 

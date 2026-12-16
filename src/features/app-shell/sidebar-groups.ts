@@ -4,7 +4,7 @@ import {
   Images, LineChart, MessageSquareText, PanelsTopLeft, Target
 } from 'lucide-vue-next'
 import type { View } from '../../types'
-import { APP_COLORS } from './app-colors'
+import { APP_COLORS } from '../../shared/theme/app-colors'
 
 export interface SidebarNavItem {
   id: string

@@ -7,7 +7,7 @@ import SidebarProfilePanel from './sidebar/SidebarProfilePanel.vue'
 import MiniAppNavigation from './sidebar/MiniAppNavigation.vue'
 import { useUserStorage } from '../domain/storage/user-storage'
 import { animatePressRipple } from '../shared/motion/items'
-import { getActiveAccent, getActiveAccentGlow } from '../features/app-shell/app-colors'
+import { getActiveColorTokens } from '../shared/theme/app-colors'
 
 const props = defineProps<{
   activeView: View
@@ -44,8 +44,16 @@ const updateMobile = () => { isMobile.value = mobileMedia?.matches ?? false }
 const avatarInitials = computed(() => currentUser.value.name.slice(0, 2).toUpperCase() || 'LG')
 const profileTitle = computed(() => currentUser.value.name || 'Local Guest')
 const profileSubtitle = computed(() => currentUser.value.provider === 'google' ? 'Google Sync' : 'Sign in / Storage')
-const activeAccent = computed(() => getActiveAccent(props.activeView))
-const activeAccentGlow = computed(() => getActiveAccentGlow(props.activeView))
+const activeColorStyle = computed(() => {
+  const tokens = getActiveColorTokens(props.activeView)
+  return {
+    '--active-accent': tokens.base,
+    '--active-border-glow': tokens.borderGlow,
+    '--active-edge-beam': tokens.edgeBeam,
+    '--active-edge-halo': tokens.edgeBeamHalo,
+    '--active-accent-glow': tokens.activeGlow,
+  }
+})
 
 watch(() => props.menuOpen, isOpen => { if (!isOpen) panelMode.value = 'nav' })
 onMounted(() => { mobileMedia = window.matchMedia('(max-width: 820px)'); updateMobile(); mobileMedia.addEventListener('change', updateMobile) })
@@ -62,7 +70,7 @@ function onLogoToggle(e: MouseEvent) { animatePressRipple(e.currentTarget as HTM
     id="navigation-drawer"
     class="sidebar"
     :class="{ 'sidebar--open': menuOpen, 'sidebar--collapsed': collapsed && !isMobile }"
-    :style="{ '--active-accent': activeAccent, '--active-accent-glow': activeAccentGlow }"
+    :style="activeColorStyle"
     :aria-hidden="isMobile && !menuOpen"
     :tabindex="isMobile ? -1 : undefined"
     :role="isMobile ? 'dialog' : undefined"

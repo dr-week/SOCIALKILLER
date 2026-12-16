@@ -3,6 +3,7 @@ import { APP_NAVIGATION, ROADMAP_APPS, groupAppsByCategory } from './mini-apps'
 import type { MiniApp } from './mini-apps'
 import { appHref } from './app-navigation'
 import { rankFuzzyItems } from '../../shared/search/fuzzy-search'
+import { createAppColorTokens } from '../../shared/theme/app-colors'
 import type { View } from '../../types'
 
 type OpenApp = (event: 'open-app', view: View) => void
@@ -62,9 +63,14 @@ export function useMiniAppLauncher(emit: OpenApp, getSearchQuery: () => string =
   }
 
   function appStyle(app: MiniApp) {
+    const tokens = createAppColorTokens(app.accent)
     return {
-      '--app-accent': app.accent,
-      '--app-background': app.background ? `url("${app.background}")` : 'none'
+      '--app-accent': tokens.base,
+      '--app-icon-well-bg': tokens.iconWellBg,
+      '--app-border-glow': tokens.borderGlow,
+      '--app-card-border-hover': tokens.cardBorderHover,
+      '--app-card-shadow-hover': tokens.cardShadowHover,
+      '--app-background': app.background ? `url("${app.background}")` : 'none',
     }
   }
 

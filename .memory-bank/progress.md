@@ -16,3 +16,8 @@
 - `2026-12-16`: Polished official sidebar with animated orange-coral-violet glowing right border, unified glass icon wells, glassmorphic active pill, and compact Settings footer.
 - `2026-12-16`: Created `app-colors.ts` single source of truth; restored per-item icon tints and wired dynamic `--active-accent` to active pill + right-edge glow.
 - `2026-12-16`: Updated `app-colors.ts` to exact 10 hex colors, synced `mini-apps.ts` to `APP_COLORS`, and bound `--active-accent-glow` to active pill & right-edge light line.
+
+## 2026-12-16 13:39 UTC — Modular Color-Sync & Clutter Icon Removal
+- Created `src/shared/theme/app-colors.ts` with `createAppColorTokens(baseHex)` (`base`, `iconWellBg`, `borderGlow`, `edgeBeam`, `edgeBeamHalo`, `cardBorderHover`, `cardShadowHover`, `activeGlow`) and exact 10-section `APP_COLORS`.
+- Wired `AppSidebar.vue`, `MiniAppNavigation.vue`, `app-sidebar.scss`, `useMiniAppLauncher.ts`, and `mini-app-launcher.scss` to consume `createAppColorTokens`.
+- Removed card `i` (`Info`) buttons and hero `Sparkles` icon in `MiniAppLauncher.vue`.

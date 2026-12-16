@@ -3,7 +3,7 @@ import {
   Compass, FolderKanban, GitBranch, Images, Mail, MessageSquareText, PanelsTopLeft, Palette,
   Smartphone, Sparkles, Target, Users, Workflow
 } from 'lucide-vue-next'
-import { APP_COLORS } from './app-colors'
+import { APP_COLORS } from '../../shared/theme/app-colors'
 import plannerBackground from '../../assets/app-backgrounds/planner/overlay.webp'
 import connectionsBackground from '../../assets/app-backgrounds/connections/overlay.webp'
 import engageBackground from '../../assets/app-backgrounds/engage/overlay.webp'

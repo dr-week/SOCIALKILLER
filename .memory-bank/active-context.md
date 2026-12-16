@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Synced `app-colors.ts`, `mini-apps.ts`, and `sidebar-groups.ts` to the exact 10 per-icon hex colors (`#F43F5E` through `#6366F1`) and bound `--active-accent` + `--active-accent-glow` dynamically to both the active pill and right-edge glow line.
+- Created `src/shared/theme/app-colors.ts` (`createAppColorTokens(baseHex)`) as single source of truth driving Sidebar icons, `--active-edge-beam` / `--active-edge-halo`, and Apps Hub card borders/glows; removed card `i` info buttons and hero Sparkles icon.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items
