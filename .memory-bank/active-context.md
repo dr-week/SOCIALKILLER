@@ -1,10 +1,10 @@
 # Active Context
 
-Latest: Wired Google Identity Services (GIS) Sign-In (`google-gis.ts`, `google-id-token.mjs`), `(userId, brandId)` tenant sandboxing, and inline chat rename/delete UI (`BotsThreadList.vue`). Next: Phase 3 structured logs/crash files + SQLite tables & Phase 4 live browser viewport.
+Latest: Completed Bots Platform Phases 3–6 (`POST /api/bots/chat`, `handleAuthRoutes` mounted in `router.mjs`, HITL `BotApprovalCard.vue`, right-hand `BotBrowserViewport.vue` with human-handoff sign-in, separate redacted `logs/` & `crashes/` folders + SQLite tables, `pnpm security:check`, and `pnpm test:bots`).
 
 ## Current Focus
-- Google Sign-In works both online (`POST /api/auth/google/verify` HttpOnly cookie) and on static GitHub Pages (GIS ID token claim validation), isolating Bots sandboxes by `(userId, brandId)`.
-- Added in-browser WebGPU AI engine (`@mlc-ai/web-llm`, `src/features/bots/browser-llm.worker.ts`, `src/features/bots/browser-llm.adapter.ts`) with OPFS progress tracking and `StreamEvent` compatibility.
+- Bots chat works both online (`/api/bots/chat` → `Ollama → Gemini → tools`) and on static GitHub Pages (`WebLLM` / local `BYOK` Gemini key / `bot-offline-responder.ts`).
+- Google Sign-In works both online (`POST /api/auth/google/verify` HttpOnly cookie) and on static GitHub Pages, isolating sandboxes by `(userId, brandId)`.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

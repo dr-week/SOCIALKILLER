@@ -3,6 +3,8 @@ import { handleInstagramRoutes } from './routes/instagram-routes.mjs'
 import { handleSocialAndMarketingRoutes } from './routes/social-routes.mjs'
 import { handleBrandRoutes } from './routes/brand-routes.mjs'
 import { handleAssistantRoutes } from './routes/assistant-routes.mjs'
+import { handleAuthRoutes } from './routes/auth-routes.mjs'
+import { handleBotRoutes } from './bots/bot-routes.mjs'
 import { createInboxRoutes } from './routes/inbox-routes.mjs'
 import { handleLeadsRoutes } from './routes/leads-routes.mjs'
 import { handleDevRoutes } from './routes/dev-routes.mjs'
@@ -20,7 +22,7 @@ export function json(res, status, body) {
     'cache-control': 'no-store',
     'access-control-allow-origin': '*',
     'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS',
-    'access-control-allow-headers': 'Content-Type'
+    'access-control-allow-headers': 'Content-Type, X-BYOK-Key'
   })
   res.end(JSON.stringify(body))
   return true
@@ -30,7 +32,7 @@ export function handleOptions(res) {
   res.writeHead(204, {
     'access-control-allow-origin': '*',
     'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS',
-    'access-control-allow-headers': 'Content-Type'
+    'access-control-allow-headers': 'Content-Type, X-BYOK-Key'
   })
   res.end()
 }
@@ -50,6 +52,8 @@ export function isRequestAllowed(req, pathname) {
   if (pathname.startsWith('/api/android/') && !isLoopbackOrigin) return false
   if (TRUSTED_ORIGIN.test(origin)) return true
   if (pathname.startsWith('/api/assistant/')) return false
+  if (pathname.startsWith('/api/bots')) return false
+  if (pathname.startsWith('/api/auth') || pathname.startsWith('/api/storage')) return false
   if (pathname === '/api/social/workflows') return false
   const isWrite = req.method === 'POST' || req.method === 'DELETE'
   if (req.method === 'PATCH' && pathname.startsWith('/api/automations') && origin && !/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin)) return false
@@ -69,8 +73,9 @@ export async function routeRequest(req, res) {
     return handleOptions(res)
   }
 
+  if (await handleAuthRoutes({ req, res, url, json, readJsonBody })) return
+  if (await handleBotRoutes({ req, res, url, json, readJsonBody })) return
   if (await handleRuntimeRoutes(req, res, url, json)) return
-
   if (await handleAutomationRoutes(req, res, url, json)) return
 
   const handledAssistant = await handleAssistantRoutes(req, res, url, json)

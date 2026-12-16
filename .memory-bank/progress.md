@@ -87,3 +87,10 @@
 - Mounted official Google Sign-In button and Google profile avatar/email in `SidebarProfilePanel.vue` and `AppSidebar.vue`.
 - Upgraded `src/features/bots/brand-namespace.ts` and `AppWorkspaceContent.vue` to namespace bot sandboxes by `(userId, brandId)`.
 - Created `src/features/bots/BotsThreadList.vue` for inline chat rename and 2-click delete confirmation in `BotsDrawer.vue`.
+
+## 2026-12-16 17:08 UTC — Bots Platform Orchestrator, Live Browser Viewport, Redacted Telemetry, Security Scanner & Tests
+- Mounted `handleAuthRoutes` and new `handleBotRoutes` (`/api/bots/chat`, `/api/bots/browser`, `/api/bots/telemetry`, `/api/bots/status`) in `server/router.mjs` with origin & DNS-rebinding guards; fixed `useAiChat.ts` `{ prompt }` payload.
+- Added `server/bots/bot-orchestrator.mjs`, `server/bots/tools/bot-automation-tools.mjs` (draft-first brand automations, pre-flight guard, verified UI maps), and `server/bots/browser/browser-session.mjs`.
+- Built `src/features/bots/bot-offline-responder.ts`, local-only BYOK support in `bot-runtime.ts` / `BotRuntimeBar.vue`, `BotApprovalCard.vue` (HITL), and right-hand `viewport/BotBrowserViewport.vue` (human-handoff login/2FA/CAPTCHA).
+- Added redacted per-brand `data/brands/<brand>/logs/*.jsonl` & `crashes/*.json` + SQLite `bot_runs`, `bot_logs`, `bot_crashes`, `bot_lessons` (`server/bots/telemetry/*`).
+- Added `scripts/security-check.mjs` (`pnpm security:check` + `.github/workflows/security.yml`) and `pnpm test:bots` (`server/bots/bots-platform.test.mjs`, `test/bots-client.test.mjs`).

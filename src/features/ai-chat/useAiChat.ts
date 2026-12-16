@@ -65,7 +65,7 @@ export function useAiChat() {
       const res = await fetch('/api/assistant/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: `[${persona.value}] ${text}`, persona: persona.value }),
+        body: JSON.stringify({ prompt: `[${persona.value}] ${text}`.slice(0, 2000) }),
       })
       if (!res.ok) throw new Error('offline')
       const data = await res.json()

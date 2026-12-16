@@ -3,8 +3,9 @@ import {
   DEFAULT_BOTS, type BotChatThread, type BotColorToken, type BotIconKey,
   type BotMode, type BotProfile, type BotReportItem, type BotStatus, type ChatAttachment
 } from './bot-roster'
-import { readRuntime, runReply, RUNTIME_KEY, type BotRuntime } from './bot-runtime'
+import { readRuntime, RUNTIME_KEY, type BotRuntime } from './bot-runtime'
 import { useChatStateMachine } from './chat-state-machine'
+import { useHitlGate } from './hitl-gate'
 import { readBrandJson, writeBrandJson } from './brand-namespace'
 import { createTurnBatcher } from './turn-batcher'
 import { runTurn } from './bot-turn'
@@ -93,11 +94,14 @@ export function useBotsWorkspace(brandId = 'default', brandName = 'Brand', userI
     }
   }
 
+  const hitl = useHitlGate()
+  const viewportOpen = ref(false)
   const batcher = createTurnBatcher(async (joined) => {
     const thread = batchThread
     if (!thread) return
     status.value = 'thinking'
-    await runTurn({ thread, text: joined, bot: activeBot.value, brandName, mode: mode.value, runtime: runtime.value, machine, reports })
+    if (/\b(open browser|live browser|inspect screen|log ?in|sign ?in)\b/i.test(joined)) viewportOpen.value = true
+    await runTurn({ thread, text: joined, bot: activeBot.value, userId, brandId, brandName, mode: mode.value, runtime: runtime.value, machine, hitl, reports })
     status.value = 'done'; machine.setPhase('idle')
   })
   let batchThread: BotChatThread | null = null
@@ -125,7 +129,7 @@ export function useBotsWorkspace(brandId = 'default', brandName = 'Brand', userI
     if (activeThreadId.value === id) activeThreadId.value = null
   }
 
-  function stop() { batcher.cancel(); machine.stop(); status.value = 'done' }
+  function stop() { batcher.cancel(); hitl.rejectAction(); machine.stop(); status.value = 'done' }
 
   function setDrawerWidth(w: number) {
     drawerWidth.value = Math.min(380, Math.max(220, Math.round(w)))
@@ -133,5 +137,5 @@ export function useBotsWorkspace(brandId = 'default', brandName = 'Brand', userI
   }
   function resetDrawerWidth() { setDrawerWidth(260) }
 
-  return { bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth, showCreateModal, editingBot, mode, status, runtime, stop, renameThread, deleteThread, input, attachments, isRecording, messages, selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send }
+  return { bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth, viewportOpen, hitl, showCreateModal, editingBot, mode, status, runtime, stop, renameThread, deleteThread, input, attachments, isRecording, messages, selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send }
 }

@@ -30,7 +30,7 @@
             <PanelLeftOpen :size="16" />
           </button>
           <span class="bot-square-badge" :style="{ background: BOT_COLOR_HEX[activeBot.color] }">
-            <Bot :size="14" />
+            <component :is="activeBotIcon" :size="14" />
           </span>
           <div>
             <div class="bots-topbar-title">
@@ -49,6 +49,10 @@
         </div>
         <div class="bots-topbar-right">
           <span v-if="isDemoMode" class="bots-demo-pill" title="Backend offline — running in static Demo Mode">Demo Mode</span>
+          <button type="button" class="bots-top-pill" :aria-pressed="viewportOpen" @click="viewportOpen = !viewportOpen">
+            <Globe :size="13" />
+            <span>Live Browser</span>
+          </button>
           <button type="button" class="bots-top-pill" @click="drawerOpen = !drawerOpen">
             <FileText :size="13" />
             <span>Artifacts ({{ reports.length }})</span>
@@ -71,11 +75,13 @@
             :key="m.id"
             :msg="m"
             :botName="activeBot.name"
-            :followUps="['Run Pre-Flight', 'Queue for Approval', 'Test API Connection']"
+            :followUps="['List my automations', 'Open browser on LinkedIn', 'Run Pre-Flight']"
             @followUp="send($event)"
           />
         </div>
       </div>
+
+      <BotApprovalCard :pending="hitl.pending.value" @approve="hitl.approveAction()" @reject="hitl.rejectAction()" />
 
       <BotComposer
         v-model="input"
@@ -87,23 +93,34 @@
         @removeAttachment="removeAttachment"
         @toggleRecording="toggleRecording"
       />
-      <p class="bots-disclaimer">{{ activeBot.name }} may generate automation scripts. Verify critical workflows before deployment.</p>
+      <p class="bots-disclaimer">{{ activeBot.name }} runs inside the "{{ props.brandName }}" sandbox. Mutations require HITL approval.</p>
     </section>
+
+    <BotBrowserViewport
+      :open="viewportOpen"
+      :user-id="props.userId"
+      :brand-id="props.brandId"
+      :brand-name="props.brandName"
+      @close="viewportOpen = false"
+    />
 
     <CreateBotModal :open="showCreateModal" :editingBot="editingBot" @close="showCreateModal = false" @save="saveBot" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { Bot, FileText, PanelLeftOpen } from 'lucide-vue-next'
+import { computed } from 'vue'
+import { Bot, Compass, FileText, Globe, PanelLeftOpen, Sparkles, Terminal, Zap } from 'lucide-vue-next'
 import { BOT_COLOR_HEX } from './bot-roster'
 import { useBotsWorkspace } from './useBotsWorkspace'
 import { useDemoMode } from '../../domain/demo-mode'
 import BotsDrawer from './BotsDrawer.vue'
 import BotMessageCard from './BotMessageCard.vue'
 import BotRuntimeBar from './BotRuntimeBar.vue'
+import BotApprovalCard from './BotApprovalCard.vue'
 import BotComposer from './BotComposer.vue'
 import CreateBotModal from './CreateBotModal.vue'
+import BotBrowserViewport from './viewport/BotBrowserViewport.vue'
 import './bots.scss'
 
 const props = withDefaults(
@@ -112,8 +129,11 @@ const props = withDefaults(
 )
 const { isDemoMode } = useDemoMode()
 const {
-  bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth,
+  bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth, viewportOpen, hitl,
   showCreateModal, editingBot, mode, status, runtime, stop, renameThread, deleteThread, input, attachments, isRecording, messages,
   selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send
 } = useBotsWorkspace(props.brandId, props.brandName, props.userId)
+
+const iconMap = { bot: Bot, sparkles: Sparkles, zap: Zap, compass: Compass, terminal: Terminal }
+const activeBotIcon = computed(() => iconMap[activeBot.value.icon] || Bot)
 </script>
