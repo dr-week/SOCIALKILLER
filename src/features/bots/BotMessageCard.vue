@@ -1,12 +1,12 @@
 <template>
-  <div v-if="msg.role === 'user'" class="bot-msg is-user">
+  <div v-if="msg.role === 'user'" v-motion="'floatUp'" class="bot-msg is-user">
     <div class="bot-msg-text">{{ msg.text }}</div>
     <div v-if="msg.attachments?.length" class="bots-attachments" style="margin-top:6px;margin-bottom:0;">
       <span v-for="a in msg.attachments" :key="a.id" class="bots-att-chip">{{ a.name }}</span>
     </div>
   </div>
 
-  <div v-else class="bot-assistant-block">
+  <div v-else v-motion="'floatUp'" class="bot-assistant-block">
     <div class="bot-assistant-name">{{ botName }}</div>
     <button type="button" class="bot-thought-toggle" @click="thoughtOpen = !thoughtOpen">
       <span>{{ thoughtOpen ? '▾' : '›' }} Thought for 1.8s: Extracting rules &amp; context...</span>
@@ -34,6 +34,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { BotMessage } from './bot-roster'
+import { vMotion } from '../../shared/motion/surfaces'
 
 const props = defineProps<{ msg: BotMessage; botName: string; followUps?: string[] }>()
 defineEmits<{ (e: 'followUp', text: string): void }>()

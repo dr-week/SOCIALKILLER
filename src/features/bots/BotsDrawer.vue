@@ -1,5 +1,5 @@
 <template>
-  <aside v-if="open" class="bots-drawer" aria-label="Bots Workspace Drawer">
+  <aside v-if="open" v-motion="'slideIn'" class="bots-drawer" aria-label="Bots Workspace Drawer">
     <div class="bots-drawer-title-row">
       <span class="bots-drawer-kicker">BOTS WORKSPACE</span>
       <button type="button" class="bots-icon-btn" aria-label="Collapse Bots Drawer" @click="$emit('close')">
@@ -41,7 +41,7 @@
             <MoreHorizontal :size="14" />
           </button>
 
-          <div v-if="menuBotId === b.id" class="bots-row-menu" role="menu" @click.stop>
+          <div v-if="menuBotId === b.id" v-motion="'popIn'" class="bots-row-menu" role="menu" @click.stop>
             <button type="button" role="menuitem" @click="onEdit(b)"><Pencil :size="12" /> Edit Bot</button>
             <button type="button" role="menuitem" @click="onDuplicate(b)"><Copy :size="12" /> Duplicate</button>
             <button v-if="bots.length > 1 && confirmDeleteId !== b.id" type="button" role="menuitem" class="is-danger" @click="confirmDeleteId = b.id">
@@ -86,6 +86,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { Bot, Compass, Copy, MoreHorizontal, PanelLeftClose, Pencil, Plus, Sparkles, Terminal, Trash2, Zap } from 'lucide-vue-next'
 import { BOT_COLOR_HEX, type BotChatThread, type BotIconKey, type BotProfile, type BotReportItem } from './bot-roster'
+import { vMotion } from '../../shared/motion/surfaces'
 
 const props = defineProps<{
   open: boolean; bots: BotProfile[]; threads: BotChatThread[]; reports: BotReportItem[]

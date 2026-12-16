@@ -11,6 +11,7 @@ import { appIdForView } from './features/app-shell/mini-app-routes'
 import { APP_NAVIGATION } from './features/app-shell/mini-apps'
 import { useAppController } from './features/app-shell/useAppController'
 import { useDemoMode } from './domain/demo-mode'
+import './shared/motion/motion.scss'
 
 const { isDemoMode } = useDemoMode()
 const demoDismissed = ref(false)

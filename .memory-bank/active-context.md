@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Removed all right-hand color/status pills from `MY BOTS` in `BotsDrawer.vue` and added a hover-only `...` options menu (`Edit Bot` with System Instructions, `Duplicate`, `Delete Bot`) with zero edits to the official app drawer.
+- Added micro-modular Zuari-aligned WAAPI motion layer (`src/shared/motion/tokens.ts`, `surfaces.ts`, `items.ts`, `motion.scss`) wired into `AppSidebar.vue`, `TopbarBrandSwitcher.vue`, `BotsDrawer.vue`, and `BotMessageCard.vue` with global `prefers-reduced-motion` support.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

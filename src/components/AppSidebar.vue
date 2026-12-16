@@ -6,6 +6,7 @@ import SidebarSettingsPanel from './sidebar/SidebarSettingsPanel.vue'
 import SidebarProfilePanel from './sidebar/SidebarProfilePanel.vue'
 import MiniAppNavigation from './sidebar/MiniAppNavigation.vue'
 import { useUserStorage } from '../domain/storage/user-storage'
+import { animatePressRipple } from '../shared/motion/items'
 
 const props = defineProps<{
   activeView: View
@@ -49,6 +50,7 @@ onUnmounted(() => mobileMedia?.removeEventListener('change', updateMobile))
 
 function closeDrawer() { panelMode.value = 'nav'; emit('update:menuOpen', false) }
 function selectView(view: View) { emit('update:activeView', view); closeDrawer() }
+function onLogoToggle(e: MouseEvent) { animatePressRipple(e.currentTarget as HTMLElement); emit('toggleCollapse') }
 </script>
 
 <template>
@@ -64,7 +66,7 @@ function selectView(view: View) { emit('update:activeView', view); closeDrawer()
     aria-label="Main navigation"
   >
     <div class="sidebar-header">
-      <button type="button" class="brand brand-toggle" :aria-expanded="!collapsed" aria-label="Toggle navigation drawer" @click="emit('toggleCollapse')">
+      <button type="button" class="brand brand-toggle" :aria-expanded="!collapsed" aria-label="Toggle navigation drawer" @click="onLogoToggle">
         <img class="brand-mark" src="/branding/social-base-logo.png" alt="" />
         <span v-if="!collapsed || isMobile" class="brand-text">SOCIAL<span class="brand-accent">KILLER</span></span>
       </button>

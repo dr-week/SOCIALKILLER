@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { Check, ChevronDown, Plus } from 'lucide-vue-next'
 import type { BrandProfile } from '../types/brand'
+import { vMotion } from '../shared/motion/surfaces'
 
 defineProps<{ brands: BrandProfile[]; activeBrand: BrandProfile }>()
 const emit = defineEmits<{
@@ -54,7 +55,7 @@ onBeforeUnmount(() => {
       <ChevronDown :size="14" class="brand-chev" :class="{ 'is-open': open }" />
     </button>
 
-    <div v-if="open" class="brand-popover" role="menu">
+    <div v-if="open" v-motion="'popIn'" class="brand-popover" role="menu">
       <div class="brand-pop-head">BRAND SANDBOXES</div>
       <button v-for="b in brands" :key="b.id" type="button" role="menuitem" class="brand-pop-item" :class="{ 'is-active': b.id === activeBrand.id }" @click="onSelect(b.id)">
         <span class="brand-mono-sm">{{ b.name.slice(0, 2).toUpperCase() }}</span>
