@@ -61,7 +61,19 @@ onUnmounted(() => mobileMedia?.removeEventListener('change', updateMobile))
 
 function closeDrawer() { panelMode.value = 'nav'; emit('update:menuOpen', false) }
 function selectView(view: View) { emit('update:activeView', view); closeDrawer() }
-function onLogoToggle(e: MouseEvent) { animatePressRipple(e.currentTarget as HTMLElement); emit('toggleCollapse') }
+function onLogoToggle(e: MouseEvent) {
+  animatePressRipple(e.currentTarget as HTMLElement)
+  if (!props.collapsed) panelMode.value = 'nav'
+  emit('toggleCollapse')
+}
+function onProfileClick() {
+  if (props.collapsed && !isMobile.value) {
+    emit('toggleCollapse')
+    setTimeout(() => { panelMode.value = 'profile' }, 180)
+    return
+  }
+  panelMode.value = panelMode.value === 'profile' ? 'nav' : 'profile'
+}
 </script>
 
 <template>
@@ -79,7 +91,7 @@ function onLogoToggle(e: MouseEvent) { animatePressRipple(e.currentTarget as HTM
   >
     <div class="sidebar-header">
       <button type="button" class="brand brand-toggle" :aria-expanded="!collapsed" aria-label="Toggle navigation drawer" @click="onLogoToggle">
-        <img class="brand-mark" src="/branding/social-base-logo.png" alt="" />
+        <span class="brand-orbital"><img class="brand-mark" src="/branding/social-base-logo.png" alt="" /></span>
         <span v-if="!collapsed || isMobile" class="brand-text">SOCIAL<span class="brand-accent">KILLER</span></span>
       </button>
     </div>
@@ -105,7 +117,7 @@ function onLogoToggle(e: MouseEvent) { animatePressRipple(e.currentTarget as HTM
           <Settings :size="15" />
         </button>
 
-        <button type="button" class="profile-card" title="Account &amp; Storage Profile" @click="panelMode = panelMode === 'profile' ? 'nav' : 'profile'">
+        <button type="button" class="profile-card" title="Account &amp; Storage Profile" @click="onProfileClick">
           <div class="avatar">{{ avatarInitials }}</div>
           <div v-if="!collapsed || isMobile" class="profile-info">
             <strong>{{ profileTitle }}</strong>

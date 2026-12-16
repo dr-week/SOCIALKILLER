@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Integrated search (`HeroSearchBar.vue`) & brand switcher (`TopbarBrandSwitcher.vue`) into the Home hero card (`MiniAppLauncher.vue`), hid `AppTopbar` on `app-launcher`, flattened Workspaces into a gap-free 3-col dense bento grid, updated 5-line `HeroHeadlineRotator.vue` (6s, hover-pause, Sparkles), and moved ambient glow to full-bleed fixed `.ambient-backdrop`.
+- Polished collapsed icon rail (`MiniAppNavigation.vue`: single `40px × 40px` inverted-contrast active square with `#0B0B0F` glyph, zero double box), auto-expanded drawer on `LO` profile click while collapsed (`AppSidebar.vue`), and added 5s orbital rim sheen + 4s breathing aura to top rabbit logo (`app-sidebar.scss`).
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

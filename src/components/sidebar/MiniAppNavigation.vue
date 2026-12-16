@@ -72,7 +72,17 @@ onBeforeUnmount(() => { if (scrollTimer) clearTimeout(scrollTimer) })
 .nav-group--spaced { margin-top: 16px; }
 .navigation-label { margin: 0 0 4px; padding: 0 10px; color: var(--muted); opacity: 0.55; font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
 .mini-app-nav-item { display: flex; min-height: 40px; align-items: center; gap: 10px; padding: 0 9px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--muted); cursor: pointer; font-size: 12.5px; font-weight: 600; text-align: left; transition: transform .16s ease, background .25s ease, color .25s ease, border-color .35s ease, box-shadow .35s ease; }
-.mini-app-navigation--collapsed .mini-app-nav-item { justify-content: center; padding: 0; }
+.mini-app-navigation--collapsed .mini-app-nav-item { width: 40px; height: 40px; min-height: 40px; margin: 0 auto; justify-content: center; padding: 0; border: 0; border-radius: 12px; background: transparent; box-shadow: none; }
+.mini-app-navigation--collapsed .mini-app-nav-item:hover { transform: none; background: transparent; }
+.mini-app-navigation--collapsed .mini-app-nav-icon { width: 40px; height: 40px; border-radius: 12px; }
+.mini-app-navigation--collapsed .mini-app-nav-item--active,
+.mini-app-navigation--collapsed .mini-app-nav-item--active:hover { border: 0; background: transparent; box-shadow: none; }
+.mini-app-navigation--collapsed .mini-app-nav-item--active .mini-app-nav-icon {
+  border-color: var(--active-accent, var(--app-accent));
+  background: var(--active-accent, var(--app-accent));
+  color: #0B0B0F;
+  box-shadow: 0 0 18px var(--active-accent-glow, rgba(249, 115, 22, 0.35));
+}
 .mini-app-nav-item:hover { transform: translateX(2px); background: rgba(255, 255, 255, 0.04); color: var(--ink); }
 .mini-app-nav-item:hover .mini-app-nav-icon { border-color: var(--app-border-glow); background: color-mix(in srgb, var(--app-accent) 20%, transparent); color: var(--app-accent); }
 .mini-app-nav-item--active { border-color: var(--active-border-glow, var(--app-border-glow)); background: linear-gradient(135deg, color-mix(in srgb, var(--active-accent, var(--app-accent)) 20%, transparent), color-mix(in srgb, var(--active-accent, var(--app-accent)) 7%, transparent)); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 18px var(--active-accent-glow, rgba(249, 115, 22, 0.25)); color: var(--ink); }

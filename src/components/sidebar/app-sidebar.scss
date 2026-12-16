@@ -61,11 +61,27 @@
 .sidebar-header { margin-bottom: 12px; }
 .brand { display: flex; width: 100%; align-items: center; gap: 11px; padding: 4px 9px; border: 0; border-radius: 12px; background: transparent; color: var(--ink); cursor: pointer; font: 800 19px Manrope, sans-serif; letter-spacing: -1px; text-decoration: none; text-align: left; }
 .sidebar--collapsed .brand { justify-content: center; padding: 4px 0; }
-.brand-mark { width: 28px; height: 28px; box-shadow: 0 0 18px rgba(255, 107, 53, 0.28); transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+.brand-orbital { position: relative; display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 50%; }
+.brand-orbital::before {
+  position: absolute; inset: 0; border-radius: 50%; padding: 1px; pointer-events: none; content: '';
+  background: conic-gradient(from 0deg, transparent 0deg, var(--active-accent, #F43F5E) 70deg, transparent 150deg, rgba(255, 255, 255, 0.25) 230deg, transparent 320deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: logoOrbitSpin 5s linear infinite;
+}
+.brand-orbital::after {
+  position: absolute; inset: -4px; z-index: -1; border-radius: 50%; pointer-events: none; content: '';
+  background: radial-gradient(circle, var(--active-accent-glow, rgba(244, 63, 94, 0.32)) 0%, transparent 70%);
+  animation: logoAuraPulse 4s ease-in-out infinite;
+}
+.brand-mark { width: 28px; height: 28px; border-radius: 50%; transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1); }
 .brand-toggle:hover .brand-mark { transform: scale(1.06); }
 .brand-toggle:active .brand-mark { transform: scale(0.92) rotate(-6deg); }
 .brand-accent { color: var(--accent-primary); }
-@media (prefers-reduced-motion: reduce) { .sidebar, .brand-mark, .sidebar::after, .sidebar::before { transition: none; animation: none; } }
+@keyframes logoOrbitSpin { to { transform: rotate(360deg); } }
+@keyframes logoAuraPulse { 0%, 100% { opacity: 0.45; transform: scale(0.94); } 50% { opacity: 0.9; transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .sidebar, .brand-mark, .sidebar::after, .sidebar::before, .brand-orbital::before, .brand-orbital::after { transition: none; animation: none; } }
 .sidebar-bottom { margin-top: auto; }
 .sidebar-footer-row { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 .settings-toggle-btn { display: inline-flex; width: 34px; height: 34px; flex: 0 0 34px; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; background: rgba(255, 255, 255, 0.04); color: var(--muted); cursor: pointer; transition: border-color .16s, color .16s, background .16s; }
