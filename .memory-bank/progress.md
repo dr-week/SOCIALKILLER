@@ -8,3 +8,4 @@
 - `2026-12-16`: Reorganized sidebar into 4 categorized groups (10 items) with `TabbedWorkspace.vue`, `Labs / Dev` in Apps, and `Connections` / `Workspaces` in Settings.
 - `2026-12-16`: Removed `BrandWorkspaceHeader` sub-header bar and added top-right `TopbarBrandSwitcher.vue` pill & popover.
 - `2026-12-16`: Rebuilt `src/features/bots/` into a full-height two-pane workspace (`BotsDrawer.vue`, `CreateBotModal.vue`, `BotComposer.vue`, `BotsWorkspace.vue`) without touching the official app drawer.
+- `2026-12-16`: Matched `src/features/bots/` visuals to reference (`BotMessageCard.vue`, square color badges, `Active` pills, checklist card, and `Artifacts (N)` header).

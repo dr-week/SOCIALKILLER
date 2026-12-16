@@ -21,14 +21,28 @@
           <button v-if="!drawerOpen" type="button" class="bots-icon-btn" aria-label="Open Bots Drawer" @click="drawerOpen = true">
             <PanelLeftOpen :size="16" />
           </button>
-          <span class="bot-color-dot" :style="{ background: BOT_COLOR_HEX[activeBot.color] }"></span>
-          <strong>{{ activeBot.name }}</strong>
+          <span class="bot-square-badge" :style="{ background: BOT_COLOR_HEX[activeBot.color] }">
+            <Bot :size="14" />
+          </span>
+          <div>
+            <div class="bots-topbar-title">
+              <strong>{{ activeBot.name }}</strong>
+              <span class="bot-color-dot" :style="{ background: BOT_COLOR_HEX[activeBot.color] }"></span>
+            </div>
+            <div class="bots-topbar-sub">
+              <select v-model="mode" class="bots-mode-select" aria-label="Model mode">
+                <option value="Fast">Fast · Active Agent</option>
+                <option value="Auto">Auto · Active Agent</option>
+                <option value="Deep">Deep · Active Agent</option>
+              </select>
+              <span>| Model: Ollama / Gemini</span>
+            </div>
+          </div>
         </div>
-        <select v-model="mode" class="bots-mode-select" aria-label="Model mode">
-          <option value="Fast">Fast</option>
-          <option value="Auto">Auto</option>
-          <option value="Deep">Deep</option>
-        </select>
+        <button type="button" class="bots-top-pill" @click="drawerOpen = !drawerOpen">
+          <FileText :size="13" />
+          <span>Artifacts ({{ reports.length }})</span>
+        </button>
       </header>
 
       <div class="bots-stream">
@@ -41,12 +55,14 @@
             </div>
           </div>
 
-          <div v-for="m in messages" :key="m.id" :class="['bot-msg', `is-${m.role}`]">
-            <div v-if="m.attachments?.length" class="bots-attachments" style="margin-bottom:4px;">
-              <span v-for="a in m.attachments" :key="a.id" class="bots-att-chip">{{ a.name }}</span>
-            </div>
-            <div class="bot-msg-text">{{ m.text }}</div>
-          </div>
+          <BotMessageCard
+            v-for="m in messages"
+            :key="m.id"
+            :msg="m"
+            :botName="activeBot.name"
+            :followUps="['Run Pre-Flight', 'Queue for Approval', 'Test API Connection']"
+            @followUp="send($event)"
+          />
         </div>
       </div>
 
@@ -60,6 +76,7 @@
         @removeAttachment="removeAttachment"
         @toggleRecording="toggleRecording"
       />
+      <p class="bots-disclaimer">{{ activeBot.name }} may generate automation scripts. Verify critical workflows before deployment.</p>
     </section>
 
     <CreateBotModal :open="showCreateModal" @close="showCreateModal = false" @create="createBot" />
@@ -67,10 +84,11 @@
 </template>
 
 <script setup lang="ts">
-import { PanelLeftOpen } from 'lucide-vue-next'
+import { Bot, FileText, PanelLeftOpen } from 'lucide-vue-next'
 import { BOT_COLOR_HEX } from './bot-roster'
 import { useBotsWorkspace } from './useBotsWorkspace'
 import BotsDrawer from './BotsDrawer.vue'
+import BotMessageCard from './BotMessageCard.vue'
 import BotComposer from './BotComposer.vue'
 import CreateBotModal from './CreateBotModal.vue'
 import './bots.scss'

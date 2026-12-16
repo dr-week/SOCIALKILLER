@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Rebuilt `src/features/bots/` into a full-height two-pane ChatGPT/Grok/Gemini workspace (`BotsDrawer.vue` + `CreateBotModal.vue` + `BotComposer.vue` + `BotsWorkspace.vue`) with zero edits to the official app drawer.
+- Polished `src/features/bots/` (`BotsDrawer.vue`, `BotMessageCard.vue`, `BotsWorkspace.vue`, `bots.scss`) to match the reference ChatGPT/Grok/Gemini workspace (square color badges, `Active`/color pills, dashed `+ Create Custom Bot`, collapsible Thought trace, checklist card, action pills, and `Artifacts (N)` topbar) with zero official app drawer edits.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items
