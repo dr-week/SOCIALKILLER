@@ -81,3 +81,9 @@
 - 2026-12-16 Bots platform phase 1: wired runtime selector (Cloud / Instant Local WebLLM), streaming tokens, Stop, WebLLM progress bar into Bots UI (`bot-runtime.ts`, `BotRuntimeBar.vue`). Plan: implementation_plan_bots_platform.md. Next: phase 2 (thread store, turn batcher, brand namespacing).
 
 - 2026-12-16 Bots phase 2: brand-namespaced storage (brand-namespace.ts), turn batching 1.2s (turn-batcher.ts), context builder (bot rules+brand+last 8 turns), bot-turn.ts, thread rename/delete fns. Workspace keyed by activeBrand. Next: thread UI (rename/delete), Google sign-in, logs/crash DB.
+
+## 2026-12-16 16:49 UTC — Google GIS Sign-In, Per-User/Brand Tenancy & Thread Rename/Delete UI
+- Added `src/domain/storage/google-gis.ts` + `server/auth/google-id-token.mjs` (`POST /api/auth/google/verify`) for 1-click Google Identity Services sign-in across static GitHub Pages and local Node backend, keeping `GOOGLE_CLIENT_SECRET` strictly in gitignored `.env.local`.
+- Mounted official Google Sign-In button and Google profile avatar/email in `SidebarProfilePanel.vue` and `AppSidebar.vue`.
+- Upgraded `src/features/bots/brand-namespace.ts` and `AppWorkspaceContent.vue` to namespace bot sandboxes by `(userId, brandId)`.
+- Created `src/features/bots/BotsThreadList.vue` for inline chat rename and 2-click delete confirmation in `BotsDrawer.vue`.

@@ -69,13 +69,14 @@
       </div>
 
       <div class="bots-sec-head"><span>RECENT CHATS</span></div>
-      <div class="bots-list">
-        <button v-for="t in threads" :key="t.id" type="button" class="bots-row" :class="{ 'is-active': t.id === activeThreadId }" :style="{ '--bot-color': colorFor(t.botId) }" @click="$emit('selectThread', t)">
-          <span class="bot-color-dot"></span>
-          <span class="bots-row-label">{{ t.title }}</span>
-        </button>
-        <p v-if="!threads.length" class="bots-drawer-empty">No recent chats yet</p>
-      </div>
+      <BotsThreadList
+        :threads="threads"
+        :bots="bots"
+        :activeThreadId="activeThreadId"
+        @select="$emit('selectThread', $event)"
+        @rename="(id, title) => $emit('renameThread', id, title)"
+        @delete="$emit('deleteThread', $event)"
+      />
 
       <div class="bots-sec-head"><span>REPORTS &amp; EXPORTS</span></div>
       <div class="bots-list">
@@ -94,6 +95,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { Bot, Compass, Copy, MoreHorizontal, PanelLeftClose, Pencil, Plus, Sparkles, Terminal, Trash2, Zap } from 'lucide-vue-next'
 import { BOT_COLOR_HEX, type BotChatThread, type BotIconKey, type BotProfile, type BotReportItem } from './bot-roster'
 import { vMotion } from '../../shared/motion/surfaces'
+import BotsThreadList from './BotsThreadList.vue'
 
 const props = defineProps<{
   open: boolean; width: number; bots: BotProfile[]; threads: BotChatThread[]; reports: BotReportItem[]
@@ -105,6 +107,7 @@ const emit = defineEmits<{
   (e: 'resize', w: number): void; (e: 'resetWidth'): void
   (e: 'editBot', bot: BotProfile): void; (e: 'duplicateBot', bot: BotProfile): void; (e: 'deleteBot', id: string): void
   (e: 'selectBot', id: string): void; (e: 'selectThread', t: BotChatThread): void; (e: 'openReport', r: BotReportItem): void
+  (e: 'renameThread', id: string, title: string): void; (e: 'deleteThread', id: string): void
 }>()
 
 function startResize(e: PointerEvent) {

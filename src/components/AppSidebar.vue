@@ -124,7 +124,8 @@ function onProfileClick() {
         </button>
 
         <button type="button" class="profile-card" title="Account &amp; Storage Profile" @click="onProfileClick">
-          <div class="avatar">{{ avatarInitials }}</div>
+          <img v-if="currentUser.picture" :src="currentUser.picture" :alt="profileTitle" class="avatar" style="object-fit:cover" referrerpolicy="no-referrer" />
+          <div v-else class="avatar">{{ avatarInitials }}</div>
           <div v-if="!collapsed || isMobile" class="profile-info">
             <strong>{{ profileTitle }}</strong>
             <span>{{ profileSubtitle }}</span>

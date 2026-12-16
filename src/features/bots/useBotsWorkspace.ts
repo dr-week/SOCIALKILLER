@@ -14,10 +14,10 @@ const THREADS_KEY = 'sk_bots_threads_v2'
 const REPORTS_KEY = 'sk_bots_reports_v2'
 const DRAWER_W_KEY = 'sk_bots_drawer_w'
 
-export function useBotsWorkspace(brandId = 'default', brandName = 'Brand') {
-  const bots = ref<BotProfile[]>(readBrandJson(BOTS_KEY, brandId, DEFAULT_BOTS))
-  const threads = ref<BotChatThread[]>(readBrandJson(THREADS_KEY, brandId, []))
-  const reports = ref<BotReportItem[]>(readBrandJson(REPORTS_KEY, brandId, []))
+export function useBotsWorkspace(brandId = 'default', brandName = 'Brand', userId = 'local-guest') {
+  const bots = ref<BotProfile[]>(readBrandJson(BOTS_KEY, brandId, DEFAULT_BOTS, userId))
+  const threads = ref<BotChatThread[]>(readBrandJson(THREADS_KEY, brandId, [], userId))
+  const reports = ref<BotReportItem[]>(readBrandJson(REPORTS_KEY, brandId, [], userId))
   const activeBotId = ref(bots.value[0]?.id || DEFAULT_BOTS[0].id)
   const activeThreadId = ref<string | null>(threads.value[0]?.id || null)
   const drawerOpen = ref(true)
@@ -34,9 +34,9 @@ export function useBotsWorkspace(brandId = 'default', brandName = 'Brand') {
   const machine = useChatStateMachine()
   watch(runtime, v => { try { localStorage.setItem(RUNTIME_KEY, v) } catch {} })
 
-  watch(bots, v => { writeBrandJson(BOTS_KEY, brandId, v) }, { deep: true })
-  watch(threads, v => { writeBrandJson(THREADS_KEY, brandId, v.slice(0, 30)) }, { deep: true })
-  watch(reports, v => { writeBrandJson(REPORTS_KEY, brandId, v.slice(0, 20)) }, { deep: true })
+  watch(bots, v => { writeBrandJson(BOTS_KEY, brandId, v, userId) }, { deep: true })
+  watch(threads, v => { writeBrandJson(THREADS_KEY, brandId, v.slice(0, 30), userId) }, { deep: true })
+  watch(reports, v => { writeBrandJson(REPORTS_KEY, brandId, v.slice(0, 20), userId) }, { deep: true })
 
   const activeBot = computed(() => bots.value.find(b => b.id === activeBotId.value) || bots.value[0])
   const activeThread = computed(() => threads.value.find(t => t.id === activeThreadId.value) || null)

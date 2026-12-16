@@ -1,8 +1,9 @@
 # Active Context
 
-Latest: Bots phase 2 done (brand sandboxes, turn batching, context builder). Next: thread rename/delete UI, Google sign-in, logs/crash DB.
+Latest: Wired Google Identity Services (GIS) Sign-In (`google-gis.ts`, `google-id-token.mjs`), `(userId, brandId)` tenant sandboxing, and inline chat rename/delete UI (`BotsThreadList.vue`). Next: Phase 3 structured logs/crash files + SQLite tables & Phase 4 live browser viewport.
 
 ## Current Focus
+- Google Sign-In works both online (`POST /api/auth/google/verify` HttpOnly cookie) and on static GitHub Pages (GIS ID token claim validation), isolating Bots sandboxes by `(userId, brandId)`.
 - Added in-browser WebGPU AI engine (`@mlc-ai/web-llm`, `src/features/bots/browser-llm.worker.ts`, `src/features/bots/browser-llm.adapter.ts`) with OPFS progress tracking and `StreamEvent` compatibility.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 

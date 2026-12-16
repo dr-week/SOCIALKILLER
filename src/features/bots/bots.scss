@@ -17,6 +17,8 @@
 .bots-more-btn { opacity: 0; display: grid; place-items: center; width: 26px; height: 26px; margin-right: 4px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; transition: opacity .15s, background .15s; }
 .bots-row-wrap:hover .bots-more-btn, .bots-row-wrap.is-menu-open .bots-more-btn, .bots-more-btn:focus-visible { opacity: 1; }
 .bots-more-btn:hover { background: rgba(255,255,255,0.1); }
+.bots-more-btn.is-danger { opacity: 1; color: #ff7b88; background: rgba(255,123,136,0.14); }
+.bots-thread-input { flex: 1; min-width: 0; padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.28); color: inherit; font-size: 12px; outline: none; }
 .bots-row-menu { position: absolute; right: 4px; top: calc(100% + 4px); z-index: 45; min-width: 156px; padding: 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(18,19,29,0.96); backdrop-filter: blur(16px); box-shadow: 0 12px 28px rgba(0,0,0,0.45); display: grid; gap: 2px; }
 .bots-row-menu button { display: flex; align-items: center; gap: 7px; padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 12px; cursor: pointer; text-align: left; }
 .bots-row-menu button:hover { background: rgba(255,255,255,0.08); }

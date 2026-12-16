@@ -2,6 +2,7 @@
 import { defineAsyncComponent, ref, watch } from 'vue'
 import type { AppController } from './useAppController'
 import { getSidebarIndex } from './sidebar-groups'
+import { useUserStorage } from '../../domain/storage/user-storage'
 import MiniAppLauncher from './MiniAppLauncher.vue'
 import TabbedWorkspace from './TabbedWorkspace.vue'
 
@@ -25,6 +26,7 @@ const ProfileScanner = defineAsyncComponent(() => import('../../components/Profi
 
 const props = defineProps<{ controller: AppController }>()
 const emit = defineEmits<{ (event: 'open-profile'): void }>()
+const { currentUser } = useUserStorage()
 const { activeView, menuOpen, search, workspaces, assignCompanyAccount, audience, createCompanyWorkspace } = props.controller
 const { currentTheme, currentAccent, setTheme, setAccent } = props.controller
 const {
@@ -84,7 +86,7 @@ watch(activeView, (nextView, prevView) => {
     />
     <AdsWorkspace v-else-if="(activeView as string) === 'ads'" />
     <AiChatWorkspace v-else-if="(activeView as string) === 'ai-assistant'" />
-    <BotsWorkspace v-else-if="activeView === 'bots'" :key="activeBrand.id" :brand-id="activeBrand.id" :brand-name="activeBrand.name" />
+    <BotsWorkspace v-else-if="activeView === 'bots'" :key="`${currentUser.id}:${activeBrand.id}`" :brand-id="activeBrand.id" :brand-name="activeBrand.name" :user-id="currentUser.id" />
     <TabbedWorkspace v-else-if="activeView === 'insights'" :tabs="[{ id: 'audit', label: 'Audience Audit' }, { id: 'scout', label: 'Profile Scout' }]">
       <template #default="{ activeTab }">
         <div v-if="activeTab === 'audit'" class="audience-workspace-root"><AudienceAuditWorkspace :controller="controller" /></div>

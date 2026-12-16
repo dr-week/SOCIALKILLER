@@ -18,6 +18,8 @@
       @deleteBot="deleteBot"
       @selectBot="selectBot"
       @selectThread="selectThread"
+      @renameThread="renameThread"
+      @deleteThread="deleteThread"
       @openReport="openReport"
     />
 
@@ -104,11 +106,14 @@ import BotComposer from './BotComposer.vue'
 import CreateBotModal from './CreateBotModal.vue'
 import './bots.scss'
 
-const props = withDefaults(defineProps<{ brandId?: string; brandName?: string }>(), { brandId: 'default', brandName: 'Brand' })
+const props = withDefaults(
+  defineProps<{ brandId?: string; brandName?: string; userId?: string }>(),
+  { brandId: 'default', brandName: 'Brand', userId: 'local-guest' },
+)
 const { isDemoMode } = useDemoMode()
 const {
   bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth,
-  showCreateModal, editingBot, mode, status, runtime, stop, input, attachments, isRecording, messages,
+  showCreateModal, editingBot, mode, status, runtime, stop, renameThread, deleteThread, input, attachments, isRecording, messages,
   selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send
-} = useBotsWorkspace(props.brandId, props.brandName)
+} = useBotsWorkspace(props.brandId, props.brandName, props.userId)
 </script>

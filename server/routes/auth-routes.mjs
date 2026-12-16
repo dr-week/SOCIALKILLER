@@ -1,4 +1,5 @@
 import { startGoogleOAuth, completeGoogleOAuth, getSessionUser, getUserOAuthToken, createSessionCookie, clearSessionCookie } from '../auth/google-oauth.mjs'
+import { verifyGoogleIdToken } from '../auth/google-id-token.mjs'
 import { saveUserData, loadUserData } from '../storage/local-user-store.mjs'
 import { backupUserToDrive, restoreUserFromDrive } from '../storage/gdrive-sync.mjs'
 
@@ -8,6 +9,16 @@ export async function handleAuthRoutes({ req, res, url, json, readJsonBody }) {
 
   if (req.method === 'GET' && path === '/api/auth/me') {
     return json(res, 200, { ok: true, user: getSessionUser(req) })
+  }
+  if (req.method === 'POST' && path === '/api/auth/google/verify') {
+    try {
+      const body = await readJsonBody(req)
+      const { user, cookie } = await verifyGoogleIdToken(body?.credential)
+      res.setHeader('Set-Cookie', cookie)
+      return json(res, 200, { ok: true, user })
+    } catch (err) {
+      return json(res, 401, { ok: false, error: err instanceof Error ? err.message : 'Invalid token' })
+    }
   }
   if (req.method === 'GET' && path === '/api/auth/google/start') {
     const redirectUri = `${url.origin}/api/auth/google/callback`
@@ -21,7 +32,7 @@ export async function handleAuthRoutes({ req, res, url, json, readJsonBody }) {
   if (req.method === 'GET' && path === '/api/auth/google/callback') {
     const code = url.searchParams.get('code') || ''
     const state = url.searchParams.get('state') || ''
-    const { user, cookie } = await completeGoogleOAuth(code, state)
+    const { cookie } = await completeGoogleOAuth(code, state)
     res.writeHead(302, { 'Set-Cookie': cookie, Location: '/' })
     res.end()
     return true
