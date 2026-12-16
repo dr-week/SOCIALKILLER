@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+msg_file="$1"
+first_line="$(head -n 1 "$msg_file")"
+if ! echo "$first_line" | grep -qE '^(feat|fix|docs|chore|refactor|test|ci|build|perf|style)(\([a-z0-9._-]+\))?!?: .+'; then
+  echo "ERROR: Commit message must follow Conventional Commits (e.g., feat(bots): add roster)"
+  exit 1
+fi

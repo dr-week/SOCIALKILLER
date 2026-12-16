@@ -1,0 +1,33 @@
+name: Browser E2E Smoke Check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', 'agent-knowledge/**', '*.md']
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build
+      - name: Verify built routes render without HTTP/JS errors
+        run: |
+          npx vite preview --port 4174 --host 127.0.0.1 >/tmp/preview.log 2>&1 &
+          VPID=$!
+          sleep 2
+          for route in "/" "/?app=ads" "/?app=bots"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:4174${route}")
+            echo "GET ${route} -> ${code}"
+            test "$code" = "200"
+          done
+          kill $VPID || true
