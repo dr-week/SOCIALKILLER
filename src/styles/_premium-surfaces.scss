@@ -1,13 +1,24 @@
 .app-shell {
   --mini-app-context-accent: var(--accent-primary);
-  background:
-    radial-gradient(ellipse at 86% 0%, color-mix(in srgb, var(--accent-primary) 12%, transparent), transparent 34%),
-    radial-gradient(ellipse at 4% 92%, rgba(80, 152, 210, 0.09), transparent 30%),
-    var(--bg-app);
+  position: relative;
+  background: var(--bg-app);
 }
 
-.app-shell .main-area { background-image: var(--mini-app-workspace-art, none); }
-.app-shell[data-active-visual='aurora'] { --mini-app-workspace-art: radial-gradient(ellipse at 86% 6%, color-mix(in srgb, var(--mini-app-context-accent) 8%, transparent), transparent 58%); }
+.app-shell .ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 55% at 86% 6%, color-mix(in srgb, var(--accent-primary) 11%, transparent), transparent 68%),
+    radial-gradient(ellipse 58% 48% at 6% 90%, rgba(80, 152, 210, 0.08), transparent 68%);
+  background-image: var(--mini-app-workspace-art, none),
+    radial-gradient(ellipse 68% 55% at 86% 6%, color-mix(in srgb, var(--accent-primary) 11%, transparent), transparent 68%),
+    radial-gradient(ellipse 58% 48% at 6% 90%, rgba(80, 152, 210, 0.08), transparent 68%);
+}
+
+.app-shell .main-area { position: relative; z-index: 1; }
+.app-shell[data-active-visual='aurora'] { --mini-app-workspace-art: radial-gradient(ellipse 65% 50% at 86% 8%, color-mix(in srgb, var(--mini-app-context-accent) 7%, transparent), transparent 68%); }
 .app-shell[data-active-visual='orbit'] { --mini-app-workspace-art: radial-gradient(ellipse at 98% 5%, color-mix(in srgb, var(--mini-app-context-accent) 8%, transparent), transparent 32%); }
 .app-shell[data-active-visual='constellation'] { --mini-app-workspace-art: linear-gradient(150deg, transparent 47%, color-mix(in srgb, var(--mini-app-context-accent) 3%, transparent) 49%, transparent 52%); }
 .app-shell[data-active-visual='nebula'] { --mini-app-workspace-art: radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--mini-app-context-accent) 9%, transparent), transparent 32%), radial-gradient(ellipse at 2% 74%, color-mix(in srgb, var(--mini-app-context-accent) 4%, transparent), transparent 34%); }

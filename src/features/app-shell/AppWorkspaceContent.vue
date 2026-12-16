@@ -24,17 +24,29 @@ const ProfileScanner = defineAsyncComponent(() => import('../../components/Profi
 
 const props = defineProps<{ controller: AppController }>()
 const emit = defineEmits<{ (event: 'open-profile'): void }>()
-const { activeView, search, workspaces, assignCompanyAccount, audience } = props.controller
+const { activeView, menuOpen, search, workspaces, assignCompanyAccount, audience, createCompanyWorkspace } = props.controller
 const { currentTheme, currentAccent, setTheme, setAccent } = props.controller
 const {
-  activeBrand, currentScript, currentJourney, generateScript, generateJourney,
+  brands, activeBrand, selectBrand,
+  currentScript, currentJourney, generateScript, generateJourney,
   generatingScript, generatingJourney
 } = workspaces
 </script>
 
 <template>
   <Transition name="workspace-fade" mode="out-in">
-    <MiniAppLauncher v-if="activeView === 'app-launcher'" :active-brand-name="activeBrand.name" :search-query="search" @open-app="activeView = $event" />
+    <MiniAppLauncher
+      v-if="activeView === 'app-launcher'"
+      :active-brand-name="activeBrand.name"
+      :active-brand="activeBrand"
+      :brands="brands"
+      :search-query="search"
+      @open-app="activeView = $event"
+      @update:search-query="search = $event"
+      @select-brand="selectBrand"
+      @create-brand="createCompanyWorkspace"
+      @toggle-menu="menuOpen = !menuOpen"
+    />
     <SocialPublisher
       v-else-if="activeView === 'social-publisher'"
       :key="activeBrand.id" :brand-id="activeBrand.id" :brand-accounts="activeBrand.accounts"

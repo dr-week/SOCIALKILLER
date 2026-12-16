@@ -60,6 +60,7 @@ function handleSearchSubmit(query: string) {
     :data-active-visual="activeMiniApp?.visual"
     :style="{ '--mini-app-context-accent': activeMiniApp?.accent }"
   >
+    <div class="ambient-backdrop" aria-hidden="true"></div>
     <AppSidebar
       v-model:activeView="activeView"
       v-model:menuOpen="menuOpen"
@@ -84,6 +85,7 @@ function handleSearchSubmit(query: string) {
 
     <main class="main-area">
       <AppTopbar
+        v-if="activeView !== 'app-launcher'"
         v-model:menuOpen="menuOpen"
         v-model:searchQuery="search"
         :has-data="followers.length > 0 || following.length > 0"

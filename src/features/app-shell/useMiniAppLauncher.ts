@@ -95,13 +95,28 @@ export function useMiniAppLauncher(emit: OpenApp, getSearchQuery: () => string =
     }
   }
 
+  function submitSearch(query: string) {
+    const q = query.trim()
+    if (!q) return
+    const [match] = availableApps.value
+    if (match) emit('open-app', match.view)
+  }
+
+  function bentoCardClass(app: MiniApp, index: number, total: number) {
+    const featured = app.id === 'bots' || app.id === 'planner' || app.id === 'content-hub'
+    if (total === 1) return 'app-card--span-full'
+    if (total === 2) return index === 0 ? 'app-card--span-2' : ''
+    if (index === total - 1 && total % 3 === 1 && !featured) return 'app-card--span-full'
+    return featured ? 'app-card--span-2' : ''
+  }
+
   onBeforeUnmount(() => {
     if (pressTimer) clearTimeout(pressTimer)
   })
 
   return {
-    activeAppId, appGroups, appStyle, appUrl, availableApps, clearAppFocus,
+    activeAppId, appGroups, appStyle, appUrl, availableApps, bentoCardClass, clearAppFocus,
     endPress, expandedDescription, focusApp, onCardFocusOut, onPointerEnter,
-    onPointerLeave, roadmapGroups, startPress, toggleDescription
+    onPointerLeave, roadmapGroups, startPress, submitSearch, toggleDescription
   }
 }

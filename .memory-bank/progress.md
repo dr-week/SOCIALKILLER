@@ -31,3 +31,9 @@
 ## 2026-12-16 14:24 UTC — Smooth-Ease Animations Across UI/UX
 - Unified `--ease-smooth` (`cubic-bezier(0.22, 1, 0.36, 1)`) in `src/styles/_motion-tokens.scss` and `src/shared/motion/motion.scss` (`workspace-fade`, `panel-slide`, `popover-ease`, tactile press curves, reduced-motion guard).
 - Added smooth `panel-slide` transition in `AppSidebar.vue`, `popover-ease` in `TopbarBrandSwitcher.vue`, `modalBackdropFade`/`modalCardPop` in `brand-profile-modal.scss`, and smooth card/tooltip easing in `mini-app-launcher.scss`.
+
+## 2026-12-16 14:35 UTC — Integrated Hero Command Card, Unified Bento Grid & Full-Bleed Ambient Backdrop
+- Removed `AppTopbar` on `app-launcher` (`App.vue`) and integrated `TopbarBrandSwitcher` + new `HeroSearchBar.vue` (`/` shortcut) into the hero card (`MiniAppLauncher.vue`).
+- Updated `HeroHeadlineRotator.vue` with 5 lines, `Sparkles` icon, 6s rotation, hover pause, and blur+slide transition.
+- Flattened Workspaces into one unified dense 3-col bento grid (`app-card--span-2` on `bots`, `planner`, `content-hub`) with category tags and zero orphan gaps.
+- Moved ambient radial gradients to full-bleed fixed `.ambient-backdrop` in `App.vue` + `_premium-surfaces.scss`.

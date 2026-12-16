@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Unified smooth-ease animations (`--ease-smooth: cubic-bezier(0.22, 1, 0.36, 1)`) across the UI/UX (`_motion-tokens.scss`, `motion.scss`, `AppSidebar.vue` `panel-slide`, `TopbarBrandSwitcher.vue` `popover-ease`, `brand-profile-modal.scss` modal pop, and `mini-app-launcher.scss` card/tooltip curves).
+- Integrated search (`HeroSearchBar.vue`) & brand switcher (`TopbarBrandSwitcher.vue`) into the Home hero card (`MiniAppLauncher.vue`), hid `AppTopbar` on `app-launcher`, flattened Workspaces into a gap-free 3-col dense bento grid, updated 5-line `HeroHeadlineRotator.vue` (6s, hover-pause, Sparkles), and moved ambient glow to full-bleed fixed `.ambient-backdrop`.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

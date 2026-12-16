@@ -1,79 +1,106 @@
 <script setup lang="ts">
-import { ArrowRight, Clock3, ExternalLink, Layers } from 'lucide-vue-next'
+import { ArrowRight, Clock3, ExternalLink, Layers, Menu } from 'lucide-vue-next'
 import HeroHeadlineRotator from './HeroHeadlineRotator.vue'
+import HeroSearchBar from './HeroSearchBar.vue'
+import TopbarBrandSwitcher from '../../components/TopbarBrandSwitcher.vue'
 import { useMiniAppLauncher } from './useMiniAppLauncher'
 import { vStagger } from '../../shared/motion/items'
+import type { BrandProfile } from '../../types/brand'
 import type { View } from '../../types'
 
-const props = defineProps<{ activeBrandName: string; searchQuery?: string }>()
-const emit = defineEmits<{ (event: 'open-app', view: View): void }>()
+const props = defineProps<{
+  activeBrandName: string
+  activeBrand?: BrandProfile
+  brands?: BrandProfile[]
+  searchQuery?: string
+}>()
+const emit = defineEmits<{
+  (event: 'open-app', view: View): void
+  (event: 'update:searchQuery', value: string): void
+  (event: 'selectBrand', brandId: string): void
+  (event: 'createBrand', name: string, focus: string): void
+  (event: 'toggleMenu'): void
+}>()
+
 const {
-  activeAppId, appGroups, appStyle, appUrl, availableApps,
+  activeAppId, appStyle, appUrl, availableApps, bentoCardClass,
   endPress, expandedDescription, focusApp, onCardFocusOut, onPointerEnter,
-  onPointerLeave, roadmapGroups, startPress
+  onPointerLeave, roadmapGroups, startPress, submitSearch
 } = useMiniAppLauncher(emit, () => props.searchQuery || '')
 </script>
 
 <template>
   <main class="app-launcher">
     <header class="launcher-heading">
-      <div>
+      <span class="launcher-heading-bg" aria-hidden="true"></span>
+      <div class="launcher-hero-main">
+        <div class="launcher-hero-top">
+          <button type="button" class="mobile-menu-trigger" aria-label="Open navigation" @click="emit('toggleMenu')">
+            <Menu :size="18" />
+          </button>
+          <TopbarBrandSwitcher
+            v-if="activeBrand && brands?.length"
+            class="hero-brand-switcher"
+            :brands="brands"
+            :active-brand="activeBrand"
+            @select-brand="emit('selectBrand', $event)"
+            @create-brand="(name, focus) => emit('createBrand', name, focus)"
+          />
+        </div>
         <HeroHeadlineRotator />
+        <HeroSearchBar
+          :model-value="searchQuery || ''"
+          @update:model-value="emit('update:searchQuery', $event)"
+          @submit="submitSearch"
+        />
       </div>
     </header>
 
     <section aria-labelledby="available-apps">
-      <div class="section-heading"><h2 id="available-apps"><Layers :size="15" style="vertical-align: -2px; margin-right: 6px; color: var(--accent-primary);" />Workspaces</h2><span>{{ availableApps.length }} active</span></div>
-      <div v-for="group in appGroups" :key="group.category" class="app-category">
-        <h3>{{ group.category }}</h3>
-        <div v-stagger="'floatUp'" class="app-grid" :class="`app-grid--count-${Math.min(group.items.length, 4)}`">
-          <article
-            v-for="app in group.items"
-            :key="app.id"
-            class="app-card"
-            :class="{
+      <div class="section-heading">
+        <h2 id="available-apps"><Layers :size="15" style="vertical-align: -2px; margin-right: 6px; color: var(--accent-primary);" />Workspaces</h2>
+        <span>{{ availableApps.length }} active</span>
+      </div>
+      <div v-stagger="'floatUp'" class="app-grid app-grid--bento">
+        <article
+          v-for="(app, idx) in availableApps"
+          :key="app.id"
+          class="app-card"
+          :class="[
+            bentoCardClass(app, idx, availableApps.length),
+            {
               'app-card--description-open': expandedDescription === app.id,
               'app-card--active': activeAppId === app.id,
               'app-card--dimmed': activeAppId !== null && activeAppId !== app.id
-            }"
-            :data-app="app.id"
-            :style="appStyle(app)"
-            @pointerenter="onPointerEnter($event, app.id)"
-            @pointerleave="onPointerLeave($event, app.id)"
-            @pointerdown="startPress($event, app.id)"
-            @pointerup="endPress($event, app.id)"
-            @pointercancel="endPress($event, app.id)"
-            @focusin="focusApp(app.id)"
-            @focusout="onCardFocusOut($event, app.id)"
-          >
-            <span class="app-card-art" aria-hidden="true"></span>
-            <button class="app-card-open" type="button" :aria-describedby="`app-description-${app.id}`" @click="emit('open-app', app.view)">
+            }
+          ]"
+          :data-app="app.id"
+          :style="appStyle(app)"
+          @pointerenter="onPointerEnter($event, app.id)"
+          @pointerleave="onPointerLeave($event, app.id)"
+          @pointerdown="startPress($event, app.id)"
+          @pointerup="endPress($event, app.id)"
+          @pointercancel="endPress($event, app.id)"
+          @focusin="focusApp(app.id)"
+          @focusout="onCardFocusOut($event, app.id)"
+        >
+          <span class="app-card-art" aria-hidden="true"></span>
+          <button class="app-card-open" type="button" :aria-describedby="`app-description-${app.id}`" @click="emit('open-app', app.view)">
+            <div class="app-card-head">
               <span class="app-icon"><component :is="app.icon" :size="20" /></span>
-              <span class="app-status-dot" :title="app.status" aria-hidden="true"></span>
-              <strong>{{ app.label }}</strong>
-              <span class="launch-link">Open workspace <ArrowRight :size="14" /></span>
-            </button>
-            <a class="app-new-tab" :href="appUrl(app.view)" target="_blank" rel="noopener noreferrer" :aria-label="`Open ${app.label} in a new tab`" title="Open in a new tab">
-              <ExternalLink :size="14" />
-            </a>
-            <div
-              :id="`app-description-${app.id}`"
-              class="app-tooltip"
-              :class="{ 'app-tooltip--open': expandedDescription === app.id }"
-              role="tooltip"
-            ><span>{{ app.description }}</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="labs-section" aria-label="Labs and Dev">
-      <div class="section-heading"><h2>Labs / Dev</h2><span>Developer tools</span></div>
-      <div class="roadmap-grid">
-        <button type="button" class="roadmap-card" style="--app-accent: #72d9a8; cursor: pointer; text-align: left;" @click="emit('open-app', 'android-studio')">
-          <div><strong>Android Build Studio</strong><p>JDK/SDK Check · APK &amp; AAB Builds</p></div>
-          <span>Open</span>
-        </button>
+              <span class="app-category-tag">{{ app.category }}</span>
+            </div>
+            <span class="app-status-dot" :title="app.status" aria-hidden="true"></span>
+            <strong>{{ app.label }}</strong>
+            <span class="launch-link">Open workspace <ArrowRight :size="14" /></span>
+          </button>
+          <a class="app-new-tab" :href="appUrl(app.view)" target="_blank" rel="noopener noreferrer" :aria-label="`Open ${app.label} in a new tab`" title="Open in a new tab">
+            <ExternalLink :size="14" />
+          </a>
+          <div :id="`app-description-${app.id}`" class="app-tooltip" :class="{ 'app-tooltip--open': expandedDescription === app.id }" role="tooltip">
+            <span>{{ app.description }}</span>
+          </div>
+        </article>
       </div>
     </section>
 
