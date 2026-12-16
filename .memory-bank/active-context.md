@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Polished collapsed icon rail (`MiniAppNavigation.vue`: single `40px × 40px` inverted-contrast active square with `#0B0B0F` glyph, zero double box), auto-expanded drawer on `LO` profile click while collapsed (`AppSidebar.vue`), and added 5s orbital rim sheen + 4s breathing aura to top rabbit logo (`app-sidebar.scss`).
+- Removed star icon from `HeroHeadlineRotator.vue`, realigned hero container (`TopbarBrandSwitcher` top-right, headline + `HeroSearchBar` flush left) and clean card interior, and assigned unique unused `overlay.webp` backgrounds to `bots` (`workflows/overlay.webp`), `leads` (`connections/overlay.webp`), `ads` (`profile-scout/overlay.webp`), and hero (`workspaces/overlay.webp`).
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

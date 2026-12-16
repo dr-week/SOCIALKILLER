@@ -38,7 +38,7 @@ export interface MiniApp {
 
 export const APP_NAVIGATION: MiniApp[] = [
   { id: 'home', label: 'Apps', category: 'Home', description: '✦ All 13 workspaces', view: MINI_APP_ROUTES.home, icon: PanelsTopLeft, accent: APP_COLORS.home, visual: 'aurora', status: 'Available' },
-  { id: 'bots', label: 'Bots', category: 'Home', description: '✦ Bot Roster · ◈ Chat · ▹ Automations', view: MINI_APP_ROUTES.bots, icon: Bot, accent: APP_COLORS.bots, visual: 'nebula', status: 'Available' },
+  { id: 'bots', label: 'Bots', category: 'Home', description: '✦ Bot Roster · ◈ Chat · ▹ Automations', view: MINI_APP_ROUTES.bots, icon: Bot, accent: APP_COLORS.bots, visual: 'nebula', background: workflowsBackground, status: 'Available' },
   { id: 'planner', label: 'Planner', category: 'Plan & publish', description: '✦ Compose · ◈ Clean TL;DR · ▹ Queue & Publish', view: MINI_APP_ROUTES.planner, icon: CalendarDays, accent: APP_COLORS.planner, visual: 'orbit', background: plannerBackground, status: 'Available' },
   { id: 'connections', label: 'Connections', category: 'Plan & publish', description: '✦ OAuth · ◈ Webhooks · ▹ Channel Health', view: MINI_APP_ROUTES.connections, icon: CircleUserRound, accent: APP_COLORS.connections, visual: 'constellation', background: connectionsBackground, status: 'Available' },
   { id: 'engage', label: 'Engage', category: 'Community & audience', description: '✦ DMs & Comments · ◈ AI Reply Drafts', view: MINI_APP_ROUTES.engage, icon: MessageSquareText, accent: APP_COLORS.engage, visual: 'nebula', background: engageBackground, status: 'Available' },
@@ -52,8 +52,8 @@ export const APP_NAVIGATION: MiniApp[] = [
   { id: 'asset-manager', label: 'Asset Manager', category: 'Build', description: '✦ Local Masters · ◈ WebP Variants · ▹ Catalog', view: MINI_APP_ROUTES['asset-manager'], icon: Images, accent: APP_COLORS['brand-assets'], visual: 'constellation', background: assetManagerBackground, status: 'Available' },
   { id: 'automations', label: 'Automation Studio', category: 'Operate', description: '✦ Triggers · ◈ Conditions · ▹ Auto-Drafts', view: MINI_APP_ROUTES.automations, icon: GitBranch, accent: APP_COLORS['automations-hub'], visual: 'flow', background: automationsBackground, status: 'Available' },
   { id: 'android-builder', label: 'Android Build Studio', category: 'Build', description: '✦ JDK/SDK Check · ◈ APK & AAB Builds', view: MINI_APP_ROUTES['android-builder'], icon: Smartphone, accent: APP_COLORS['android-builder'], visual: 'isometric', background: androidBuilderBackground, status: 'Available' },
-  { id: 'leads', label: 'Leads & CRM', category: 'Grow', description: '✦ Comment-to-Lead · ◈ Kanban Pipeline · ▹ CSV Export', view: MINI_APP_ROUTES.leads, icon: Target, accent: APP_COLORS.leads, visual: 'flow', status: 'Available' },
-  { id: 'ads', label: 'Ads & Media Buying', category: 'Grow', description: '✦ QUBO Budget · ◈ Bandits · ▹ Paper-Trade HITL', view: 'ads' as any, icon: ChartNoAxesCombined, accent: APP_COLORS.ads, visual: 'radar', status: 'Available' },
+  { id: 'leads', label: 'Leads & CRM', category: 'Grow', description: '✦ Comment-to-Lead · ◈ Kanban Pipeline · ▹ CSV Export', view: MINI_APP_ROUTES.leads, icon: Target, accent: APP_COLORS.leads, visual: 'flow', background: connectionsBackground, status: 'Available' },
+  { id: 'ads', label: 'Ads & Media Buying', category: 'Grow', description: '✦ QUBO Budget · ◈ Bandits · ▹ Paper-Trade HITL', view: 'ads' as any, icon: ChartNoAxesCombined, accent: APP_COLORS.ads, visual: 'radar', background: profileScoutBackground, status: 'Available' },
   { id: 'ai-assistant', label: 'AI Bot & Copilot', category: 'Scale', description: '✦ Grok/GPT-Style Chat · ◈ Copywriter · ▹ Ad Strategist', view: 'ai-assistant' as any, icon: Bot, accent: APP_COLORS.bots, visual: 'nebula', status: 'Available' }
 ]
 

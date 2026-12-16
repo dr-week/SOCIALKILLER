@@ -42,3 +42,8 @@
 - Removed double-nested box in collapsed rail (`MiniAppNavigation.vue`); active item renders as a single `40px × 40px` inverted-contrast square (`--active-accent` fill + `#0B0B0F` glyph + outer halo).
 - Updated `AppSidebar.vue` `onProfileClick` to expand the drawer before opening the profile/account-storage panel.
 - Added 5s rotating conic-gradient orbital rim + 4s breathing radial aura to `.brand-orbital` in `app-sidebar.scss` with `prefers-reduced-motion` guard.
+
+## 2026-12-16 14:46 UTC — Hero/Card Realignment, Star Icon Removal & Unique Card Backgrounds
+- Removed `Sparkles` star icon from `HeroHeadlineRotator.vue` and tightened `min-height` for crisp flush-left alignment with `HeroSearchBar`.
+- Positioned `TopbarBrandSwitcher` top-right inside `.launcher-heading` and cleaned card interior in `MiniAppLauncher.vue`.
+- Assigned unique unused `overlay.webp` assets in `mini-apps.ts` and `mini-app-launcher.scss`: `bots` (`workflows/overlay.webp`), `leads` (`connections/overlay.webp`), `ads` (`profile-scout/overlay.webp`), and hero (`workspaces/overlay.webp`).

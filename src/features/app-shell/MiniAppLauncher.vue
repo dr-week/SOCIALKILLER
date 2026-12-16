@@ -33,20 +33,20 @@ const {
   <main class="app-launcher">
     <header class="launcher-heading">
       <span class="launcher-heading-bg" aria-hidden="true"></span>
+      <div class="launcher-hero-top">
+        <button type="button" class="mobile-menu-trigger" aria-label="Open navigation" @click="emit('toggleMenu')">
+          <Menu :size="18" />
+        </button>
+        <TopbarBrandSwitcher
+          v-if="activeBrand && brands?.length"
+          class="hero-brand-switcher"
+          :brands="brands"
+          :active-brand="activeBrand"
+          @select-brand="emit('selectBrand', $event)"
+          @create-brand="(name, focus) => emit('createBrand', name, focus)"
+        />
+      </div>
       <div class="launcher-hero-main">
-        <div class="launcher-hero-top">
-          <button type="button" class="mobile-menu-trigger" aria-label="Open navigation" @click="emit('toggleMenu')">
-            <Menu :size="18" />
-          </button>
-          <TopbarBrandSwitcher
-            v-if="activeBrand && brands?.length"
-            class="hero-brand-switcher"
-            :brands="brands"
-            :active-brand="activeBrand"
-            @select-brand="emit('selectBrand', $event)"
-            @create-brand="(name, focus) => emit('createBrand', name, focus)"
-          />
-        </div>
         <HeroHeadlineRotator />
         <HeroSearchBar
           :model-value="searchQuery || ''"
@@ -86,10 +86,7 @@ const {
         >
           <span class="app-card-art" aria-hidden="true"></span>
           <button class="app-card-open" type="button" :aria-describedby="`app-description-${app.id}`" @click="emit('open-app', app.view)">
-            <div class="app-card-head">
-              <span class="app-icon"><component :is="app.icon" :size="20" /></span>
-              <span class="app-category-tag">{{ app.category }}</span>
-            </div>
+            <span class="app-icon"><component :is="app.icon" :size="20" /></span>
             <span class="app-status-dot" :title="app.status" aria-hidden="true"></span>
             <strong>{{ app.label }}</strong>
             <span class="launch-link">Open workspace <ArrowRight :size="14" /></span>
