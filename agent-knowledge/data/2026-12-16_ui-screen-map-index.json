@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-16",
+  "defaultViewport": { "width": 800, "height": 640 },
+  "screens": [
+    { "id": "slack-signin", "platform": "slack", "state": "Workspace sign-in page (not logged in)", "screenshot": "agent-knowledge/screenshots/2026-12-16_slack_signin.png", "elements": "agent-knowledge/data/2026-12-16_slack_signin.json" },
+    { "id": "mbs-composer-empty", "platform": "meta-business-suite", "state": "Create post composer, empty, both accounts ticked", "screenshot": "agent-knowledge/screenshots/2026-12-16_meta-business-suite_composer-empty.png", "elements": "agent-knowledge/data/2026-12-16_meta-business-suite_composer-empty.json" },
+    { "id": "mbs-composer-post-to-open", "platform": "meta-business-suite", "state": "Composer with Post to dropdown open", "screenshot": "agent-knowledge/screenshots/2026-12-16_meta-business-suite_composer-post-to-open.png", "elements": "agent-knowledge/data/2026-12-16_meta-business-suite_composer-post-to-open.json" },
+    { "id": "mbs-scheduled-list", "platform": "meta-business-suite", "state": "Content > Scheduled list", "screenshot": "agent-knowledge/screenshots/2026-12-16_meta-business-suite_scheduled-list.png", "elements": "agent-knowledge/data/2026-12-16_meta-business-suite_scheduled-list.json" }
+  ]
+}

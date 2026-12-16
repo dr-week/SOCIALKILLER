@@ -1,0 +1,20 @@
+{
+  "id": "mbs-composer-empty",
+  "captured": "2026-12-16T13:05+05:30",
+  "viewport": { "width": 800, "height": 640 },
+  "notes": "Composer opens with both accounts ticked. Some controls (Set date and time at y=699, Share to Facebook story at y=796) are below the fold at 800x640; scroll the card or set viewport height 900 to see them.",
+  "elements": [
+    { "key": "post-to", "role": "combobox", "name": "Post to Danger.lab and danger.labs", "css": "[role='combobox'][aria-label^='Post to']", "x": 98, "y": 122, "w": 568, "h": 36 },
+    { "key": "add-media", "role": "button", "name": "Add photo/video", "x": 98, "y": 270, "w": 160, "h": 36 },
+    { "key": "customise-switch", "role": "switch", "name": "Customise post for Facebook and Instagram", "x": 98, "y": 390, "w": 38, "h": 22 },
+    { "key": "caption-box", "role": "combobox", "name": "Write in the dialogue box to include text with your post.", "css": "[contenteditable='true']", "x": 110, "y": 463, "w": 544, "h": 20 },
+    { "key": "hashtag-menu", "role": "button", "name": "Click to open hashtag menu.", "x": 602, "y": 555, "w": 24, "h": 36 },
+    { "key": "emoji", "role": "button", "name": "Choose emoji", "x": 630, "y": 555, "w": 24, "h": 36 },
+    { "key": "set-date-time", "role": "switch", "name": "Set date and time", "x": 628, "y": 699, "w": 38, "h": 22, "note": "below fold; scroll first" },
+    { "key": "share-to-fb-story", "role": "switch", "name": "Share to Facebook story", "x": 98, "y": 796, "w": 38, "h": 22, "note": "below fold; leave unchecked" },
+    { "key": "cancel", "role": "button", "name": "Cancel", "x": 391, "y": 572, "w": 76, "h": 36 },
+    { "key": "finish-later", "role": "button", "name": "Finish later", "x": 475, "y": 572, "w": 104, "h": 36 },
+    { "key": "publish", "role": "button", "name": "Publish", "x": 586, "y": 572, "w": 80, "h": 36 },
+    { "key": "preview", "role": "button", "name": "Facebook Feed preview", "x": 697, "y": 68, "w": 204, "h": 38 }
+  ]
+}
