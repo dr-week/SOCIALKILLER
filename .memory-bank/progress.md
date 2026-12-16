@@ -11,3 +11,4 @@
 - `2026-12-16`: Matched `src/features/bots/` visuals to reference (`BotMessageCard.vue`, square color badges, `Active` pills, checklist card, and `Artifacts (N)` header).
 - `2026-12-16`: Removed `MY BOTS` right-hand pills and added hover-only `...` options menu (`Edit Bot`, `Duplicate`, `Delete Bot`) in `BotsDrawer.vue` & `CreateBotModal.vue`.
 - `2026-12-16`: Integrated Zuari `@zuari/presets/animations` WAAPI motion layer (`src/shared/motion/`) across drawer toggles, popovers, and bot message cards.
+- `2026-12-16`: Made Bots workspace full-bleed edge-to-edge (`content-wrap--bleed`), added draggable `BotsDrawer` resize handle (`220–380px`), centered empty state, and docked `Demo Mode` pill in Bots topbar.

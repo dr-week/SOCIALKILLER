@@ -60,10 +60,6 @@ function handleSearchSubmit(query: string) {
     :data-active-visual="activeMiniApp?.visual"
     :style="{ '--mini-app-context-accent': activeMiniApp?.accent }"
   >
-    <div v-if="isDemoMode && !demoDismissed" style="position:fixed;bottom:10px;right:12px;z-index:999;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;background:rgba(18,19,29,.88);color:#ffad68;border:1px solid rgba(255,173,104,.35)">
-      <span>Static Demo Mode (Backend Offline)</span>
-      <button type="button" aria-label="Dismiss demo notice" @click="demoDismissed = true" style="background:none;border:none;color:inherit;cursor:pointer;padding:0 2px;font-size:13px;line-height:1">×</button>
-    </div>
     <AppSidebar
       v-model:activeView="activeView"
       v-model:menuOpen="menuOpen"
@@ -98,7 +94,7 @@ function handleSearchSubmit(query: string) {
         @select-brand="selectBrand"
         @create-brand="createCompanyWorkspace"
       />
-      <div class="content-wrap">
+      <div class="content-wrap" :class="{ 'content-wrap--bleed': activeView === 'bots' }">
         <BrandProfileModal
           v-if="showProfileModal"
           :brand="activeBrand"

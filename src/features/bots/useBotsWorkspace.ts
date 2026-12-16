@@ -7,6 +7,7 @@ import {
 const BOTS_KEY = 'sk_bots_custom_v2'
 const THREADS_KEY = 'sk_bots_threads_v2'
 const REPORTS_KEY = 'sk_bots_reports_v2'
+const DRAWER_W_KEY = 'sk_bots_drawer_w'
 
 function readJson<T>(key: string, fallback: T): T {
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback } catch { return fallback }
@@ -19,6 +20,7 @@ export function useBotsWorkspace() {
   const activeBotId = ref(bots.value[0]?.id || DEFAULT_BOTS[0].id)
   const activeThreadId = ref<string | null>(threads.value[0]?.id || null)
   const drawerOpen = ref(true)
+  const drawerWidth = ref(Math.min(380, Math.max(220, Number(localStorage.getItem(DRAWER_W_KEY)) || 260)))
   const showCreateModal = ref(false)
   const editingBot = ref<BotProfile | null>(null)
   const mode = ref<BotMode>('Auto')
@@ -111,5 +113,11 @@ export function useBotsWorkspace() {
     } finally { status.value = 'done' }
   }
 
-  return { bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, showCreateModal, editingBot, mode, status, input, attachments, isRecording, messages, selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, addFiles, removeAttachment, toggleRecording, send }
+  function setDrawerWidth(w: number) {
+    drawerWidth.value = Math.min(380, Math.max(220, Math.round(w)))
+    try { localStorage.setItem(DRAWER_W_KEY, String(drawerWidth.value)) } catch {}
+  }
+  function resetDrawerWidth() { setDrawerWidth(260) }
+
+  return { bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth, showCreateModal, editingBot, mode, status, input, attachments, isRecording, messages, selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send }
 }

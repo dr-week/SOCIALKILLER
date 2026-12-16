@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Added micro-modular Zuari-aligned WAAPI motion layer (`src/shared/motion/tokens.ts`, `surfaces.ts`, `items.ts`, `motion.scss`) wired into `AppSidebar.vue`, `TopbarBrandSwitcher.vue`, `BotsDrawer.vue`, and `BotMessageCard.vue` with global `prefers-reduced-motion` support.
+- Edge-to-edge full-bleed Bots workspace (`content-wrap--bleed`), unified root background with `1px` hairline borders, draggable `BotsDrawer` resize handle (`220px–380px`, persisted in `localStorage`), vertically centered empty state, and `Demo Mode` pill docked inside the `56px` Bots topbar.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

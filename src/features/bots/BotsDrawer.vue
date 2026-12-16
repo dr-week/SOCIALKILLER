@@ -1,5 +1,12 @@
 <template>
-  <aside v-if="open" v-motion="'slideIn'" class="bots-drawer" aria-label="Bots Workspace Drawer">
+  <aside
+    v-if="open"
+    v-motion="'slideIn'"
+    class="bots-drawer"
+    :style="{ width: `${width}px`, flexBasis: `${width}px` }"
+    aria-label="Bots Workspace Drawer"
+  >
+    <div class="bots-resize-handle" title="Drag to resize (double-click to reset)" @pointerdown="startResize" @dblclick="$emit('resetWidth')"></div>
     <div class="bots-drawer-title-row">
       <span class="bots-drawer-kicker">BOTS WORKSPACE</span>
       <button type="button" class="bots-icon-btn" aria-label="Collapse Bots Drawer" @click="$emit('close')">
@@ -89,15 +96,25 @@ import { BOT_COLOR_HEX, type BotChatThread, type BotIconKey, type BotProfile, ty
 import { vMotion } from '../../shared/motion/surfaces'
 
 const props = defineProps<{
-  open: boolean; bots: BotProfile[]; threads: BotChatThread[]; reports: BotReportItem[]
+  open: boolean; width: number; bots: BotProfile[]; threads: BotChatThread[]; reports: BotReportItem[]
   activeBotId: string; activeThreadId: string | null
 }>()
 
 const emit = defineEmits<{
   (e: 'close'): void; (e: 'newChat'): void; (e: 'openCreate'): void
+  (e: 'resize', w: number): void; (e: 'resetWidth'): void
   (e: 'editBot', bot: BotProfile): void; (e: 'duplicateBot', bot: BotProfile): void; (e: 'deleteBot', id: string): void
   (e: 'selectBot', id: string): void; (e: 'selectThread', t: BotChatThread): void; (e: 'openReport', r: BotReportItem): void
 }>()
+
+function startResize(e: PointerEvent) {
+  const startX = e.clientX
+  const startW = props.width
+  const onMove = (ev: PointerEvent) => emit('resize', startW + (ev.clientX - startX))
+  const onUp = () => { window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp) }
+  window.addEventListener('pointermove', onMove)
+  window.addEventListener('pointerup', onUp)
+}
 
 const menuBotId = ref<string | null>(null)
 const confirmDeleteId = ref<string | null>(null)

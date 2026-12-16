@@ -2,12 +2,15 @@
   <div class="bots-shell-layout">
     <BotsDrawer
       :open="drawerOpen"
+      :width="drawerWidth"
       :bots="bots"
       :threads="threads"
       :reports="reports"
       :activeBotId="activeBotId"
       :activeThreadId="activeThreadId"
       @close="drawerOpen = false"
+      @resize="setDrawerWidth"
+      @resetWidth="resetDrawerWidth"
       @newChat="newChat"
       @openCreate="openCreateBot"
       @editBot="openEditBot"
@@ -42,10 +45,13 @@
             </div>
           </div>
         </div>
-        <button type="button" class="bots-top-pill" @click="drawerOpen = !drawerOpen">
-          <FileText :size="13" />
-          <span>Artifacts ({{ reports.length }})</span>
-        </button>
+        <div class="bots-topbar-right">
+          <span v-if="isDemoMode" class="bots-demo-pill" title="Backend offline — running in static Demo Mode">Demo Mode</span>
+          <button type="button" class="bots-top-pill" @click="drawerOpen = !drawerOpen">
+            <FileText :size="13" />
+            <span>Artifacts ({{ reports.length }})</span>
+          </button>
+        </div>
       </header>
 
       <div class="bots-stream">
@@ -90,15 +96,17 @@
 import { Bot, FileText, PanelLeftOpen } from 'lucide-vue-next'
 import { BOT_COLOR_HEX } from './bot-roster'
 import { useBotsWorkspace } from './useBotsWorkspace'
+import { useDemoMode } from '../../domain/demo-mode'
 import BotsDrawer from './BotsDrawer.vue'
 import BotMessageCard from './BotMessageCard.vue'
 import BotComposer from './BotComposer.vue'
 import CreateBotModal from './CreateBotModal.vue'
 import './bots.scss'
 
+const { isDemoMode } = useDemoMode()
 const {
-  bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen,
+  bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth,
   showCreateModal, editingBot, mode, status, input, attachments, isRecording, messages,
-  selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, addFiles, removeAttachment, toggleRecording, send
+  selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send
 } = useBotsWorkspace()
 </script>
