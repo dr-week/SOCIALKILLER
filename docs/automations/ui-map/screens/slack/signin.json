@@ -1,0 +1,13 @@
+{
+  "id": "slack-signin",
+  "captured": "2026-12-16T13:05+05:30",
+  "viewport": { "width": 800, "height": 640 },
+  "notes": "Slack workspace sign-in page. The requested channel URL redirected here because the browser has no Slack login.",
+  "elements": [
+    { "key": "heading", "role": "heading", "name": "Sign in to your workspace", "css": "h1", "x": 111, "y": 120, "w": 578, "h": 46 },
+    { "key": "workspace-input", "role": "textbox", "name": "your-workspace", "css": "input[placeholder='your-workspace']", "x": 200, "y": 235, "w": 400, "h": 44 },
+    { "key": "continue", "role": "button", "name": "Continue", "css": "button[aria-label='Continue']", "x": 200, "y": 295, "w": 400, "h": 44 },
+    { "key": "find-workspaces", "role": "link", "name": "Find your workspaces", "x": 396, "y": 363, "w": 125, "h": 15 },
+    { "key": "create-workspace", "role": "link", "name": "Create a new workspace", "x": 426, "y": 411, "w": 141, "h": 15 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "mbs-composer-post-to-open",
+  "captured": "2026-12-16T13:05+05:30",
+  "viewport": { "width": 800, "height": 640 },
+  "notes": "Open the Post to combobox, then click an option to toggle that account. Both start selected. Click danger.labs to leave Facebook only. Click Danger.lab to leave Instagram only. Press Escape to close the list.",
+  "elements": [
+    { "key": "option-facebook", "role": "option", "name": "Danger.lab", "selected": true, "x": 102, "y": 202, "w": 560, "h": 40 },
+    { "key": "option-instagram", "role": "option", "name": "danger.labs", "selected": true, "x": 102, "y": 244, "w": 560, "h": 40 }
+  ]
+}

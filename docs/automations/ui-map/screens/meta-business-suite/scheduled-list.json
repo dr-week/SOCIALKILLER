@@ -1,0 +1,17 @@
+{
+  "id": "mbs-scheduled-list",
+  "captured": "2026-12-16T13:06+05:30",
+  "viewport": { "width": 800, "height": 640 },
+  "notes": "Scheduled tab is selected. List is virtualized: scroll the table[role=grid] to load more rows. Each row has an Open Drop-down menu (Manage post > Edit/Delete etc.) and a Boost button.",
+  "elements": [
+    { "key": "create-post", "role": "button", "name": "Create post", "x": 554, "y": 20, "w": 128, "h": 36 },
+    { "key": "tab-published", "role": "tab", "name": "Published", "x": 168, "y": 172, "w": 88, "h": 36 },
+    { "key": "tab-scheduled", "role": "tab", "name": "Scheduled", "x": 264, "y": 172, "w": 93, "h": 36 },
+    { "key": "tab-drafts", "role": "tab", "name": "Drafts", "x": 365, "y": 172, "w": 66, "h": 36 },
+    { "key": "post-type-filter", "role": "combobox", "name": "Post type", "x": 168, "y": 241, "w": 200, "h": 36 },
+    { "key": "filter", "role": "combobox", "name": "Filter", "x": 376, "y": 241, "w": 204, "h": 36 },
+    { "key": "search", "role": "textbox", "name": "Search by ID or caption", "css": "input[placeholder='Search by ID or caption']", "x": 678, "y": 249, "w": 139, "h": 20 },
+    { "key": "row-menu", "role": "button", "name": "Open Drop-down", "note": "one per row; first row at x=654 y=346", "x": 654, "y": 346, "w": 40, "h": 36 },
+    { "key": "row-title", "role": "button", "name": "row caption text", "note": "click opens post details", "x": 210, "y": 336, "w": 484, "h": 56 }
+  ]
+}

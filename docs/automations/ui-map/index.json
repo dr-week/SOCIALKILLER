@@ -1,0 +1,10 @@
+{
+  "updated": "2026-12-16",
+  "defaultViewport": { "width": 800, "height": 640 },
+  "screens": [
+    { "id": "slack-signin", "platform": "slack", "state": "Workspace sign-in page (not logged in)", "url": "https://app.slack.com/client/T0C145GAY04/C0C0YH6QPTQ", "viewport": { "width": 800, "height": 640 }, "screenshot": "screens/slack/signin.png", "elements": "screens/slack/signin.json" },
+    { "id": "mbs-composer-empty", "platform": "meta-business-suite", "state": "Create post composer, empty, both accounts ticked", "url": "https://business.facebook.com/latest/composer?asset_id=1311248912081426&business_id=26923181994028730", "viewport": { "width": 800, "height": 640 }, "screenshot": "screens/meta-business-suite/composer-empty.png", "elements": "screens/meta-business-suite/composer-empty.json" },
+    { "id": "mbs-composer-post-to-open", "platform": "meta-business-suite", "state": "Composer with Post to dropdown open", "url": "https://business.facebook.com/latest/composer?asset_id=1311248912081426&business_id=26923181994028730", "viewport": { "width": 800, "height": 640 }, "screenshot": "screens/meta-business-suite/composer-post-to-open.png", "elements": "screens/meta-business-suite/composer-post-to-open.json" },
+    { "id": "mbs-scheduled-list", "platform": "meta-business-suite", "state": "Content > Scheduled list", "url": "https://business.facebook.com/latest/posts/scheduled_posts?asset_id=1311248912081426&business_id=26923181994028730", "viewport": { "width": 800, "height": 640 }, "screenshot": "screens/meta-business-suite/scheduled-list.png", "elements": "screens/meta-business-suite/scheduled-list.json" }
+  ]
+}
