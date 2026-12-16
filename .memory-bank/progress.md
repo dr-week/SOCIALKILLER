@@ -108,3 +108,4 @@
 - Added `last30days` recency-filtered 30-day Social Pulse watcher (`server/marketing/watchers/social-pulse-watcher.mjs`), `/api/engine/assets`, `/pulse`, & `/cast-audit` routes (`server/routes/content-engine-extra-routes.mjs`), `CLI-Anything` `sdlc` & `cast-audit` subcommands (`scripts/cli-anything/engine-cli-commands.ts`), and `server/ecosystem-upgrades.test.mjs`.
 
 - 2026-12-16: Added `pnpm bot:smoke` (scripts/bot-smoke.mjs); Google sign-in failure hints (google-gis.ts, SidebarProfilePanel.vue), Pages workflow passes VITE_GOOGLE_CLIENT_ID.
+- 2026-12-16: Added plan:new, kanban:move, CI hybrid-sdlc-gates job, PR template.

@@ -72,7 +72,9 @@
     "android:apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android-apk.ps1",
     "android:open": "cap open android",
     "android:run": "cap run android",
-    "bot:smoke": "node scripts/bot-smoke.mjs"
+    "bot:smoke": "node scripts/bot-smoke.mjs",
+    "plan:new": "node scripts/plan-new.mjs",
+    "kanban:move": "node scripts/kanban-move.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.2",
