@@ -9,7 +9,10 @@
       :activeThreadId="activeThreadId"
       @close="drawerOpen = false"
       @newChat="newChat"
-      @openCreate="showCreateModal = true"
+      @openCreate="openCreateBot"
+      @editBot="openEditBot"
+      @duplicateBot="duplicateBot"
+      @deleteBot="deleteBot"
       @selectBot="selectBot"
       @selectThread="selectThread"
       @openReport="openReport"
@@ -79,7 +82,7 @@
       <p class="bots-disclaimer">{{ activeBot.name }} may generate automation scripts. Verify critical workflows before deployment.</p>
     </section>
 
-    <CreateBotModal :open="showCreateModal" @close="showCreateModal = false" @create="createBot" />
+    <CreateBotModal :open="showCreateModal" :editingBot="editingBot" @close="showCreateModal = false" @save="saveBot" />
   </div>
 </template>
 
@@ -95,7 +98,7 @@ import './bots.scss'
 
 const {
   bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen,
-  showCreateModal, mode, status, input, attachments, isRecording, messages,
-  selectBot, newChat, selectThread, openReport, createBot, addFiles, removeAttachment, toggleRecording, send
+  showCreateModal, editingBot, mode, status, input, attachments, isRecording, messages,
+  selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, addFiles, removeAttachment, toggleRecording, send
 } = useBotsWorkspace()
 </script>

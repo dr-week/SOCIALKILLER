@@ -20,6 +20,7 @@ export function useBotsWorkspace() {
   const activeThreadId = ref<string | null>(threads.value[0]?.id || null)
   const drawerOpen = ref(true)
   const showCreateModal = ref(false)
+  const editingBot = ref<BotProfile | null>(null)
   const mode = ref<BotMode>('Auto')
   const status = ref<BotStatus>('idle')
   const input = ref('')
@@ -42,11 +43,30 @@ export function useBotsWorkspace() {
     const t = threads.value.find(th => th.botId === r.botId)
     if (t) { activeBotId.value = t.botId; activeThreadId.value = t.id }
   }
+  function openCreateBot() { editingBot.value = null; showCreateModal.value = true }
+  function openEditBot(bot: BotProfile) { editingBot.value = bot; showCreateModal.value = true }
 
-  function createBot(name: string, icon: BotIconKey, color: BotColorToken) {
+  function saveBot(name: string, icon: BotIconKey, color: BotColorToken, instructions = '') {
+    if (editingBot.value) {
+      const target = bots.value.find(b => b.id === editingBot.value?.id)
+      if (target) { target.name = name; target.icon = icon; target.color = color; target.instructions = instructions }
+    } else {
+      const id = `bot_${Date.now()}`
+      bots.value.push({ id, name, role: 'Custom Agent', icon, color, instructions, starters: [`Help me automate tasks as ${name}`] })
+      activeBotId.value = id; activeThreadId.value = null
+    }
+    editingBot.value = null; showCreateModal.value = false
+  }
+
+  function duplicateBot(bot: BotProfile) {
     const id = `bot_${Date.now()}`
-    bots.value.push({ id, name, role: 'Custom Agent', icon, color, starters: [`Help me automate tasks as ${name}`] })
-    activeBotId.value = id; activeThreadId.value = null; showCreateModal.value = false
+    bots.value.push({ ...bot, id, name: `${bot.name} Copy`, starters: [...bot.starters] })
+  }
+
+  function deleteBot(id: string) {
+    if (bots.value.length <= 1) return
+    bots.value = bots.value.filter(b => b.id !== id)
+    if (activeBotId.value === id) { activeBotId.value = bots.value[0].id; activeThreadId.value = null }
   }
 
   function addFiles(files: FileList | null) {
@@ -79,17 +99,17 @@ export function useBotsWorkspace() {
     thread.messages.push({ id: `u_${Date.now()}`, role: 'user', text: text || '(attached files)', attachments: [...attachments.value] })
     attachments.value = []; status.value = 'thinking'
     try {
-      const res = await fetch('/api/assistant/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: `[${activeBot.value.id}|${mode.value}] ${text}`, persona: activeBot.value.id }) })
+      const sys = activeBot.value.instructions ? ` (${activeBot.value.instructions})` : ''
+      const res = await fetch('/api/assistant/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: `[${activeBot.value.id}|${mode.value}${sys}] ${text}`, persona: activeBot.value.id }) })
       if (!res.ok) throw new Error('offline')
       const data = await res.json()
       const reply = data.reply || data.text || 'Done.'
       thread.messages.push({ id: `a_${Date.now()}`, role: 'assistant', text: reply, provider: data.provider || 'ai-router' })
       if (reply.length > 160) reports.value.unshift({ id: `rep_${Date.now()}`, botId: activeBot.value.id, title: thread.title, content: reply, createdAt: new Date().toISOString() })
     } catch {
-      const reply = `[Demo Mode · ${activeBot.value.name} (${mode.value})]\nReady to execute "${text}". Connect your local backend for live Ollama/Gemini responses.`
-      thread.messages.push({ id: `a_${Date.now()}`, role: 'assistant', text: reply, provider: 'offline-demo' })
+      thread.messages.push({ id: `a_${Date.now()}`, role: 'assistant', text: `[Demo Mode · ${activeBot.value.name} (${mode.value})]\nReady to execute "${text}". Connect your local backend for live Ollama/Gemini responses.`, provider: 'offline-demo' })
     } finally { status.value = 'done' }
   }
 
-  return { bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, showCreateModal, mode, status, input, attachments, isRecording, messages, selectBot, newChat, selectThread, openReport, createBot, addFiles, removeAttachment, toggleRecording, send }
+  return { bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, showCreateModal, editingBot, mode, status, input, attachments, isRecording, messages, selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, addFiles, removeAttachment, toggleRecording, send }
 }

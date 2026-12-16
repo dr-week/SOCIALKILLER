@@ -9,3 +9,4 @@
 - `2026-12-16`: Removed `BrandWorkspaceHeader` sub-header bar and added top-right `TopbarBrandSwitcher.vue` pill & popover.
 - `2026-12-16`: Rebuilt `src/features/bots/` into a full-height two-pane workspace (`BotsDrawer.vue`, `CreateBotModal.vue`, `BotComposer.vue`, `BotsWorkspace.vue`) without touching the official app drawer.
 - `2026-12-16`: Matched `src/features/bots/` visuals to reference (`BotMessageCard.vue`, square color badges, `Active` pills, checklist card, and `Artifacts (N)` header).
+- `2026-12-16`: Removed `MY BOTS` right-hand pills and added hover-only `...` options menu (`Edit Bot`, `Duplicate`, `Delete Bot`) in `BotsDrawer.vue` & `CreateBotModal.vue`.

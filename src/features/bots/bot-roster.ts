@@ -17,6 +17,7 @@ export interface BotProfile {
   role: string
   icon: BotIconKey
   color: BotColorToken
+  instructions?: string
   starters: string[]
 }
 
