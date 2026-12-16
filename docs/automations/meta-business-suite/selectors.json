@@ -1,0 +1,69 @@
+{
+  "platform": "meta-business-suite",
+  "lastVerified": "2026-12-16",
+  "urls": {
+    "composer": "https://business.facebook.com/latest/composer?asset_id={assetId}&business_id={businessId}",
+    "scheduledList": "https://business.facebook.com/latest/posts?business_id={businessId}&asset_id={assetId}"
+  },
+  "composer": {
+    "postToDropdown": {
+      "role": "button",
+      "label": "Post to",
+      "note": "Click to open the account checkbox list. Click an account name to toggle it. Press Escape to close."
+    },
+    "notificationAlert": {
+      "role": "button",
+      "label": "Close",
+      "note": "Browser push-notification prompt; close it if visible."
+    },
+    "addMedia": {
+      "role": "button",
+      "label": "Add photo/video"
+    },
+    "captionBox": {
+      "css": "[contenteditable=\"true\"]"
+    },
+    "setDateTime": {
+      "role": "button",
+      "label": "Set date and time"
+    },
+    "dateInput": {
+      "css": "input[placeholder=\"dd/mm/yyyy\"]",
+      "note": "Open with a click, then use the calendar grid. Do not type."
+    },
+    "nextMonth": {
+      "role": "button",
+      "label": "Next month"
+    },
+    "dayButton": {
+      "role": "button",
+      "ariaLabelExample": "Friday, 25 December 2026",
+      "note": "Aria-label is the full weekday, day, month, year."
+    },
+    "hourInput": {
+      "role": "spinbutton",
+      "label": "hour"
+    },
+    "minuteInput": {
+      "role": "spinbutton",
+      "label": "minute"
+    },
+    "scheduleButton": {
+      "role": "button",
+      "label": "Schedule"
+    }
+  },
+  "scheduledList": {
+    "scheduledTab": {
+      "role": "tab",
+      "label": "Scheduled"
+    }
+  },
+  "success": {
+    "urlContains": [
+      "content_calendar",
+      "ref=BIZWEB_SCHEDULED_POST_COMPOSER"
+    ],
+    "urlParam": "focus_time"
+  }
+}
