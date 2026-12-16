@@ -60,3 +60,7 @@
 ## 2026-12-16 14:58 UTC — Backgroundless Home Hero & Universal Centered Command Pill
 - Removed `.launcher-heading` background, border, shadow, and `.launcher-heading-bg` on Home (`MiniAppLauncher.vue`, `mini-app-launcher.scss`).
 - Refactored `AppTopbar.vue` to render the reusable centered `HeroSearchBar.vue` + `TopbarBrandSwitcher` across all non-home sections, and enabled `handleSearchSubmit` globally in `App.vue`.
+
+## 2026-12-16 15:04 UTC — Combined Pill & Hero Vertical Alignment Polish
+- Removed nested pill border/background on `TopbarBrandSwitcher` inside `HeroSearchBar.vue` so the search bar and workspace selector read as one unified glassmorphic command pill.
+- Tightened `.launcher-heading` padding and spacing in `mini-app-launcher.scss`.

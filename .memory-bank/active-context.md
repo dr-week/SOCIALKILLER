@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Removed card background/border/glow from Home's `.launcher-heading` so the rotating headline + centered combined pill float cleanly, and refactored `AppTopbar.vue` to reuse the exact same centered `HeroSearchBar.vue` (with `TopbarBrandSwitcher`) across every other section.
+- Polished combined search + brand pill (`HeroSearchBar.vue`: removed nested pill border/background on `TopbarBrandSwitcher`, balanced padding/divider) and tightened `.launcher-heading` vertical alignment (`mini-app-launcher.scss`).
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

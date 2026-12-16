@@ -69,7 +69,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
   align-items: center;
   gap: 10px;
   margin: 0 auto;
-  padding: 5px 7px 5px 15px;
+  padding: 4px 8px 4px 16px;
   border: 1px solid var(--glass-border);
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface-raised, rgba(255, 255, 255, 0.04)) 82%, transparent);
@@ -91,9 +91,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
 .hero-search input::placeholder { color: var(--muted); }
 .hero-search kbd { flex: 0 0 auto; padding: 2px 6px; border: 1px solid var(--glass-border); border-radius: 5px; color: var(--muted); font: 600 10px/1.2 inherit; }
 .hero-search:focus-within kbd { opacity: 0; }
-.hero-search-divider { width: 1px; height: 22px; flex: 0 0 auto; background: var(--glass-border); }
+.hero-search-divider { width: 1px; height: 20px; flex: 0 0 auto; background: var(--glass-border); }
 .hero-inline-brand { flex: 0 0 auto; }
-.hero-inline-brand :deep(.brand-pill) { height: 34px; background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.1); }
+.hero-inline-brand :deep(.brand-pill) {
+  height: 34px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  background: transparent;
+}
+.hero-inline-brand :deep(.brand-pill:hover) {
+  background: rgba(255, 255, 255, 0.06);
+}
 @media (max-width: 620px) {
   .hero-search { width: 100%; min-width: 0; padding: 5px 6px 5px 12px; gap: 7px; }
   .hero-search-input-wrap { min-width: 80px; }
