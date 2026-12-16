@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { defineAsyncComponent } from 'vue'
+import { defineAsyncComponent, ref, watch } from 'vue'
 import type { AppController } from './useAppController'
+import { getSidebarIndex } from './sidebar-groups'
 import MiniAppLauncher from './MiniAppLauncher.vue'
 import TabbedWorkspace from './TabbedWorkspace.vue'
 
@@ -31,10 +32,15 @@ const {
   currentScript, currentJourney, generateScript, generateJourney,
   generatingScript, generatingJourney
 } = workspaces
+const viewTransitionName = ref<'view-slide-down' | 'view-slide-up'>('view-slide-down')
+watch(activeView, (nextView, prevView) => {
+  if (!prevView || nextView === prevView) return
+  viewTransitionName.value = getSidebarIndex(nextView) >= getSidebarIndex(prevView) ? 'view-slide-down' : 'view-slide-up'
+})
 </script>
 
 <template>
-  <Transition name="workspace-fade" mode="out-in">
+  <Transition :name="viewTransitionName" mode="out-in">
     <MiniAppLauncher
       v-if="activeView === 'app-launcher'"
       :active-brand-name="activeBrand.name"

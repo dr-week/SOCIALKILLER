@@ -61,8 +61,14 @@ onUnmounted(() => mobileMedia?.removeEventListener('change', updateMobile))
 
 function closeDrawer() { panelMode.value = 'nav'; emit('update:menuOpen', false) }
 function selectView(view: View) { emit('update:activeView', view); closeDrawer() }
+const logoSpring = ref(false)
+let logoSpringTimer: ReturnType<typeof setTimeout> | undefined
 function onLogoToggle(e: MouseEvent) {
   animatePressRipple(e.currentTarget as HTMLElement)
+  logoSpring.value = false
+  requestAnimationFrame(() => { logoSpring.value = true })
+  if (logoSpringTimer) clearTimeout(logoSpringTimer)
+  logoSpringTimer = setTimeout(() => { logoSpring.value = false }, 290)
   if (!props.collapsed) panelMode.value = 'nav'
   emit('toggleCollapse')
 }
@@ -91,7 +97,7 @@ function onProfileClick() {
   >
     <div class="sidebar-header">
       <button type="button" class="brand brand-toggle" :aria-expanded="!collapsed" aria-label="Toggle navigation drawer" @click="onLogoToggle">
-        <span class="brand-orbital"><img class="brand-mark" src="/branding/social-base-logo.png" alt="" /></span>
+        <span class="brand-orbital"><img class="brand-mark" :class="{ 'brand-mark--spring': logoSpring }" src="/branding/social-base-logo.png" alt="" /></span>
         <span v-if="!collapsed || isMobile" class="brand-text">SOCIAL<span class="brand-accent">KILLER</span></span>
       </button>
     </div>

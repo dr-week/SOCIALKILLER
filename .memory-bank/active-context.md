@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Removed star icon from `HeroHeadlineRotator.vue`, realigned hero container (`TopbarBrandSwitcher` top-right, headline + `HeroSearchBar` flush left) and clean card interior, and assigned unique unused `overlay.webp` backgrounds to `bots` (`workflows/overlay.webp`), `leads` (`connections/overlay.webp`), `ads` (`profile-scout/overlay.webp`), and hero (`workspaces/overlay.webp`).
+- Upgraded navigation motion: index-based directional `view-slide-down`/`view-slide-up` transitions (`320ms cubic-bezier(0.2, 0.0, 0, 1.0)` via `getSidebarIndex`), iOS `400ms cubic-bezier(0.32, 0.72, 0, 1)` drawer + staggered `40ms` label fade, and `6s` rim + `3.5s` `-2px` float + `280ms` click spring on top rabbit logo.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

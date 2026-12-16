@@ -5,6 +5,7 @@ import {
 } from 'lucide-vue-next'
 import type { View } from '../../types'
 import { APP_COLORS } from '../../shared/theme/app-colors'
+import { isAudienceView } from './mini-app-routes'
 
 export interface SidebarNavItem {
   id: string
@@ -52,3 +53,12 @@ export const SIDEBAR_GROUPS: SidebarNavGroup[] = [
     ],
   },
 ]
+
+const ORDERED_SIDEBAR_ITEMS = SIDEBAR_GROUPS.flatMap(g => g.items)
+
+export function getSidebarIndex(view: View): number {
+  const idx = ORDERED_SIDEBAR_ITEMS.findIndex(
+    item => item.view === view || item.matchViews?.includes(view) || (item.id === 'insights' && isAudienceView(view))
+  )
+  return idx >= 0 ? idx : 0
+}
