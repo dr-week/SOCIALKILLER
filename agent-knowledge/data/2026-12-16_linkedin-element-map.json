@@ -1,0 +1,76 @@
+{
+  "platform": "linkedin",
+  "captured": "2026-12-16T15:45+05:30",
+  "viewport": { "width": 800, "height": 640 },
+  "notes": "Coordinates are CSS pixels from the top-left of an 800x640 viewport. The composer opens as a native dialog at x=0 y=32 w=800 h=480. Prefer role and aria-label selectors over x/y. Do not store passwords, cookies, or tokens.",
+  "states": [
+    {
+      "id": "compose-empty",
+      "url": "https://www.linkedin.com/sharing/compose",
+      "state": "LinkedIn post composer modal, empty",
+      "screenshot": "agent-knowledge/screenshots/2026-12-16_linkedin_compose-empty.png",
+      "elements": [
+        { "role": "button", "name": "Dismiss", "css": "button[aria-label=\"Dismiss\"]", "x": 756, "y": 44, "w": 32, "h": 32 },
+        { "role": "button", "name": "Dishant Naik", "css": "div[aria-label=\"Dishant Naik\"]", "x": 96, "y": 51, "w": 129, "h": 28 },
+        { "role": "button", "name": "Post to Anyone", "css": null, "x": 96, "y": 81, "w": 161, "h": 29 },
+        { "role": "button", "name": "Comments: Anyone", "css": null, "x": 261, "y": 81, "w": 188, "h": 29 },
+        { "role": "button", "name": "Add collaborators", "css": "div[aria-label=\"Add collaborators\"]", "x": 453, "y": 81, "w": 154, "h": 29 },
+        { "role": "textbox", "name": "Share your thoughts...", "css": "[contenteditable=\"true\"]", "x": 24, "y": 136, "w": 737, "h": 27 },
+        { "role": "button", "name": "Polish your post", "css": null, "x": 24, "y": 375, "w": 146, "h": 48 },
+        { "role": "button", "name": "Show Emoji Picker", "css": "button[aria-label=\"Show Emoji Picker\"]", "x": 178, "y": 375, "w": 48, "h": 48 },
+        { "role": "button", "name": "Media", "css": "button[aria-label=\"Media\"]", "x": 226, "y": 375, "w": 48, "h": 48 },
+        { "role": "link", "name": "Celebration", "css": "a[aria-label=\"Celebration\"]", "x": 274, "y": 375, "w": 48, "h": 48 },
+        { "role": "button", "name": "Expand content types", "css": "button[aria-label=\"Expand content types\"]", "x": 322, "y": 375, "w": 48, "h": 48 },
+        { "role": "link", "name": "50 (scheduled count, opens Schedule post panel)", "css": null, "x": 580, "y": 448, "w": 94, "h": 48 },
+        { "role": "button", "name": "Post", "css": null, "x": 682, "y": 448, "w": 79, "h": 48 }
+      ]
+    },
+    {
+      "id": "mention-suggestions",
+      "url": "https://www.linkedin.com/sharing/compose",
+      "state": "Caption typed, @DANGER mention suggestions open",
+      "screenshot": "agent-knowledge/screenshots/2026-12-16_linkedin_mention-suggestions.png",
+      "notes": "Type @DANGER and pick the first option to tag the real DANGER.LABS company page. 13 suggestions were visible in the list; the first three are mapped here.",
+      "elements": [
+        { "role": "button", "name": "Dismiss", "css": "button[aria-label=\"Dismiss\"]", "x": 756, "y": 44, "w": 32, "h": 32 },
+        { "role": "button", "name": "Media", "css": "button[aria-label=\"Media\"]", "x": 226, "y": 375, "w": 48, "h": 48 },
+        { "role": "link", "name": "50 (scheduled count)", "css": null, "x": 580, "y": 448, "w": 94, "h": 48 },
+        { "role": "button", "name": "Post", "css": null, "x": 682, "y": 448, "w": 79, "h": 48 },
+        { "role": "option", "name": "DANGER.LABS Company • Marketing Services", "css": "[role=\"option\"]", "x": 25, "y": 162, "w": 720, "h": 48 },
+        { "role": "option", "name": "Danger Company • Software Development", "css": "[role=\"option\"]", "x": 25, "y": 210, "w": 720, "h": 48 },
+        { "role": "option", "name": "Danger Jones Company • Personal Care Product Manufacturing", "css": "[role=\"option\"]", "x": 25, "y": 258, "w": 720, "h": 48 }
+      ]
+    },
+    {
+      "id": "composer-filled",
+      "url": "https://www.linkedin.com/sharing/compose",
+      "state": "Caption filled and DANGER.LABS tag applied",
+      "screenshot": "agent-knowledge/screenshots/2026-12-16_linkedin_composer-filled.png",
+      "elements": [
+        { "role": "button", "name": "Dismiss", "css": "button[aria-label=\"Dismiss\"]", "x": 756, "y": 44, "w": 32, "h": 32 },
+        { "role": "textbox", "name": "Small systems beat big plans. Built by DANGER.LABS", "css": "[contenteditable=\"true\"]", "x": 24, "y": 136, "w": 737, "h": 27 },
+        { "role": "button", "name": "Media", "css": "button[aria-label=\"Media\"]", "x": 226, "y": 375, "w": 48, "h": 48 },
+        { "role": "link", "name": "50 (scheduled count)", "css": null, "x": 580, "y": 448, "w": 94, "h": 48 },
+        { "role": "button", "name": "Post", "css": null, "x": 682, "y": 448, "w": 79, "h": 48 }
+      ]
+    },
+    {
+      "id": "schedule-panel",
+      "url": "https://www.linkedin.com/sharing/compose",
+      "state": "Schedule post panel opened from the scheduled count link",
+      "screenshot": "agent-knowledge/screenshots/2026-12-16_linkedin_schedule-panel.png",
+      "notes": "Fill the date input with mm/dd/yyyy, fill time, pick the time option, then click Confirm. Confirm returns to the composer; click Schedule there to queue the post. Never click Schedule during tests.",
+      "elements": [
+        { "role": "button", "name": "Dismiss", "css": "button[aria-label=\"Dismiss\"]", "x": 628, "y": 44, "w": 32, "h": 32 },
+        { "role": "link", "name": "Schedule post", "css": null, "x": 279, "y": 40, "w": 118, "h": 48 },
+        { "role": "link", "name": "Scheduled (50)", "css": null, "x": 397, "y": 40, "w": 124, "h": 48 },
+        { "role": "button", "name": "Back", "css": "button[aria-label=\"Back\"]", "x": 152, "y": 40, "w": 24, "h": 48 },
+        { "role": "textbox", "name": "Date mm/dd/yyyy", "css": "input[placeholder=\"mm/dd/yyyy\"]", "x": 152, "y": 126, "w": 496, "h": 32 },
+        { "role": "button", "name": "Embedded calendar", "css": "button[aria-label=\"Embedded calendar\"]", "x": 616, "y": 126, "w": 32, "h": 32 },
+        { "role": "textbox", "name": "Time", "css": null, "x": 152, "y": 201, "w": 496, "h": 32 },
+        { "role": "button", "name": "Open time picker", "css": "button[aria-label=\"Open time picker\"]", "x": 616, "y": 201, "w": 32, "h": 32 },
+        { "role": "button", "name": "Confirm", "css": null, "x": 152, "y": 278, "w": 496, "h": 48 }
+      ]
+    }
+  ]
+}
