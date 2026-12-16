@@ -1,5 +1,5 @@
 <template>
-  <div class="profile-panel">
+  <div v-motion="'slideIn'" class="profile-panel">
     <button type="button" class="settings-back" @click="$emit('back')">
       <ArrowLeft :size="14" />
       <span>Back</span>
@@ -42,6 +42,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { ArrowLeft, LogIn, LogOut, RefreshCw } from 'lucide-vue-next'
 import { useUserStorage, type StorageTarget } from '../../domain/storage/user-storage'
+import { vMotion } from '../../shared/motion/surfaces'
 
 defineEmits<{ (event: 'back'): void }>()
 const { storageTarget, currentUser, setStorageTarget, refreshAuthUser, signInWithGoogle, signOut } = useUserStorage()

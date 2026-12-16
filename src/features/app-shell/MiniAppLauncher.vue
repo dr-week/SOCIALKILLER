@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowRight, Clock3, ExternalLink, Info, Layers, Sparkles } from 'lucide-vue-next'
 import { useMiniAppLauncher } from './useMiniAppLauncher'
+import { vStagger } from '../../shared/motion/items'
 import type { View } from '../../types'
 
 const props = defineProps<{ activeBrandName: string; searchQuery?: string }>()
@@ -24,7 +25,7 @@ const {
       <div class="section-heading"><h2 id="available-apps"><Layers :size="15" style="vertical-align: -2px; margin-right: 6px; color: var(--accent-primary);" />Workspaces</h2><span>{{ availableApps.length }} active</span></div>
       <div v-for="group in appGroups" :key="group.category" class="app-category">
         <h3>{{ group.category }}</h3>
-        <div class="app-grid">
+        <div v-stagger="'floatUp'" class="app-grid">
           <article
             v-for="app in group.items"
             :key="app.id"

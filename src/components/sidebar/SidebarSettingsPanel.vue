@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowLeft, Check, HardDrive, Instagram, Palette, RefreshCw, Trash2 } from 'lucide-vue-next'
 import type { AccentTheme, AccountSummary, ThemeMode } from '../../types'
+import { vMotion } from '../../shared/motion/surfaces'
 
 defineProps<{
   currentTheme: ThemeMode
@@ -33,7 +34,7 @@ const accentOptions: Array<{ value: AccentTheme; label: string; color: string }>
 </script>
 
 <template>
-  <section class="settings-view" aria-label="Settings">
+  <section v-motion="'slideIn'" class="settings-view" aria-label="Settings">
     <header class="settings-view-header">
       <button class="settings-back" @click="emit('back')">
         <ArrowLeft :size="14" />

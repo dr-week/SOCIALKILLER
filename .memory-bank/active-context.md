@@ -1,7 +1,7 @@
 # Active Context
 
 ## Current Focus
-- Edge-to-edge full-bleed Bots workspace (`content-wrap--bleed`), unified root background with `1px` hairline borders, draggable `BotsDrawer` resize handle (`220px–380px`, persisted in `localStorage`), vertically centered empty state, and `Demo Mode` pill docked inside the `56px` Bots topbar.
+- Expanded modular Zuari WAAPI motion layer (`vStagger`, `vMotion`, `workspace-fade` transitions, tactile `:active` scale) across `MiniAppLauncher.vue`, `TabbedWorkspace.vue`, `SidebarProfilePanel.vue`, `SidebarSettingsPanel.vue`, `CreateBotModal.vue`, and `AdKpiRail.vue`.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

@@ -1,6 +1,6 @@
 <template>
   <div v-if="open" class="bots-modal-backdrop" @click.self="$emit('close')">
-    <form class="bots-modal" @submit.prevent="submit">
+    <form v-motion="'popIn'" class="bots-modal" @submit.prevent="submit">
       <header class="bots-modal-head">
         <h3>{{ editingBot ? 'Edit Bot' : 'Create Custom Bot' }}</h3>
         <button type="button" class="bots-icon-btn" @click="$emit('close')"><X :size="15" /></button>
@@ -51,6 +51,7 @@
 import { ref, watch } from 'vue'
 import { X } from 'lucide-vue-next'
 import { BOT_COLOR_HEX, type BotColorToken, type BotIconKey, type BotProfile } from './bot-roster'
+import { vMotion } from '../../shared/motion/surfaces'
 
 const props = defineProps<{ open: boolean; editingBot?: BotProfile | null }>()
 const emit = defineEmits<{ (e: 'close'): void; (e: 'save', name: string, icon: BotIconKey, color: BotColorToken, instructions: string): void }>()

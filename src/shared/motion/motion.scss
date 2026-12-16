@@ -1,3 +1,24 @@
+.workspace-fade-enter-active,
+.workspace-fade-leave-active {
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workspace-fade-enter-from {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+}
+
+.workspace-fade-leave-to {
+  opacity: 0;
+  transform: translate3d(0, -4px, 0);
+}
+
+.button:active:not(:disabled),
+.mini-app-nav-item:active,
+.tabbed-hub-btn:active {
+  transform: scale(0.97);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

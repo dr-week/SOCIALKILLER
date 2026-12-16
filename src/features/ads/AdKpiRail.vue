@@ -1,5 +1,5 @@
 <template>
-  <div class="ads-kpi-rail">
+  <div v-stagger="'floatUp'" class="ads-kpi-rail">
     <div class="ads-kpi-card">
       <span class="ads-kpi-label">7d Spend</span>
       <strong class="ads-kpi-value">${{ totals.spend }}</strong>
@@ -21,6 +21,7 @@
 </template>
 
 <script setup lang="ts">
+import { vStagger } from '../../shared/motion/items'
 defineProps<{
   totals: { spend: string; roas: string; cpa: string; ctr: string }
   pacingStatus: string

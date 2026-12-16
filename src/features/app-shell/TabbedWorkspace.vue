@@ -14,7 +14,11 @@
         {{ tab.label }}
       </button>
     </div>
-    <slot :active-tab="activeTab" />
+    <Transition name="workspace-fade" mode="out-in">
+      <div :key="activeTab">
+        <slot :active-tab="activeTab" />
+      </div>
+    </Transition>
   </div>
 </template>
 
