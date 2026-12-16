@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
 import type { View } from '../../types'
-import { Bot } from 'lucide-vue-next'
 import { APP_NAVIGATION } from '../../features/app-shell/mini-apps'
 import { isAudienceView } from '../../features/app-shell/mini-app-routes'
 
@@ -49,21 +48,6 @@ onBeforeUnmount(() => {
     >
       <span class="mini-app-nav-icon"><component :is="app.icon" :size="17" /></span>
       <span v-if="!collapsed" class="mini-app-nav-label">{{ app.label }}</span>
-    </button>
-
-    <div class="navigation-divider" role="separator"></div>
-    <p v-if="!collapsed" class="navigation-label">BOTS</p>
-    <button
-      type="button"
-      class="mini-app-nav-item"
-      :class="{ 'mini-app-nav-item--active': activeView === 'bots' }"
-      style="--app-accent: #6366f1"
-      :title="collapsed ? 'Bot Roster & Chat' : undefined"
-      :aria-current="activeView === 'bots' ? 'page' : undefined"
-      @click="emit('select', 'bots')"
-    >
-      <span class="mini-app-nav-icon"><Bot :size="17" /></span>
-      <span v-if="!collapsed" class="mini-app-nav-label">Bot Roster &amp; Chat</span>
     </button>
   </nav>
 </template>

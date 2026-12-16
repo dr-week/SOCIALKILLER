@@ -37,6 +37,7 @@ export interface MiniApp {
 
 export const APP_NAVIGATION: MiniApp[] = [
   { id: 'home', label: 'Apps', category: 'Home', description: '✦ All 13 workspaces', view: MINI_APP_ROUTES.home, icon: PanelsTopLeft, accent: '#ff7b88', visual: 'aurora', status: 'Available' },
+  { id: 'bots', label: 'Bots', category: 'Home', description: '✦ Bot Roster · ◈ Chat · ▹ Automations', view: MINI_APP_ROUTES.bots, icon: Bot, accent: '#6366f1', visual: 'nebula', status: 'Available' },
   { id: 'planner', label: 'Planner', category: 'Plan & publish', description: '✦ Compose · ◈ Clean TL;DR · ▹ Queue & Publish', view: MINI_APP_ROUTES.planner, icon: CalendarDays, accent: '#ff7b88', visual: 'orbit', background: plannerBackground, status: 'Available' },
   { id: 'connections', label: 'Connections', category: 'Plan & publish', description: '✦ OAuth · ◈ Webhooks · ▹ Channel Health', view: MINI_APP_ROUTES.connections, icon: CircleUserRound, accent: '#54d6ee', visual: 'constellation', background: connectionsBackground, status: 'Available' },
   { id: 'engage', label: 'Engage', category: 'Community & audience', description: '✦ DMs & Comments · ◈ AI Reply Drafts', view: MINI_APP_ROUTES.engage, icon: MessageSquareText, accent: '#b495ff', visual: 'nebula', background: engageBackground, status: 'Available' },
