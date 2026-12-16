@@ -35,7 +35,6 @@ const { databaseStats, cleanExpiredCache, exportDatabaseBackup, restoreDatabaseB
 const { brands, archivedBrands, activeBrand, selectBrand } = controller.workspaces
 
 function handleSearchSubmit(query: string) {
-  if (activeView.value !== 'app-launcher') return
   const q = query.trim()
   if (!q) return
   const [match] = rankFuzzyItems(

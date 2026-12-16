@@ -1,31 +1,11 @@
 .app-launcher { width: 100%; max-width: 1280px; margin: 0 auto; overflow-x: clip; }
 .launcher-heading {
-  position: relative; z-index: 4; isolation: isolate; display: flex; min-height: 176px; align-items: center;
-  justify-content: space-between; gap: 20px; overflow: visible; margin-bottom: 30px;
-  padding: 28px clamp(24px, 4vw, 40px); border: 1px solid var(--glass-border);
-  border-radius: 26px; background: linear-gradient(115deg, var(--surface-card), var(--surface));
-  box-shadow: var(--card-shadow);
+  position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px; overflow: visible; margin-bottom: 26px;
+  padding: 18px clamp(16px, 4vw, 32px) 12px; border: 0; background: transparent; box-shadow: none;
 }
-.launcher-heading-bg {
-  position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(ellipse at 85% 15%, color-mix(in srgb, var(--accent-primary) 16%, transparent), transparent 62%);
-}
-.launcher-heading-bg::before {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 58%; content: ''; opacity: 0.22; mix-blend-mode: screen;
-  background: url('../../assets/app-backgrounds/workspaces/overlay.webp') center / cover no-repeat;
-  mask-image: linear-gradient(90deg, transparent, #000 42%, #000 88%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%, #000 88%, transparent);
-}
-.launcher-heading-bg::after {
-  position: absolute; top: -42px; right: 5%; width: 260px; height: 260px;
-  border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, transparent); border-radius: 50%;
-  box-shadow: 0 0 0 24px color-mix(in srgb, var(--accent-primary) 4%, transparent), 0 0 0 54px color-mix(in srgb, var(--accent-primary) 2.5%, transparent);
-  mask-image: radial-gradient(circle at center, #000 32%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle at center, #000 32%, transparent 72%);
-  content: '';
-}
-.launcher-hero-main { position: relative; z-index: 1; display: flex; width: 100%; flex-direction: column; align-items: center; text-align: center; }
-.launcher-hero-top { position: absolute; top: 18px; left: 18px; z-index: 5; display: none; align-items: center; }
+.launcher-hero-main { position: relative; z-index: 1; display: flex; width: 100%; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.launcher-hero-top { position: absolute; top: 14px; left: 14px; z-index: 5; display: none; align-items: center; }
 .mobile-menu-trigger { display: none; width: 36px; height: 36px; align-items: center; justify-content: center; border: 1px solid var(--glass-border); border-radius: 10px; background: var(--surface-raised); color: var(--ink); cursor: pointer; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
 .section-heading h2 { margin: 0; font-size: 15px; }

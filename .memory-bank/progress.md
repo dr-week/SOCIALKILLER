@@ -56,3 +56,7 @@
 ## 2026-12-16 14:52 UTC — Combined Centered Expanding Search & Workspace Pill
 - Merged `TopbarBrandSwitcher` inside `HeroSearchBar.vue` (right-aligned behind a `1px` divider).
 - Added CSS `inline-grid` text sizer so the combined pill expands horizontally as the user types while staying center-aligned beneath the centered `HeroHeadlineRotator.vue`.
+
+## 2026-12-16 14:58 UTC — Backgroundless Home Hero & Universal Centered Command Pill
+- Removed `.launcher-heading` background, border, shadow, and `.launcher-heading-bg` on Home (`MiniAppLauncher.vue`, `mini-app-launcher.scss`).
+- Refactored `AppTopbar.vue` to render the reusable centered `HeroSearchBar.vue` + `TopbarBrandSwitcher` across all non-home sections, and enabled `handleSearchSubmit` globally in `App.vue`.

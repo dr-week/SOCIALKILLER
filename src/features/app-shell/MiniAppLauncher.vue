@@ -31,7 +31,6 @@ const {
 <template>
   <main class="app-launcher">
     <header class="launcher-heading">
-      <span class="launcher-heading-bg" aria-hidden="true"></span>
       <div class="launcher-hero-top">
         <button type="button" class="mobile-menu-trigger" aria-label="Open navigation" @click="emit('toggleMenu')">
           <Menu :size="18" />

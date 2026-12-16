@@ -68,7 +68,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
   min-height: 46px;
   align-items: center;
   gap: 10px;
-  margin: 16px auto 0;
+  margin: 0 auto;
   padding: 5px 7px 5px 15px;
   border: 1px solid var(--glass-border);
   border-radius: 999px;
