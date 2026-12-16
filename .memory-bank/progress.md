@@ -77,3 +77,5 @@
 
 ## 2026-12-16 15:52 UTC — In-Browser WebLLM Worker & Adapter
 - Installed `@mlc-ai/web-llm` (`0.2.89`) and created `src/features/bots/browser-llm.worker.ts` + `src/features/bots/browser-llm.adapter.ts` (`< 150` LOC each) for zero-API-key WebGPU streaming chat with `navigator.gpu` check and OPFS download progress.
+
+- 2026-12-16 Bots platform phase 1: wired runtime selector (Cloud / Instant Local WebLLM), streaming tokens, Stop, WebLLM progress bar into Bots UI (`bot-runtime.ts`, `BotRuntimeBar.vue`). Plan: implementation_plan_bots_platform.md. Next: phase 2 (thread store, turn batcher, brand namespacing).

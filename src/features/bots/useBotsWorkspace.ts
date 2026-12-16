@@ -3,6 +3,8 @@ import {
   DEFAULT_BOTS, type BotChatThread, type BotColorToken, type BotIconKey,
   type BotMode, type BotProfile, type BotReportItem, type BotStatus, type ChatAttachment
 } from './bot-roster'
+import { readRuntime, runReply, RUNTIME_KEY, type BotRuntime } from './bot-runtime'
+import { useChatStateMachine } from './chat-state-machine'
 
 const BOTS_KEY = 'sk_bots_custom_v2'
 const THREADS_KEY = 'sk_bots_threads_v2'
@@ -29,6 +31,9 @@ export function useBotsWorkspace() {
   const attachments = ref<ChatAttachment[]>([])
   const isRecording = ref(false)
   let recognition: any = null
+  const runtime = ref<BotRuntime>(readRuntime())
+  const machine = useChatStateMachine()
+  watch(runtime, v => { try { localStorage.setItem(RUNTIME_KEY, v) } catch {} })
 
   watch(bots, v => { try { localStorage.setItem(BOTS_KEY, JSON.stringify(v)) } catch {} }, { deep: true })
   watch(threads, v => { try { localStorage.setItem(THREADS_KEY, JSON.stringify(v.slice(0, 30))) } catch {} }, { deep: true })
@@ -100,18 +105,28 @@ export function useBotsWorkspace() {
     }
     thread.messages.push({ id: `u_${Date.now()}`, role: 'user', text: text || '(attached files)', attachments: [...attachments.value] })
     attachments.value = []; status.value = 'thinking'
+    const signal = machine.beginTurn()
+    const reply = { id: `a_${Date.now()}`, role: 'assistant' as const, text: '', provider: runtime.value as string }
     try {
-      const sys = activeBot.value.instructions ? ` (${activeBot.value.instructions})` : ''
-      const res = await fetch('/api/assistant/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: `[${activeBot.value.id}|${mode.value}${sys}] ${text}`, persona: activeBot.value.id }) })
-      if (!res.ok) throw new Error('offline')
-      const data = await res.json()
-      const reply = data.reply || data.text || 'Done.'
-      thread.messages.push({ id: `a_${Date.now()}`, role: 'assistant', text: reply, provider: data.provider || 'ai-router' })
-      if (reply.length > 160) reports.value.unshift({ id: `rep_${Date.now()}`, botId: activeBot.value.id, title: thread.title, content: reply, createdAt: new Date().toISOString() })
+      const r = await runReply({
+        runtime: runtime.value, botId: activeBot.value.id, mode: mode.value,
+        system: activeBot.value.instructions || '', text, signal,
+        onToken: t => { if (!reply.text) thread!.messages.push(reply); reply.text = t; machine.setPhase('streaming') },
+      })
+      if (!thread.messages.includes(reply)) thread.messages.push(reply)
+      reply.text = r.text; reply.provider = r.provider
+      if (r.text.length > 160) reports.value.unshift({ id: `rep_${Date.now()}`, botId: activeBot.value.id, title: thread.title, content: r.text, createdAt: new Date().toISOString() })
     } catch {
-      thread.messages.push({ id: `a_${Date.now()}`, role: 'assistant', text: `[Demo Mode · ${activeBot.value.name} (${mode.value})]\nReady to execute "${text}". Connect your local backend for live Ollama/Gemini responses.`, provider: 'offline-demo' })
-    } finally { status.value = 'done' }
+      if (signal.aborted) { if (!thread.messages.includes(reply)) thread.messages.push({ ...reply, text: '(stopped)' }) }
+      else {
+        if (!thread.messages.includes(reply)) thread.messages.push(reply)
+        reply.provider = 'offline-demo'
+        reply.text = `[Demo Mode · ${activeBot.value.name} (${mode.value})]\nReady to execute "${text}". Connect your local backend or pick Instant Local (WebLLM).`
+      }
+    } finally { status.value = 'done'; machine.setPhase('idle') }
   }
+
+  function stop() { machine.stop(); status.value = 'done' }
 
   function setDrawerWidth(w: number) {
     drawerWidth.value = Math.min(380, Math.max(220, Math.round(w)))
@@ -119,5 +134,5 @@ export function useBotsWorkspace() {
   }
   function resetDrawerWidth() { setDrawerWidth(260) }
 
-  return { bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth, showCreateModal, editingBot, mode, status, input, attachments, isRecording, messages, selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send }
+  return { bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth, showCreateModal, editingBot, mode, status, runtime, stop, input, attachments, isRecording, messages, selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send }
 }

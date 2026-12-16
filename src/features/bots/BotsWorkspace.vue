@@ -41,7 +41,7 @@
                 <option value="Auto">Auto · Active Agent</option>
                 <option value="Deep">Deep · Active Agent</option>
               </select>
-              <span>| Model: Ollama / Gemini</span>
+              <BotRuntimeBar v-model:runtime="runtime" :busy="status === 'thinking'" @stop="stop" />
             </div>
           </div>
         </div>
@@ -99,6 +99,7 @@ import { useBotsWorkspace } from './useBotsWorkspace'
 import { useDemoMode } from '../../domain/demo-mode'
 import BotsDrawer from './BotsDrawer.vue'
 import BotMessageCard from './BotMessageCard.vue'
+import BotRuntimeBar from './BotRuntimeBar.vue'
 import BotComposer from './BotComposer.vue'
 import CreateBotModal from './CreateBotModal.vue'
 import './bots.scss'
@@ -106,7 +107,7 @@ import './bots.scss'
 const { isDemoMode } = useDemoMode()
 const {
   bots, threads, reports, activeBotId, activeBot, activeThreadId, drawerOpen, drawerWidth,
-  showCreateModal, editingBot, mode, status, input, attachments, isRecording, messages,
+  showCreateModal, editingBot, mode, status, runtime, stop, input, attachments, isRecording, messages,
   selectBot, newChat, selectThread, openReport, openCreateBot, openEditBot, saveBot, duplicateBot, deleteBot, setDrawerWidth, resetDrawerWidth, addFiles, removeAttachment, toggleRecording, send
 } = useBotsWorkspace()
 </script>
