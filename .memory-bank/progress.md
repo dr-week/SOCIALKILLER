@@ -96,3 +96,5 @@
 - Added `scripts/security-check.mjs` (`pnpm security:check` + `.github/workflows/security.yml`) and `pnpm test:bots` (`server/bots/bots-platform.test.mjs`, `test/bots-client.test.mjs`).
 
 - 2026-12-16 22:35 — Anti-duplication stack: `scripts/gen-module-index.mjs` (`pnpm index:modules`, runs on prebuild; output gitignored), AGENTS.md Search-Before-Write rule, jscpd baseline gate `pnpm check:dupes` (pre-commit + CI).
+
+- 2026-12-16 23:25 — Token toolkit: `pnpm gate` (scripts/gate.mjs) compact one-line gate output, trimmed failures, 2-attempt STOP; AGENTS.md §5 Token Discipline; scripts/gate.test.mjs.

@@ -12,3 +12,4 @@ client_secret_*.json
 /data/
 .memory-bank/module-index.md
 .jscpd/
+.gate/

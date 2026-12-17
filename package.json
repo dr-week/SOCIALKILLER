@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "index:modules": "node scripts/gen-module-index.mjs",
+    "gate": "node scripts/gate.mjs",
+    "gate:full": "node scripts/gate.mjs --all test:bots",
     "check:dupes": "node scripts/check-dupes.mjs",
     "prebuild": "node scripts/gen-module-index.mjs",
     "build": "vite build",
@@ -29,7 +31,7 @@
     "test:extension": "node --test test/extension.test.mjs test/background-handlers.test.mjs test/extension-optimizations.test.mjs test/visual-bot-next-level.test.mjs",
     "test:adapters": "node --test test/adapters-dispatch.test.mjs test/adapters-dispatch-live.test.mjs",
     "test:stress": "node --test test/stress.test.mjs",
-    "test:dev-tools": "node --test scripts/check-file-size.test.mjs scripts/monolith-audit.test.mjs scripts/repo-map.test.mjs scripts/find-docs.test.mjs scripts/branding/generate-assets.test.mjs scripts/uiux/check-plan.test.mjs scripts/uiux/generate-mini-app-art.test.mjs scripts/agent-eval/harness-core.test.mjs scripts/updater/github-updater.test.mjs",
+    "test:dev-tools": "node --test scripts/check-file-size.test.mjs scripts/monolith-audit.test.mjs scripts/repo-map.test.mjs scripts/find-docs.test.mjs scripts/gate.test.mjs scripts/branding/generate-assets.test.mjs scripts/uiux/check-plan.test.mjs scripts/uiux/generate-mini-app-art.test.mjs scripts/agent-eval/harness-core.test.mjs scripts/updater/github-updater.test.mjs",
     "update:check": "node scripts/updater/github-updater.mjs",
     "update:apply": "node scripts/updater/github-updater.mjs --apply",
     "launch": "node auto-launch.mjs",

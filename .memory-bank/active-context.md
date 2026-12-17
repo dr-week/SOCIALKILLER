@@ -19,3 +19,5 @@ Latest: Completed Bots Platform Phases 3–6 (`POST /api/bots/chat`, `handleAuth
 
 ## Anti-duplication (2026-12-16)
 Run `pnpm index:modules` then read `.memory-bank/module-index.md` before writing helpers (Reuse/Extend/New). `pnpm check:dupes` blocks new jscpd clones (baseline: scripts/jscpd-baseline.json).
+
+Use `pnpm gate` for verification (compact output; logs in .gate/). Max 2 fix attempts per failure.
