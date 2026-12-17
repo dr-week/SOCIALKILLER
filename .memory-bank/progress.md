@@ -98,3 +98,5 @@
 - 2026-12-16 22:35 — Anti-duplication stack: `scripts/gen-module-index.mjs` (`pnpm index:modules`, runs on prebuild; output gitignored), AGENTS.md Search-Before-Write rule, jscpd baseline gate `pnpm check:dupes` (pre-commit + CI).
 
 - 2026-12-16 23:25 — Token toolkit: `pnpm gate` (scripts/gate.mjs) compact one-line gate output, trimmed failures, 2-attempt STOP; AGENTS.md §5 Token Discipline; scripts/gate.test.mjs.
+
+- 2026-12-17 07:45 — Phase 1 Agentic Orchestration (`src/features/bots/orchestration/`): `agent-cards.ts`, `mcp-tools.ts`, `tool-gateway.ts` (4-step cap, ±15% budget guard, HITL pause), `tier-router.ts`, `dual-memory.ts`, `AgentTraceCard.vue` in `BotMessageCard.vue`, `bot-turn.ts` routing, and `workers/chat-proxy/provider-router.ts` tier headers.

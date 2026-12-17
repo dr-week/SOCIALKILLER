@@ -1,6 +1,6 @@
 # Active Context
 
-Latest: Completed Bots Platform Phases 3–6 (`POST /api/bots/chat`, `handleAuthRoutes` mounted in `router.mjs`, HITL `BotApprovalCard.vue`, right-hand `BotBrowserViewport.vue` with human-handoff sign-in, separate redacted `logs/` & `crashes/` folders + SQLite tables, `pnpm security:check`, and `pnpm test:bots`).
+Latest: Phase 1 Agentic Orchestration done on dev (MCP tool gateway, A2A agent cards, tiered router, dual-memory, AgentTraceCard). Next: Phase 2 Script Engine v2.
 
 ## Current Focus
 - Bots chat works both online (`/api/bots/chat` → `Ollama → Gemini → tools`) and on static GitHub Pages (`WebLLM` / local `BYOK` Gemini key / `bot-offline-responder.ts`).
