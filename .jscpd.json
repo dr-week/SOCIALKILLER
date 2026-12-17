@@ -1,0 +1,10 @@
+{
+  "path": ["src"],
+  "format": ["typescript", "javascript", "markup", "scss"],
+  "minLines": 8,
+  "minTokens": 70,
+  "ignore": ["**/*.test.*", "**/dist/**", "**/node_modules/**"],
+  "reporters": ["json"],
+  "output": ".jscpd",
+  "gitignore": true
+}

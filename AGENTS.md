@@ -19,3 +19,10 @@ Before planning or editing any task, read these three compact files:
   1. Run `pnpm context:check && pnpm check:file-size && pnpm build && pnpm lint`.
   2. Update `.memory-bank/active-context.md` and append a timestamped entry to `.memory-bank/progress.md`.
   3. Report exact file paths edited, checklist confirmation, build/lint result, and commit SHA.
+
+## 4. Search-Before-Write (Mandatory)
+Before creating any new helper, hook, or component:
+1. Run `pnpm index:modules` if `.memory-bank/module-index.md` is missing, then read it and `rg` existing exports in `src/shared/` and the adjacent feature.
+2. State a decision `Reuse`, `Extend`, or `New` and list the exact file paths checked.
+3. For `New`, give a one-line reason nothing existing fits.
+4. `pnpm check:dupes` (jscpd) blocks new clones; never copy-paste blocks.

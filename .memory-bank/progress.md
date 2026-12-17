@@ -94,3 +94,5 @@
 - Built `src/features/bots/bot-offline-responder.ts`, local-only BYOK support in `bot-runtime.ts` / `BotRuntimeBar.vue`, `BotApprovalCard.vue` (HITL), and right-hand `viewport/BotBrowserViewport.vue` (human-handoff login/2FA/CAPTCHA).
 - Added redacted per-brand `data/brands/<brand>/logs/*.jsonl` & `crashes/*.json` + SQLite `bot_runs`, `bot_logs`, `bot_crashes`, `bot_lessons` (`server/bots/telemetry/*`).
 - Added `scripts/security-check.mjs` (`pnpm security:check` + `.github/workflows/security.yml`) and `pnpm test:bots` (`server/bots/bots-platform.test.mjs`, `test/bots-client.test.mjs`).
+
+- 2026-12-16 22:35 — Anti-duplication stack: `scripts/gen-module-index.mjs` (`pnpm index:modules`, runs on prebuild; output gitignored), AGENTS.md Search-Before-Write rule, jscpd baseline gate `pnpm check:dupes` (pre-commit + CI).
