@@ -27,12 +27,21 @@ export interface ChatAttachment {
   size: number
 }
 
+export interface AgentTurnTrace {
+  tier: 'fast' | 'draft' | 'strategy'
+  provider: string
+  handoff?: string
+  tools: string[]
+  memoryUsed?: boolean
+}
+
 export interface BotMessage {
   id: string
   role: 'user' | 'assistant'
   text: string
   provider?: string
   attachments?: ChatAttachment[]
+  trace?: AgentTurnTrace
 }
 
 export interface BotChatThread {

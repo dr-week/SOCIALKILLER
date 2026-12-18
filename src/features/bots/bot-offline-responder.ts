@@ -1,4 +1,4 @@
-import { captionTemplate, helpTemplate, scriptTemplate, topicOf } from './offline-templates'
+import { captionTemplate, helpTemplate, scriptTemplate, topicOf } from './offline-templates.ts'
 
 export interface OfflineReplyInput {
   text: string

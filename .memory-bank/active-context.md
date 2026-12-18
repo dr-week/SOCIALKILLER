@@ -1,6 +1,7 @@
 # Active Context
 
-Latest: Shipped dedicated **Landing Page** (`LandingPage.vue` at `/` and `?app=landing`, with **Launch Live App** → `?app=home`) + **Manifesto** (`/manifesto`, `?app=manifesto`, `#/manifesto`) 8-slide keynote presentation deck (`ManifestoDeck.vue`, `ManifestoAskMetrics.vue`, `manifesto-slides.ts`, `manifesto-deck.scss`) linked quietly in the footer, plus backend-free static GitHub Pages bot tools (`static-tools.ts`, `local-queue.ts`, `offline-templates.ts`) and 5-Stage Hybrid SDLC automation (`plan:new`, `kanban:move`, `lockfile:check`).
+Latest: Resolved PR #17 merge conflicts with `main`, fixed `test/bots-client.test.mjs` `.ts` import (`bot-offline-responder.ts`), patched high/critical `npm audit` vulnerabilities (`vite`, `tar`, `cross-spawn`), synced `pnpm-lock.yaml` + `package-lock.json`, and verified all gates (`pnpm gate`, `test:backend`, `test:bots`, `bot:smoke`, `test:app-navigation`, `sdlc:check`, `security:check`).
+Also integrated `origin/main` anti-duplication (`pnpm index:modules`, `pnpm check:dupes`), compact `pnpm gate`, Phase 1 Agentic Orchestration, and Phase 2 Script Engine v2.
 
 ## Current Focus
 - **Manifesto Deck**: Full-bleed presentation route hides sidebar/topbar, supports keyboard navigation (`←`/`→`/`1–8`/`F`/`Esc`), links verified `dr-week` repos, and persists Slide 8 live pitch numbers in `localStorage`.
@@ -17,3 +18,8 @@ Latest: Shipped dedicated **Landing Page** (`LandingPage.vue` at `/` and `?app=l
 1. Ingest Grok's 46-file `.zip` into `agent-knowledge/` when uploaded and wire hashtag clusters + posting slots.
 2. Finish `TASKS.md` Phases 0–2 & 5 (5-width responsive audit, keyboard reachability, keyword auto-lead UI).
 3. Tag `v0.2.1` to publish updated Android APK & Chrome Extension ZIP via `.github/workflows/release-apk.yml`.
+
+## Anti-duplication (2026-12-16)
+Run `pnpm index:modules` then read `.memory-bank/module-index.md` before writing helpers (Reuse/Extend/New). `pnpm check:dupes` blocks new jscpd clones (baseline: scripts/jscpd-baseline.json).
+
+Use `pnpm gate` for verification (compact output; logs in .gate/). Max 2 fix attempts per failure.

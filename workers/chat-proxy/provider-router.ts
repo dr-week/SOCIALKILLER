@@ -34,9 +34,14 @@ export function buildFallbackChain(env: Env): ProviderTarget[] {
   ].filter(p => Boolean(p.key))
 }
 
-export async function routeWithFailover(env: Env, body: Record<string, unknown>): Promise<Response> {
+export async function routeWithFailover(
+  env: Env,
+  body: Record<string, unknown>,
+  tier: 'fast' | 'draft' | 'strategy' = 'draft',
+): Promise<Response> {
   const chain = buildFallbackChain(env)
-  for (const target of chain) {
+  const ordered = tier === 'strategy' ? [...chain].reverse() : chain
+  for (const target of ordered) {
     const res = await fetch(target.url, {
       method: 'POST',
       headers: {
@@ -48,7 +53,10 @@ export async function routeWithFailover(env: Env, body: Record<string, unknown>)
 
     const remaining = Number(res.headers.get('x-ratelimit-remaining') ?? '1')
     if (res.status === 429 || remaining <= 0 || !res.ok) continue
-    return res
+    const headers = new Headers(res.headers)
+    headers.set('X-Model-Tier', tier)
+    headers.set('X-Provider-Used', target.name)
+    return new Response(res.body, { status: res.status, headers })
   }
   return new Response(JSON.stringify({ error: 'All free-tier providers exhausted' }), { status: 429 })
 }

@@ -8,10 +8,7 @@
 
   <div v-else v-motion="'floatUp'" class="bot-assistant-block">
     <div class="bot-assistant-name">{{ botName }}</div>
-    <button type="button" class="bot-thought-toggle" @click="thoughtOpen = !thoughtOpen">
-      <span>{{ thoughtOpen ? '▾' : '›' }} Thought for 1.8s: Extracting rules &amp; context...</span>
-    </button>
-    <p v-if="thoughtOpen" class="bot-thought-detail">Checked `agent-knowledge/` voice rules, 29-day Meta window, and active brand context.</p>
+    <AgentTraceCard v-if="msg.trace" :trace="msg.trace" />
 
     <div class="bot-msg-text">{{ msg.text }}</div>
 
@@ -32,13 +29,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import type { BotMessage } from './bot-roster'
 import { vMotion } from '../../shared/motion/surfaces'
+import AgentTraceCard from './orchestration/AgentTraceCard.vue'
 
 const props = defineProps<{ msg: BotMessage; botName: string; followUps?: string[] }>()
 defineEmits<{ (e: 'followUp', text: string): void }>()
-const thoughtOpen = ref(false)
 
 const steps = computed(() =>
   props.msg.text
