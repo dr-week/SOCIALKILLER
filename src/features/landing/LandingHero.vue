@@ -4,7 +4,7 @@
     <div class="sk-orbit sk-orbit-b" aria-hidden="true" />
 
     <div v-motion="'floatUp'" class="sk-hero-copy">
-      <div class="sk-cap-pill">{{ activeCap }}</div>
+      <div :key="activeCap" v-motion="'floatUp'" class="sk-cap-pill">{{ activeCap }}</div>
       <h1 class="sk-hero-title">
         Social &amp; ad ops,<br />
         <span>without the chaos.</span>
