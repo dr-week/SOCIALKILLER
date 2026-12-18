@@ -1,6 +1,6 @@
 {
   "name": "followdesk",
-  "version": "0.1.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -39,6 +39,8 @@
     "security:check": "node scripts/security-check.mjs",
     "check:file-size": "node scripts/check-file-size.mjs",
     "context:check": "node scripts/context-check.mjs",
+    "sdlc:check": "node scripts/sdlc-check.mjs",
+    "sdlc:triage": "node scripts/sdlc-check.mjs --triage",
     "check:file-size:report": "node scripts/check-file-size.mjs --verbose",
     "monolith:audit": "node scripts/monolith-audit.mjs",
     "repo:map": "node scripts/repo-map.mjs",
@@ -75,7 +77,12 @@
     "android:sync": "npm run build && cap sync android",
     "android:apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android-apk.ps1",
     "android:open": "cap open android",
-    "android:run": "cap run android"
+    "android:run": "cap run android",
+    "bot:smoke": "node scripts/bot-smoke.mjs && node --test test/offline-responder.test.mjs test/static-tools.test.mjs",
+    "plan:new": "node scripts/plan-new.mjs",
+    "kanban:move": "node scripts/kanban-move.mjs",
+    "lockfile:check": "node scripts/check-lockfile-sync.mjs",
+    "test:offline-bot": "node --test test/offline-responder.test.mjs test/static-tools.test.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.2",

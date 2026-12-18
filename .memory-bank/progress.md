@@ -95,14 +95,35 @@
 - Added redacted per-brand `data/brands/<brand>/logs/*.jsonl` & `crashes/*.json` + SQLite `bot_runs`, `bot_logs`, `bot_crashes`, `bot_lessons` (`server/bots/telemetry/*`).
 - Added `scripts/security-check.mjs` (`pnpm security:check` + `.github/workflows/security.yml`) and `pnpm test:bots` (`server/bots/bots-platform.test.mjs`, `test/bots-client.test.mjs`).
 
+## 2026-12-16 18:01 UTC — 4-Step Autonomous Content Engine & Absurd Sidecar Bridge
+- Added Content Engine SQLite WAL tables (`content_briefs`, `script_packages`, `media_render_jobs`, `metric_snapshots`, `brand_compliance_rules`, `engine_cost_ledger`, `lead_reply_dedupe`) in `server/db/schema-content-engine.mjs` and sidecar bridge `server/integrations/absurd/absurd-engine-client.mjs`.
+- Built 4-Agent Script Engine v2 (`hook-scorer-agent.mjs` 8 scored hooks, `ab-script-agent.mjs` 18s 6-shot A/B variants, `fact-checker-agent.mjs` allowlisted sources & blocked promises, `critic-rubric-agent.mjs` 8-part rubric with `<=2` rewrites, `package-validator.mjs` risk router, `script-engine-v2.mjs`).
+- Built Step 1 Watchers (`brand-rss-watcher.mjs`, `metrics-snapshot-poller.mjs` Bandit→QUBO slot optimizer, `trigger-planner.mjs` 6-trigger evaluator) and Step 3 Media Pipeline (`media-profiles.mjs` spend cap, `ffmpeg-assembler.mjs` `1080x1920` `.ass` safe-zone + `-14 LUFS`, `vision-qc-critic.mjs` `<=2` shot regens, `r2-uploader.mjs` AWS SigV4).
+- Added Step 4 6-platform short-video matrix (`short-video-matrix.mjs`, `facebook-reels.mjs`, `threads-publishing.mjs`, resumable `youtube-shorts.mjs` with synthetic-media disclosure), `telegram-approval-bot.mjs` (`/stop` kill switch + 1-tap cards), `keyword-lead-responder.mjs` (`"DOCTOR"` → 1 Private-Reply DM → Lead CRM), `/api/engine/*` routes, `ContentEngineV2Panel.vue` in `ScriptStudioWorkspace.vue`, and `server/content-engine.test.mjs`.
+
+## 2026-12-16 18:20 UTC — 5-Stage Hybrid SDLC & Zero-Clutter Ecosystem Micro-Modules
+- Operationalized 5-Stage Hybrid SDLC (`specs/_template.md`, `specs/ecosystem-reuse-and-hybrid-sdlc.md`, `specs/KANBAN.md` WIP `<=2`, `scripts/sdlc-check.mjs` + `--triage`, `.github/skills/hybrid-sdlc/SKILL.md`, `dev` branch trigger in `.github/workflows/ci.yml`, and `docs/adr/0002-ecosystem-reuse-and-hybrid-sdlc.md`).
+- Ported `mr-autocut` Free CC0 Asset Hub (`server/media/cc0-asset-hub.mjs` + `Cc0AssetSearchBar.vue` in `CreativeHub.vue`) and FFmpeg silence-trim / speech auto-ducking / VFX blend filters (`server/media/audio-dsp-filters.mjs`).
+- Ported `Prompting-Buddha` recurring cast continuity locks (`server/media/director/cast-lock.mjs`) and `ffmpeg-skill` `3x2` tiled Contact-Sheet Vision QC + `ffprobe` delivery verifier (`server/media/contact-sheet-qc.mjs`, saving 83% multimodal tokens).
+- Added `last30days` recency-filtered 30-day Social Pulse watcher (`server/marketing/watchers/social-pulse-watcher.mjs`), `/api/engine/assets`, `/pulse`, & `/cast-audit` routes (`server/routes/content-engine-extra-routes.mjs`), `CLI-Anything` `sdlc` & `cast-audit` subcommands (`scripts/cli-anything/engine-cli-commands.ts`), and `server/ecosystem-upgrades.test.mjs`.
+
+- 2026-12-16: Added `pnpm bot:smoke` (scripts/bot-smoke.mjs); Google sign-in failure hints (google-gis.ts, SidebarProfilePanel.vue), Pages workflow passes VITE_GOOGLE_CLIENT_ID.
+- 2026-12-16: Added plan:new, kanban:move, CI hybrid-sdlc-gates job, PR template.
+- 2026-12-16: Regenerated package-lock.json (Pages deploy fix); added lockfile:check in pre-commit + CI.
+- 2026-12-16: Demo Mode bot basics (script/caption/help/thanks) in offline responder; Task Automator uses it; test/offline-responder.test.mjs in bot:smoke.
+- 2026-12-16: Static GitHub bot tools (preflight, plan week, variants, local draft queue) via static-tools.ts + local-queue.ts; tests in bot:smoke.
 - 2026-12-16 22:35 — Anti-duplication stack: `scripts/gen-module-index.mjs` (`pnpm index:modules`, runs on prebuild; output gitignored), AGENTS.md Search-Before-Write rule, jscpd baseline gate `pnpm check:dupes` (pre-commit + CI).
-
 - 2026-12-16 23:25 — Token toolkit: `pnpm gate` (scripts/gate.mjs) compact one-line gate output, trimmed failures, 2-attempt STOP; AGENTS.md §5 Token Discipline; scripts/gate.test.mjs.
-
 - 2026-12-17 07:45 — Phase 1 Agentic Orchestration (`src/features/bots/orchestration/`): `agent-cards.ts`, `mcp-tools.ts`, `tool-gateway.ts` (4-step cap, ±15% budget guard, HITL pause), `tier-router.ts`, `dual-memory.ts`, `AgentTraceCard.vue` in `BotMessageCard.vue`, `bot-turn.ts` routing, and `workers/chat-proxy/provider-router.ts` tier headers.
-
 - 2026-12-17 10:25 — Phase 2 Script Engine v2 (`server/content-engine/`): brand-agnostic `hook-scorer.mjs` (8 hooks), `claim-validator.mjs` (3-way risk router: `auto_approve | human_required | blocked`), `script-package-pipeline.mjs` (<=2 loops), and `content-engine.test.mjs` (3/3 pass).
-
 - 2026-12-17 22:36 — Auto-generated modular docs (`scripts/gen-modular-docs.mjs`, `pnpm docs:gen`, wired into `prebuild`): outputs `docs/modules/INDEX.md` + 5 module docs (`bots.md`, `content-engine.md`, `server.md`, `workers.md`, `sdlc.md`).
-
 - 2026-12-17 22:42 — Showcase & Download Website (`src/features/landing/`): dark-mode minimalist `LandingPage.vue`, `LandingNav.vue` (centered pill), `LandingHero.vue` (orbital lines + rotating capability text + glass preview), `LandingFeatures.vue` (4-tab progressive disclosure), `LandingDownloads.vue` (Web/Windows/Android/Chrome), wired into `src/App.vue`.
+- 2026-12-18: Built Manifesto (/manifesto, ?app=manifesto, #/manifesto) 8-slide keynote presentation deck (ManifestoDeck.vue, ManifestoAskMetrics.vue, manifesto-slides.ts, manifesto-deck.scss) linked quietly in MiniAppLauncher.vue footer with unit tests.
+- 2026-12-18: Separated dedicated marketing LandingPage.vue (/) from App (MiniAppLauncher.vue at ?app=home) with Launch App CTA and quiet Manifesto footer link.
+- 2026-12-18: Upgraded BotsWorkspace with BotLocalQueueBar (export JSON, pre-flight, sync, clear), action chips, and topic-aware tool-registry.
+- 2026-12-18: Sprint 0 Unblock — resolved PR #17 merge conflicts with `main`, fixed `bot-offline-responder.ts` `.ts` import for `test:bots`, patched `npm audit --audit-level=high` vulnerabilities (`vite`, `tar`, `cross-spawn`), and synced lockfiles.
+- 2026-12-18: Sprint 1 — added 5-width responsive/a11y rules (`_responsive-a11y.scss`, `Esc` close in `App.vue`, `specs/responsive-audit.md`) and Phase 5 Keyword Trigger UI in Leads (`triggers-store.ts`, `TriggerList.vue`, `TriggerEditor.vue`, `triggers-routes.mjs`, `mcp-tools.ts`, `test/triggers.test.mjs`).
+- 2026-12-18: Added `vercel.json` (`pnpm build`, `dist`, SPA rewrite) for Vercel deployment alongside GitHub Pages.
+- 2026-12-18: Phase 10 Advanced Automation — added 1-click HITL-safe presets (`automation-presets.ts`, `AutomationPresetBar.vue`) with Demo Mode `localStorage` fallback in `AutomationStudioWorkspace.vue` and `test/automation-presets.test.mjs`.
+- 2026-12-18: Connected all internal mini-apps to Bot via MCP (`internal-app-tools.ts`, `mcp-tools.ts`) and `/api/bots/tools` bridge (`internal-apps-bridge.mjs`, `bot-routes.mjs`, `test/internal-app-tools.test.mjs`).
+- 2026-12-18: Sprint 2 — added Social queue lifecycle (`queue-status-store.ts`, `SocialQueuePills.vue`, `test/social-queue-status.test.mjs`) and Inbox intent classifier + Convert to Lead bar (`intent-classifier.ts`, `InboxIntentBar.vue`, `test/inbox-intent.test.mjs`).

@@ -100,6 +100,15 @@ const {
         </div>
       </div>
     </details>
+
+    <footer class="launcher-footer" aria-label="Studio links">
+      <span>Social Killer · Built by Danger.Labs</span>
+      <nav class="launcher-footer-links">
+        <a :href="appUrl('manifesto')" @click.prevent="emit('open-app', 'manifesto')">Manifesto</a>
+        <a href="https://github.com/dr-week/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.youtube.com/@DishantNaik" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </nav>
+    </footer>
   </main>
 </template>
 

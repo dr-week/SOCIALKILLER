@@ -14,10 +14,13 @@ Source: `scripts/`
 - `scripts/assets/catalog-validator.mjs`
 - `scripts/assets/validate-catalog.mjs`
 - `scripts/auto-post.mjs` — Randomized promo post generator -> FollowDesk queue (browser-fill mode, nothing is auto-su
+- `scripts/bot-smoke.mjs` — Bot basics smoke: chat service, script engine, and social draft safety (offline-safe).
 - `scripts/branding/generate-assets.mjs`
 - `scripts/check-dupes.mjs` — Fails only on NEW jscpd clones vs scripts/jscpd-baseline.json. Use --update-baseline to ac
 - `scripts/check-file-size.mjs`
 - `scripts/check-google-auth.mjs`
+- `scripts/check-lockfile-sync.mjs` — Fails if package-lock.json is out of sync with package.json (CI uses `npm ci`).
+- `scripts/cli-anything/engine-cli-commands.ts`
 - `scripts/cli-anything/socialkiller-cli.ts`
 - `scripts/context-check.mjs`
 - `scripts/dev-supervisor.ts`
@@ -27,17 +30,20 @@ Source: `scripts/`
 - `scripts/gate.mjs` — Compact gate runner: one line per gate, trimmed failures, 2-attempt cap. Usage: pnpm gate 
 - `scripts/gen-modular-docs.mjs` — Auto-generates modular AI-readable docs under docs/modules/ (<150 LOC each).
 - `scripts/gen-module-index.mjs` — Generates .memory-bank/module-index.md: file path + exported signatures only.
+- `scripts/kanban-move.mjs` — Moves a Kanban card (by slug) between columns; enforces WIP<=2 and spec link.
 - `scripts/lint.mjs`
 - `scripts/log-commit.mjs`
 - `scripts/modularity-plan.mjs`
 - `scripts/monolith-audit.mjs`
 - `scripts/native-host.mjs` — Chrome Native Messaging host: starts the FollowDesk app if it is not already running.
 - `scripts/package-extension.mjs`
+- `scripts/plan-new.mjs` — Creates specs/<slug>.md from template + Backlog card in specs/KANBAN.md.
 - `scripts/port-arbiter.mjs`
 - `scripts/repo-map.mjs`
 - `scripts/runtime/instance-registry.mjs`
 - `scripts/runtime/runtime-discovery.mjs`
 - `scripts/runtime/runtime-identity.mjs`
+- `scripts/sdlc-check.mjs`
 - `scripts/security-check.mjs`
 - `scripts/setup-hooks.mjs`
 - `scripts/social/adapters/buffer-builder.ts`

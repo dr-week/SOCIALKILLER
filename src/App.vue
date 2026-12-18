@@ -6,19 +6,12 @@ import AppTopbar from './components/AppTopbar.vue'
 import BrandProfileModal from './components/BrandProfileModal.vue'
 import AppWorkspaceContent from './features/app-shell/AppWorkspaceContent.vue'
 import UiToastHost from './shared/ui/UiToastHost.vue'
-import LandingPage from './features/landing/LandingPage.vue'
 import { rankFuzzyItems } from './shared/search/fuzzy-search'
 import { appIdForView } from './features/app-shell/mini-app-routes'
 import { APP_NAVIGATION } from './features/app-shell/mini-apps'
 import { useAppController } from './features/app-shell/useAppController'
 import { useDemoMode } from './domain/demo-mode'
 import './shared/motion/motion.scss'
-
-const showLanding = ref(localStorage.getItem('socialkiller_entered_app') !== '1')
-function enterApp() {
-  showLanding.value = false
-  try { localStorage.setItem('socialkiller_entered_app', '1') } catch {}
-}
 
 const { isDemoMode } = useDemoMode()
 const demoDismissed = ref(false)
@@ -58,11 +51,10 @@ function handleSearchSubmit(query: string) {
 
 <template>
   <TooltipProvider :delay-duration="220">
-  <LandingPage v-if="showLanding" @launch="enterApp" />
   <div
-    v-else
     class="app-shell"
-    :class="{ 'app-shell--collapsed': sidebarCollapsed }"
+    :class="{ 'app-shell--collapsed': sidebarCollapsed, 'app-shell--presentation': activeView === 'manifesto' || activeView === 'landing' }"
+    @keydown.esc="menuOpen = false; showProfileModal = false"
     :data-theme="currentTheme"
     :data-accent="currentAccent"
     :data-active-visual="activeMiniApp?.visual"
@@ -70,6 +62,7 @@ function handleSearchSubmit(query: string) {
   >
     <div class="ambient-backdrop" aria-hidden="true"></div>
     <AppSidebar
+      v-if="activeView !== 'manifesto' && activeView !== 'landing'"
       v-model:activeView="activeView"
       v-model:menuOpen="menuOpen"
       :collapsed="sidebarCollapsed"
@@ -93,7 +86,7 @@ function handleSearchSubmit(query: string) {
 
     <main class="main-area">
       <AppTopbar
-        v-if="activeView !== 'app-launcher'"
+        v-if="activeView !== 'app-launcher' && activeView !== 'manifesto' && activeView !== 'landing'"
         v-model:menuOpen="menuOpen"
         v-model:searchQuery="search"
         :has-data="followers.length > 0 || following.length > 0"
@@ -104,7 +97,7 @@ function handleSearchSubmit(query: string) {
         @select-brand="selectBrand"
         @create-brand="createCompanyWorkspace"
       />
-      <div class="content-wrap" :class="{ 'content-wrap--bleed': activeView === 'bots' }">
+      <div class="content-wrap" :class="{ 'content-wrap--bleed': activeView === 'bots' || activeView === 'manifesto' || activeView === 'landing' }">
         <BrandProfileModal
           v-if="showProfileModal"
           :brand="activeBrand"

@@ -1,10 +1,12 @@
 # Active Context
 
-Latest: Showcase Latest: Modular auto-docs done on dev (docs/modules/INDEX.md via pnpm docs:gen Latest: Phase 2 Script Engine v2 done on dev (brand-agnostic 8-hook scorer, 3-way claim validator, pipeline). Next: Phase 3 (triggers, slot bandit, lead capture, Telegram approval bot, rich approval card). prebuild). Next: Shipping/showcase website or Phase 3. Download Website done on dev (src/features/landing/). Next: Phase 3 or merge dev -> main.
+Latest: Sprint 1 complete — added 5-width responsive & keyboard accessibility rules (`_responsive-a11y.scss`, `Esc` drawer/modal close in `App.vue`, `specs/responsive-audit.md`) and Phase 5 Keyword Trigger UI in Leads (`triggers-store.ts`, `TriggerList.vue`, `TriggerEditor.vue`, `/api/triggers`, `mcp-tools.ts` `match_keyword_trigger`, `test/triggers.test.mjs`).
+Also integrated `origin/main` anti-duplication (`pnpm index:modules`, `pnpm check:dupes`), compact `pnpm gate`, Phase 1 Agentic Orchestration, and Phase 2 Script Engine v2.
 
 ## Current Focus
-- Bots chat works both online (`/api/bots/chat` → `Ollama → Gemini → tools`) and on static GitHub Pages (`WebLLM` / local `BYOK` Gemini key / `bot-offline-responder.ts`).
-- Google Sign-In works both online (`POST /api/auth/google/verify` HttpOnly cookie) and on static GitHub Pages, isolating sandboxes by `(userId, brandId)`.
+- **Manifesto Deck**: Full-bleed presentation route hides sidebar/topbar, supports keyboard navigation (`←`/`→`/`1–8`/`F`/`Esc`), links verified `dr-week` repos, and persists Slide 8 live pitch numbers in `localStorage`.
+- **Hybrid SDLC**: Enforces `specs/<feature>.md` contracts, `WIP <= 2` Kanban isolation, `dev` branch CI verification, and SQLite `bot_crashes` → Backlog triage.
+- **Static & Online Parity**: Content Engine, CC0 Asset Finder, Bots chat (`Ollama → Gemini → WebLLM → Static Tools`), and Google Sign-In (`(userId, brandId)` tenancy) work online and in GitHub Pages Demo Mode.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

@@ -12,6 +12,7 @@
 
 import { summarizeCreativeText } from '../../src/domain/text-summarizer.ts'
 import { predictViralReach } from '../../src/domain/analytics/viral-predictor.ts'
+import { EXTRA_CLI_COMMANDS, tryRunExtraCliCommand } from './engine-cli-commands.ts'
 
 export interface CliAnythingEnvelope<T = unknown> {
   harness: 'socialkiller-cli-anything'
@@ -31,7 +32,8 @@ export const CLI_ANYTHING_MANIFEST = {
     { name: 'summarize', description: 'Summarize long text/threads into TL;DR bullets and X/LinkedIn/IG micro-briefs', args: ['--text', '--bullets'] },
     { name: 'score', description: 'Run deterministic viral hook & sentiment predictor on a draft caption', args: ['--text'] },
     { name: 'visual-bot', description: 'Inspect 3-layer Visual Bot capabilities and human-approval safety gates' },
-    { name: 'status', description: 'Probe local SOCIALKILLER API (127.0.0.1:4174) health' }
+    { name: 'status', description: 'Probe local SOCIALKILLER API (127.0.0.1:4174) health' },
+    ...EXTRA_CLI_COMMANDS
   ]
 }
 
@@ -91,6 +93,11 @@ export async function runSocialKillerCli(argv: string[] = process.argv.slice(2))
     } catch {
       return { harness: 'socialkiller-cli-anything', version: '1.0.0', command: 'status', ok: false, timestamp: now, data: { status: 'offline', port: 4174 } }
     }
+  }
+
+  const extra = tryRunExtraCliCommand(command, argv)
+  if (extra) {
+    return { harness: 'socialkiller-cli-anything', version: '1.0.0', command, ok: extra.ok, timestamp: now, data: extra.data }
   }
 
   return {

@@ -3,6 +3,7 @@ import type { AgentTurnTrace, BotChatThread, BotMessage, BotProfile, BotReportIt
 import { runReply, type BotRuntime } from './bot-runtime'
 import { buildContext } from './context-builder'
 import { buildConversationalOfflineReply } from './bot-offline-responder'
+import { runStaticTool } from './static-tools'
 import type { useChatStateMachine } from './chat-state-machine'
 import type { useHitlGate } from './hitl-gate'
 import { getAgentCard, resolveSpecialistHandoff } from './orchestration/agent-cards'
@@ -83,7 +84,7 @@ export async function runTurn(o: TurnOptions): Promise<void> {
     if (signal.aborted) { reply.text = reply.text || '(stopped)'; return }
     reply.provider = 'offline-conversational'
     trace.provider = 'offline-conversational'
-    reply.text = buildConversationalOfflineReply({
+    reply.text = runStaticTool(o.text, o.brandName) ?? buildConversationalOfflineReply({
       text: o.text, botName: bot.name, botRole: bot.role, brandName: o.brandName, mode: o.mode,
     })
   } finally {

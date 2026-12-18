@@ -2,10 +2,10 @@ name: Project verification
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, dev]
     paths-ignore: ['docs/**', 'agent-knowledge/**', '*.md']
   pull_request:
-    branches: [main, master]
+    branches: [main, master, dev]
 
 permissions:
   contents: read
@@ -52,3 +52,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+
+  hybrid-sdlc-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sdlc:check
+      - run: npm run context:check
+      - run: npm run security:check
+      - run: npm run test:backend
+      - run: npm run test:auth
+      - run: npm run lockfile:check
+      - run: npm run bot:smoke

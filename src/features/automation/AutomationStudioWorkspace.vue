@@ -6,8 +6,10 @@ import UiField from '../../shared/ui/UiField.vue'
 import { useToast } from '../../shared/ui/useToast'
 import AutomationActionRow from './AutomationActionRow.vue'
 import AutomationConditionRow from './AutomationConditionRow.vue'
+import AutomationPresetBar from './AutomationPresetBar.vue'
 import AutomationRuleList from './AutomationRuleList.vue'
 import AutomationRunHistory from './AutomationRunHistory.vue'
+import { loadLocalPresetRules, saveLocalPresetRule, type AutomationPreset } from './automation-presets'
 import type { AutomationAction, AutomationCondition, AutomationRule, AutomationRun, AutomationTrigger } from './types'
 
 const props = defineProps<{ brandId: string; brandName: string }>()
@@ -37,9 +39,12 @@ async function request<T>(url: string, method = 'GET', body?: object): Promise<T
 }
 
 async function refresh() {
-  const data = await request<{ rules: AutomationRule[]; runs: AutomationRun[] }>(`/api/automations?brandId=${encodeURIComponent(props.brandId)}`)
-  rules.value = data.rules
-  runs.value = data.runs
+  try { const d = await request<{ rules: AutomationRule[]; runs: AutomationRun[] }>(`/api/automations?brandId=${encodeURIComponent(props.brandId)}`); rules.value = d.rules; runs.value = d.runs }
+  catch { rules.value = loadLocalPresetRules(props.brandId) }
+} async function installPreset(preset: AutomationPreset) {
+  try { await request('/api/automations', 'POST', { ...preset.rule, brandId: props.brandId }); await refresh() }
+  catch { rules.value = saveLocalPresetRule(props.brandId, preset) }
+  pushToast(`Installed: ${preset.label}`, 'success')
 }
 
 async function perform(action: () => Promise<void>) {
@@ -88,13 +93,8 @@ function run(rule: AutomationRule) {
     pushToast(message.value, 'success')
   })
 }
-function remove(rule: AutomationRule) {
-  return perform(async () => { await request(`/api/automations/${rule.id}?brandId=${encodeURIComponent(props.brandId)}`, 'DELETE') })
-}
-function retry(runRecord: AutomationRun) {
-  return perform(async () => { await request(`/api/automations/runs/${runRecord.id}/retry`, 'POST', { brandId: props.brandId }) })
-}
-
+function remove(rule: AutomationRule) { return perform(async () => { await request(`/api/automations/${rule.id}?brandId=${encodeURIComponent(props.brandId)}`, 'DELETE') }) }
+function retry(runRecord: AutomationRun) { return perform(async () => { await request(`/api/automations/runs/${runRecord.id}/retry`, 'POST', { brandId: props.brandId }) }) }
 onMounted(() => { void refresh().catch(reason => { error.value = reason instanceof Error ? reason.message : 'Unable to load automation data.' }) })
 </script>
 
@@ -105,6 +105,7 @@ onMounted(() => { void refresh().catch(reason => { error.value = reason instance
     </header>
     <p v-if="error" class="automation-studio__message automation-studio__message--error" role="alert">{{ error }}</p>
     <p v-if="message" class="automation-studio__message" role="status">{{ message }}</p>
+    <AutomationPresetBar :busy="busy" @install="installPreset" />
     <div class="automation-studio__grid">
       <UiCard eyebrow="BUILDER" title="Workflows">
         <details class="automation-builder" :open="!rules.length">

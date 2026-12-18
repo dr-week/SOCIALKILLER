@@ -2,4 +2,5 @@
 set -e
 npm run check:file-size
 npm run lint
+if git diff --cached --name-only | grep -q '^package.json$'; then npm run lockfile:check; fi
 npm run check:dupes

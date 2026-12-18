@@ -33,3 +33,5 @@ export type View =
   | 'content-hub'
   | 'brand-assets'
   | 'automations-hub'
+  | 'manifesto'
+  | 'landing'

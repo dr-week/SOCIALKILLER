@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Clapperboard, Sparkles } from 'lucide-vue-next'
+import { Clapperboard, ShieldCheck, Sparkles } from 'lucide-vue-next'
 import DailyJourneyPoster from '../../components/DailyJourneyPoster.vue'
 import VideoScriptStudio from '../../components/VideoScriptStudio.vue'
+import ContentEngineV2Panel from '../../components/video-script/ContentEngineV2Panel.vue'
 import type { DailyJourneyStory, ScriptFormat, ScriptPillar, VideoScript } from '../../types/brand'
 import type { BrandProfile } from '../../types/brand'
 
@@ -17,7 +18,7 @@ const emit = defineEmits<{
   (event: 'generate-script', payload: { topic: string; pillar: ScriptPillar; format: ScriptFormat }): void
   (event: 'generate-journey', payload: { topic?: string; milestoneId?: string }): void
 }>()
-const activeTool = ref<'script' | 'story'>('script')
+const activeTool = ref<'script' | 'story' | 'engine'>('script')
 </script>
 
 <template>
@@ -26,10 +27,12 @@ const activeTool = ref<'script' | 'story'>('script')
       <h1>Script Studio</h1>
       <nav aria-label="Script Studio tools">
         <button :aria-pressed="activeTool === 'script'" @click="activeTool = 'script'"><Clapperboard :size="13" style="vertical-align: -2px; margin-right: 5px;" />Video Scripts</button>
+        <button :aria-pressed="activeTool === 'engine'" @click="activeTool = 'engine'"><ShieldCheck :size="13" style="vertical-align: -2px; margin-right: 5px;" />Autonomous Engine v2</button>
         <button :aria-pressed="activeTool === 'story'" @click="activeTool = 'story'"><Sparkles :size="13" style="vertical-align: -2px; margin-right: 5px;" />Milestone Stories</button>
       </nav>
     </header>
     <VideoScriptStudio v-if="activeTool === 'script'" :active-brand="brand" :current-script="script" :generating="generatingScript" @generate="emit('generate-script', $event)" />
+    <ContentEngineV2Panel v-else-if="activeTool === 'engine'" :active-brand="brand" />
     <DailyJourneyPoster v-else :current-journey="journey" :generating="generatingJourney" @generate="emit('generate-journey', $event)" />
   </main>
 </template>

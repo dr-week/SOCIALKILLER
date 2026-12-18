@@ -1,3 +1,5 @@
+import { buildConversationalOfflineReply } from '../bots/bot-offline-responder'
+import { runStaticTool } from '../bots/static-tools'
 import { ref, watch } from 'vue'
 
 export interface ChatMessage {
@@ -71,7 +73,7 @@ export function useAiChat() {
       const data = await res.json()
       messages.value.push({ id: `a_${Date.now()}`, role: 'assistant', text: data.reply || data.text || 'Done.', provider: data.provider || 'ai-router' })
     } catch {
-      messages.value.push({ id: `a_${Date.now()}`, role: 'assistant', text: `[Demo Mode · ${persona.value}] Ready! Connect your local Node.js backend for live Ollama/Gemini responses.`, provider: 'offline-demo' })
+      messages.value.push({ id: `a_${Date.now()}`, role: 'assistant', text: runStaticTool(text, 'Demo') ?? buildConversationalOfflineReply({ text, botName: `Demo Mode · ${persona.value}`, botRole: persona.value, brandName: 'Demo', mode: 'demo' }), provider: 'offline-demo' })
     } finally { loading.value = false }
   }
 

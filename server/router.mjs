@@ -7,12 +7,14 @@ import { handleAuthRoutes } from './routes/auth-routes.mjs'
 import { handleBotRoutes } from './bots/bot-routes.mjs'
 import { createInboxRoutes } from './routes/inbox-routes.mjs'
 import { handleLeadsRoutes } from './routes/leads-routes.mjs'
+import { handleTriggersRoutes } from './routes/triggers-routes.mjs'
 import { handleDevRoutes } from './routes/dev-routes.mjs'
 import { handleUnfollowLogRoutes } from './routes/unfollow-log-routes.mjs'
 import { assistantService } from './assistant/assistant-service.mjs'
 import { handleAutomationRoutes } from './automation/automation-routes.mjs'
 import { handleRuntimeRoutes } from './routes/runtime-routes.mjs'
 import { handleAdsRoutes } from './routes/ads-routes.mjs'
+import { handleContentEngineRoutes } from './routes/content-engine-routes.mjs'
 
 const handleInboxRoutes = createInboxRoutes({ draftReply: input => assistantService.draftCommentReply(input) })
 
@@ -52,7 +54,7 @@ export function isRequestAllowed(req, pathname) {
   if (pathname.startsWith('/api/android/') && !isLoopbackOrigin) return false
   if (TRUSTED_ORIGIN.test(origin)) return true
   if (pathname.startsWith('/api/assistant/')) return false
-  if (pathname.startsWith('/api/bots')) return false
+  if (pathname.startsWith('/api/bots') || pathname.startsWith('/api/engine')) return false
   if (pathname.startsWith('/api/auth') || pathname.startsWith('/api/storage')) return false
   if (pathname === '/api/social/workflows') return false
   const isWrite = req.method === 'POST' || req.method === 'DELETE'
@@ -75,6 +77,7 @@ export async function routeRequest(req, res) {
 
   if (await handleAuthRoutes({ req, res, url, json, readJsonBody })) return
   if (await handleBotRoutes({ req, res, url, json, readJsonBody })) return
+  if (await handleContentEngineRoutes({ req, res, url, json, readJsonBody })) return
   if (await handleRuntimeRoutes(req, res, url, json)) return
   if (await handleAutomationRoutes(req, res, url, json)) return
 
@@ -86,6 +89,8 @@ export async function routeRequest(req, res) {
 
   const handledLeads = await handleLeadsRoutes(req, res, url, json)
   if (handledLeads) return
+
+  if (await handleTriggersRoutes(req, res, url, json)) return
 
   // 2. Delegate Instagram Profile, Follower Relationship & Sync Routes
   const handledInstagram = await handleInstagramRoutes(req, res, url, json)

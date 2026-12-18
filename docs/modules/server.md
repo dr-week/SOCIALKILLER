@@ -10,6 +10,8 @@ Source: `server/routes/`
 - `server/routes/brands/brand-context-routes.mjs`
 - `server/routes/brands/brand-lifecycle-routes.mjs`
 - `server/routes/brands/ensure-default-brands.mjs`
+- `server/routes/content-engine-extra-routes.mjs`
+- `server/routes/content-engine-routes.mjs`
 - `server/routes/dev-routes.mjs`
 - `server/routes/inbox-routes.mjs`
 - `server/routes/instagram-routes.mjs`
@@ -29,6 +31,7 @@ Source: `server/routes/`
 - `server/routes/social/post-routes.mjs`
 - `server/routes/social/requested-brand-id.mjs`
 - `server/routes/social/scheduler-routes.mjs`
+- `server/routes/triggers-routes.mjs`
 - `server/routes/unfollow-log-routes.mjs`
 - `server/routes/viral-random-post-route.mjs`
 - `server/routes/viral-routes.mjs`

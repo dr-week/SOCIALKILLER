@@ -1,3 +1,5 @@
+import { INTERNAL_APP_TOOLS } from './internal-app-tools'
+
 export interface ToolParamSchema {
   type: 'string' | 'number' | 'boolean'
   required?: boolean
@@ -14,6 +16,7 @@ export interface BotTool {
 }
 
 const TOOLS: Record<string, BotTool> = {
+  ...INTERNAL_APP_TOOLS,
   lookup_hashtag_clusters: {
     name: 'lookup_hashtag_clusters',
     description: 'Returns danger.labs 3–5 niche hashtags for a topic.',
@@ -49,6 +52,18 @@ const TOOLS: Record<string, BotTool> = {
     schema: { shiftPct: { type: 'number', required: true, min: -15, max: 15 } },
     async run(args) {
       return { proposedShiftPct: Number(args.shiftPct), mode: 'paper-trade', status: 'queued_for_approval' }
+    },
+  },
+  match_keyword_trigger: {
+    name: 'match_keyword_trigger',
+    description: 'Matches an incoming message against configured keyword triggers (PRICE, INFO, LINK, HIRE, DEMO).',
+    requiresApproval: false,
+    schema: { text: { type: 'string', required: true }, brandId: { type: 'string', required: false } },
+    async run(args) {
+      const { loadLocalTriggers, matchKeywordTrigger } = await import('../../leads/triggers-store.ts')
+      const list = loadLocalTriggers(String(args.brandId || 'default'))
+      const hit = matchKeywordTrigger(String(args.text || ''), list)
+      return hit ? { matched: true, keyword: hit.keyword, action: hit.action, replyTemplate: hit.replyTemplate } : { matched: false }
     },
   },
 }
