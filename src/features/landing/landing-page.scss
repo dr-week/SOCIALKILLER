@@ -1,0 +1,87 @@
+.landing-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  gap: clamp(32px, 5vw, 56px);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 32px) clamp(18px, 4vw, 40px);
+  color: var(--ink);
+}
+
+.landing-nav,
+.landing-nav-links,
+.landing-cta-row,
+.landing-footer,
+.landing-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.landing-nav { justify-content: space-between; }
+.landing-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.1em; }
+.landing-brand span { color: var(--muted); letter-spacing: normal; }
+.landing-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-primary, #ff6b4a); }
+.landing-nav-links a { color: var(--muted); font-size: 12px; font-weight: 600; text-decoration: none; }
+.landing-nav-links a:hover { color: var(--ink); }
+
+.landing-hero { max-width: 760px; padding: clamp(12px, 3vw, 32px) 0 8px; }
+.landing-kicker { margin: 0 0 12px; color: var(--accent-primary, #ff6b4a); font-size: 11px; font-weight: 800; letter-spacing: 0.14em; }
+.landing-hero h1 { margin: 0 0 16px; font: 800 clamp(32px, 5vw, 56px)/1.06 Manrope, sans-serif; letter-spacing: -0.035em; }
+.landing-sub { margin: 0 0 24px; color: var(--muted); font-size: clamp(15px, 1.5vw, 18px); line-height: 1.6; }
+
+.landing-btn {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+.landing-btn.is-lg { height: 44px; padding: 0 20px; border-radius: 12px; font-size: 13px; }
+.landing-btn.is-primary { border-color: transparent; background: var(--accent-gradient); color: #fff; }
+
+.landing-grid,
+.landing-pricing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.landing-card,
+.landing-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+.landing-card svg { color: var(--accent-primary, #ff6b4a); }
+.landing-card h2 { margin: 4px 0 0; font: 700 17px Manrope, sans-serif; }
+.landing-card p,
+.landing-tier p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+.landing-tier span { color: var(--accent-primary, #ff6b4a); font-size: 10px; font-weight: 800; letter-spacing: 0.14em; }
+.landing-tier strong { font: 800 22px Manrope, sans-serif; }
+.landing-tier.is-featured { border-color: var(--accent-primary, #ff6b4a); }
+
+.landing-footer {
+  margin-top: auto;
+  justify-content: space-between;
+  padding: 16px 0 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+.landing-footer a { color: var(--muted); text-decoration: none; font-weight: 500; }
+.landing-footer a:hover { color: var(--ink); }

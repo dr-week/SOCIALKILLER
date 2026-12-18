@@ -3,8 +3,10 @@ import test from 'node:test'
 import { appHref, viewFromLocation, viewFromSearch } from '../src/features/app-shell/app-navigation.ts'
 import { rankFuzzyItems, scoreFuzzyMatch } from '../src/shared/search/fuzzy-search.ts'
 
-test('opens the launcher by default and maps app IDs to the same site', () => {
-  assert.equal(viewFromSearch(''), 'app-launcher')
+test('opens the landing page by default and maps app IDs to the same site', () => {
+  assert.equal(viewFromSearch(''), 'landing')
+  assert.equal(viewFromSearch('?app=landing'), 'landing')
+  assert.equal(viewFromSearch('?app=home'), 'app-launcher')
   assert.equal(viewFromSearch('?app=connections'), 'connections')
   assert.equal(viewFromSearch('?app=workflows'), 'workflows')
   assert.equal(viewFromSearch('?app=script-studio'), 'script-studio')
@@ -33,7 +35,7 @@ test('keeps audience subviews addressable within the Audience Audit app', () => 
 })
 
 test('rejects unknown mini-app and audience routes to safe defaults', () => {
-  assert.equal(viewFromSearch('?app=missing'), 'app-launcher')
+  assert.equal(viewFromSearch('?app=missing'), 'landing')
   assert.equal(viewFromSearch('?app=audience&view=social-publisher'), 'overview')
 })
 

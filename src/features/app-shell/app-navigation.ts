@@ -1,7 +1,7 @@
 import type { View } from '../../types'
 import { appIdForView, isAudienceView, MINI_APP_ROUTES } from './mini-app-routes.ts'
 
-const defaultView = 'app-launcher'
+const defaultView: View = 'landing'
 
 export function viewFromSearch(search: string): View {
   const params = new URLSearchParams(search)
@@ -18,6 +18,7 @@ export function viewFromLocation(search: string, pathname = '', hash = ''): View
   if (fromQuery !== defaultView || new URLSearchParams(search).has('app')) return fromQuery
   const cleanHash = hash.replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '').toLowerCase()
   if (cleanHash === 'manifesto') return 'manifesto'
+  if (cleanHash === 'home' || cleanHash === 'app') return 'app-launcher'
   const cleanPath = pathname.replace(/\/$/, '').toLowerCase()
   if (cleanPath.endsWith('/manifesto')) return 'manifesto'
   return defaultView

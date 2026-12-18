@@ -34,3 +34,4 @@ export type View =
   | 'brand-assets'
   | 'automations-hub'
   | 'manifesto'
+  | 'landing'

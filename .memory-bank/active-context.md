@@ -1,6 +1,6 @@
 # Active Context
 
-Latest: Shipped **Manifesto** (`/manifesto`, `?app=manifesto`, `#/manifesto`) 8-slide keynote presentation deck (`ManifestoDeck.vue`, `ManifestoAskMetrics.vue`, `manifesto-slides.ts`, `manifesto-deck.scss`) linked quietly in the `MiniAppLauncher.vue` footer, plus backend-free static GitHub Pages bot tools (`static-tools.ts`, `local-queue.ts`, `offline-templates.ts`) and 5-Stage Hybrid SDLC automation (`plan:new`, `kanban:move`, `lockfile:check`).
+Latest: Shipped dedicated **Landing Page** (`LandingPage.vue` at `/` and `?app=landing`, with **Launch Live App** → `?app=home`) + **Manifesto** (`/manifesto`, `?app=manifesto`, `#/manifesto`) 8-slide keynote presentation deck (`ManifestoDeck.vue`, `ManifestoAskMetrics.vue`, `manifesto-slides.ts`, `manifesto-deck.scss`) linked quietly in the footer, plus backend-free static GitHub Pages bot tools (`static-tools.ts`, `local-queue.ts`, `offline-templates.ts`) and 5-Stage Hybrid SDLC automation (`plan:new`, `kanban:move`, `lockfile:check`).
 
 ## Current Focus
 - **Manifesto Deck**: Full-bleed presentation route hides sidebar/topbar, supports keyboard navigation (`←`/`→`/`1–8`/`F`/`Esc`), links verified `dr-week` repos, and persists Slide 8 live pitch numbers in `localStorage`.

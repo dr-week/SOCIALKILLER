@@ -23,7 +23,8 @@ export const MINI_APP_ROUTES = {
   'content-hub': 'content-hub',
   'brand-assets': 'brand-assets',
   'automations-hub': 'automations-hub',
-  manifesto: 'manifesto'
+  manifesto: 'manifesto',
+  landing: 'landing'
 } as const satisfies Record<string, View>
 
 const AUDIENCE_VIEWS: readonly string[] = [

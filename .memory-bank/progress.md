@@ -113,3 +113,4 @@
 - 2026-12-16: Demo Mode bot basics (script/caption/help/thanks) in offline responder; Task Automator uses it; test/offline-responder.test.mjs in bot:smoke.
 - 2026-12-16: Static GitHub bot tools (preflight, plan week, variants, local draft queue) via static-tools.ts + local-queue.ts; tests in bot:smoke.
 - 2026-12-18: Built Manifesto (/manifesto, ?app=manifesto, #/manifesto) 8-slide keynote presentation deck (ManifestoDeck.vue, ManifestoAskMetrics.vue, manifesto-slides.ts, manifesto-deck.scss) linked quietly in MiniAppLauncher.vue footer with unit tests.
+- 2026-12-18: Separated dedicated marketing LandingPage.vue (/) from App (MiniAppLauncher.vue at ?app=home) with Launch App CTA and quiet Manifesto footer link.
