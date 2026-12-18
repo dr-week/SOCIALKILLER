@@ -15,6 +15,11 @@
         <a href="https://github.com/dr-week/SOCIALKILLER/tree/main/scripts" target="_blank" rel="noreferrer" class="sk-btn-ghost">Get Installer</a>
       </div>
       <div class="sk-dl-card">
+        <div class="sk-dl-name">AWS / Cloud / GPU</div>
+        <div class="sk-dl-meta">Node + Ollama / Docker</div>
+        <a href="https://github.com/dr-week/SOCIALKILLER/tree/main/docs/deployment" target="_blank" rel="noreferrer" class="sk-btn-ghost">Deploy Guide</a>
+      </div>
+      <div class="sk-dl-card">
         <div class="sk-dl-name">Android APK</div>
         <div class="sk-dl-meta">Capacitor Mobile App</div>
         <a href="https://github.com/dr-week/SOCIALKILLER/releases" target="_blank" rel="noreferrer" class="sk-btn-ghost">Download APK</a>
