@@ -2,12 +2,18 @@
 import { onMounted, ref, reactive } from 'vue'
 import { useLeads } from './useLeads'
 import LeadCard from './LeadCard.vue'
-import { Plus, Download, RefreshCw } from 'lucide-vue-next'
+import TriggerEditor from './TriggerEditor.vue'
+import TriggerList from './TriggerList.vue'
+import { fetchTriggers, upsertTriggerApi, deleteTriggerApi, type KeywordTrigger } from './triggers-store'
+import { Plus, Download, RefreshCw, Zap } from 'lucide-vue-next'
 import type { Lead } from './leads-api'
 import './leads.scss'
+import './triggers.scss'
 
 const props = defineProps<{ brandId: string; brandName: string }>()
 const { leads, loading, stats, load, add, setStatus, remove, exportCsv } = useLeads(props.brandId)
+const activeTab = ref<'pipeline' | 'triggers'>('pipeline')
+const triggers = ref<KeywordTrigger[]>([])
 
 const columns: Array<{ id: Lead['status']; title: string }> = [
   { id: 'new', title: 'New Leads' },
@@ -29,7 +35,20 @@ async function submitLead() {
   showAddModal.value = false
 }
 
-onMounted(() => load())
+onMounted(async () => {
+  await load()
+  triggers.value = await fetchTriggers(props.brandId)
+})
+
+async function saveTrigger(payload: Omit<KeywordTrigger, 'id' | 'brandId'>) {
+  triggers.value = await upsertTriggerApi(props.brandId, payload)
+}
+async function toggleTrigger(t: KeywordTrigger) {
+  triggers.value = await upsertTriggerApi(props.brandId, { ...t, enabled: !t.enabled })
+}
+async function removeTrigger(id: string) {
+  triggers.value = await deleteTriggerApi(props.brandId, id)
+}
 </script>
 
 <template>
@@ -46,6 +65,9 @@ onMounted(() => load())
         <button class="ui-btn ui-btn--ghost" @click="exportCsv">
           <Download :size="14" /> Export CSV
         </button>
+        <button class="ui-btn ui-btn--ghost" @click="activeTab = activeTab === 'pipeline' ? 'triggers' : 'pipeline'">
+          <Zap :size="14" /> {{ activeTab === 'pipeline' ? 'Triggers' : 'Pipeline' }}
+        </button>
         <button class="ui-btn ui-btn--primary" @click="showAddModal = true">
           <Plus :size="14" /> Add Lead
         </button>
@@ -60,7 +82,12 @@ onMounted(() => load())
       <div class="leads-stat-card"><div class="stat-label">Win Rate</div><div class="stat-val">{{ stats.rate }}%</div></div>
     </div>
 
-    <div class="leads-kanban-board">
+    <div v-if="activeTab === 'triggers'" class="triggers-panel">
+      <TriggerEditor @save="saveTrigger" />
+      <TriggerList :triggers="triggers" @toggle="toggleTrigger" @remove="removeTrigger" />
+    </div>
+
+    <div v-else class="leads-kanban-board">
       <div v-for="col in columns" :key="col.id" class="leads-column">
         <div class="column-header">
           <span>{{ col.title }}</span>

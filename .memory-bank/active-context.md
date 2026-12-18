@@ -1,6 +1,6 @@
 # Active Context
 
-Latest: Resolved PR #17 merge conflicts with `main`, fixed `test/bots-client.test.mjs` `.ts` import (`bot-offline-responder.ts`), patched high/critical `npm audit` vulnerabilities (`vite`, `tar`, `cross-spawn`), synced `pnpm-lock.yaml` + `package-lock.json`, and verified all gates (`pnpm gate`, `test:backend`, `test:bots`, `bot:smoke`, `test:app-navigation`, `sdlc:check`, `security:check`).
+Latest: Sprint 1 complete — added 5-width responsive & keyboard accessibility rules (`_responsive-a11y.scss`, `Esc` drawer/modal close in `App.vue`, `specs/responsive-audit.md`) and Phase 5 Keyword Trigger UI in Leads (`triggers-store.ts`, `TriggerList.vue`, `TriggerEditor.vue`, `/api/triggers`, `mcp-tools.ts` `match_keyword_trigger`, `test/triggers.test.mjs`).
 Also integrated `origin/main` anti-duplication (`pnpm index:modules`, `pnpm check:dupes`), compact `pnpm gate`, Phase 1 Agentic Orchestration, and Phase 2 Script Engine v2.
 
 ## Current Focus

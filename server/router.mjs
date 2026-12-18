@@ -7,6 +7,7 @@ import { handleAuthRoutes } from './routes/auth-routes.mjs'
 import { handleBotRoutes } from './bots/bot-routes.mjs'
 import { createInboxRoutes } from './routes/inbox-routes.mjs'
 import { handleLeadsRoutes } from './routes/leads-routes.mjs'
+import { handleTriggersRoutes } from './routes/triggers-routes.mjs'
 import { handleDevRoutes } from './routes/dev-routes.mjs'
 import { handleUnfollowLogRoutes } from './routes/unfollow-log-routes.mjs'
 import { assistantService } from './assistant/assistant-service.mjs'
@@ -88,6 +89,8 @@ export async function routeRequest(req, res) {
 
   const handledLeads = await handleLeadsRoutes(req, res, url, json)
   if (handledLeads) return
+
+  if (await handleTriggersRoutes(req, res, url, json)) return
 
   // 2. Delegate Instagram Profile, Follower Relationship & Sync Routes
   const handledInstagram = await handleInstagramRoutes(req, res, url, json)

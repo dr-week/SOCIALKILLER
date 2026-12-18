@@ -1,0 +1,29 @@
+// Global 5-width responsive & keyboard accessibility rules
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-primary, #54d6ee);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .ui-btn,
+  .icon-btn,
+  button[aria-label] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .app-shell .content-wrap {
+    padding-inline: 0.75rem;
+  }
+}

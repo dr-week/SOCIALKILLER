@@ -51,6 +51,18 @@ const TOOLS: Record<string, BotTool> = {
       return { proposedShiftPct: Number(args.shiftPct), mode: 'paper-trade', status: 'queued_for_approval' }
     },
   },
+  match_keyword_trigger: {
+    name: 'match_keyword_trigger',
+    description: 'Matches an incoming message against configured keyword triggers (PRICE, INFO, LINK, HIRE, DEMO).',
+    requiresApproval: false,
+    schema: { text: { type: 'string', required: true }, brandId: { type: 'string', required: false } },
+    async run(args) {
+      const { loadLocalTriggers, matchKeywordTrigger } = await import('../../leads/triggers-store.ts')
+      const list = loadLocalTriggers(String(args.brandId || 'default'))
+      const hit = matchKeywordTrigger(String(args.text || ''), list)
+      return hit ? { matched: true, keyword: hit.keyword, action: hit.action, replyTemplate: hit.replyTemplate } : { matched: false }
+    },
+  },
 }
 
 export function getBotTool(name: string): BotTool | undefined {

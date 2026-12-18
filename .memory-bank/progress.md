@@ -122,3 +122,4 @@
 - 2026-12-18: Separated dedicated marketing LandingPage.vue (/) from App (MiniAppLauncher.vue at ?app=home) with Launch App CTA and quiet Manifesto footer link.
 - 2026-12-18: Upgraded BotsWorkspace with BotLocalQueueBar (export JSON, pre-flight, sync, clear), action chips, and topic-aware tool-registry.
 - 2026-12-18: Sprint 0 Unblock — resolved PR #17 merge conflicts with `main`, fixed `bot-offline-responder.ts` `.ts` import for `test:bots`, patched `npm audit --audit-level=high` vulnerabilities (`vite`, `tar`, `cross-spawn`), and synced lockfiles.
+- 2026-12-18: Sprint 1 — added 5-width responsive/a11y rules (`_responsive-a11y.scss`, `Esc` close in `App.vue`, `specs/responsive-audit.md`) and Phase 5 Keyword Trigger UI in Leads (`triggers-store.ts`, `TriggerList.vue`, `TriggerEditor.vue`, `triggers-routes.mjs`, `mcp-tools.ts`, `test/triggers.test.mjs`).

@@ -5,6 +5,7 @@ import Aura from '@primevue/themes/aura'
 import { autoAnimatePlugin } from '@formkit/auto-animate/vue'
 import App from './App.vue'
 import './styles.scss'
+import './styles/_responsive-a11y.scss'
 
 createApp(App)
   .use(PrimeVue, { theme: { preset: Aura } })

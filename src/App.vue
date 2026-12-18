@@ -54,6 +54,7 @@ function handleSearchSubmit(query: string) {
   <div
     class="app-shell"
     :class="{ 'app-shell--collapsed': sidebarCollapsed, 'app-shell--presentation': activeView === 'manifesto' || activeView === 'landing' }"
+    @keydown.esc="menuOpen = false; showProfileModal = false"
     :data-theme="currentTheme"
     :data-accent="currentAccent"
     :data-active-visual="activeMiniApp?.visual"
