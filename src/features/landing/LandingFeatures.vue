@@ -1,11 +1,8 @@
 <template>
-  <section id="features" class="sk-section">
-    <h2 class="sk-sec-title">Everything your team needs.</h2>
-    <p class="sk-sec-sub">Pick a workflow.</p>
-
+  <LandingSection id="features" title="Everything your team needs." subtitle="Pick a workflow.">
     <div class="sk-tabs" role="tablist">
       <button
-        v-for="tab in TABS"
+        v-for="tab in FEATURE_TABS"
         :key="tab.id"
         type="button"
         role="tab"
@@ -24,44 +21,15 @@
         <span v-for="p in current.points" :key="p" class="sk-pill-item">{{ p }}</span>
       </div>
     </div>
-  </section>
+  </LandingSection>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { vMotion } from '../../shared/motion/surfaces'
-
-const TABS = [
-  {
-    id: 'calendar',
-    label: 'Calendar',
-    title: '29-Day Visual Queue',
-    desc: 'Pick your best posting times across Instagram, LinkedIn, YouTube Shorts, and X.',
-    points: ['Auto Best Times', 'Brand Spaces', 'No Double-Posts'],
-  },
-  {
-    id: 'assistants',
-    label: 'Assistants',
-    title: 'Built-In Helpers',
-    desc: 'Draft posts, find hashtags, and check rules—then wait for your tap before anything goes live.',
-    points: ['1-Tap Approval', 'Brand Voice', 'Live Preview'],
-  },
-  {
-    id: 'scripts',
-    label: 'Scripts',
-    title: 'Hooks That Land',
-    desc: 'Get 8 fresh opening lines for every idea and flag risky claims before you hit publish.',
-    points: ['8 Hook Ideas', 'Claim Check', 'Any Industry'],
-  },
-  {
-    id: 'ads',
-    label: 'Ads',
-    title: 'Safe Ad Budgets',
-    desc: 'Test budget changes safely with built-in spending limits so you never overspend.',
-    points: ['15% Max Shift', 'Spend Guard', 'Clear ROI'],
-  },
-]
+import LandingSection from './LandingSection.vue'
+import { FEATURE_TABS } from './landing-data'
 
 const active = ref('calendar')
-const current = computed(() => TABS.find(t => t.id === active.value) || TABS[0])
+const current = computed(() => FEATURE_TABS.find(t => t.id === active.value) || FEATURE_TABS[0])
 </script>
