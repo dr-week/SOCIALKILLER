@@ -53,7 +53,7 @@ function handleSearchSubmit(query: string) {
   <TooltipProvider :delay-duration="220">
   <div
     class="app-shell"
-    :class="{ 'app-shell--collapsed': sidebarCollapsed }"
+    :class="{ 'app-shell--collapsed': sidebarCollapsed, 'app-shell--presentation': activeView === 'manifesto' }"
     :data-theme="currentTheme"
     :data-accent="currentAccent"
     :data-active-visual="activeMiniApp?.visual"
@@ -61,6 +61,7 @@ function handleSearchSubmit(query: string) {
   >
     <div class="ambient-backdrop" aria-hidden="true"></div>
     <AppSidebar
+      v-if="activeView !== 'manifesto'"
       v-model:activeView="activeView"
       v-model:menuOpen="menuOpen"
       :collapsed="sidebarCollapsed"
@@ -84,7 +85,7 @@ function handleSearchSubmit(query: string) {
 
     <main class="main-area">
       <AppTopbar
-        v-if="activeView !== 'app-launcher'"
+        v-if="activeView !== 'app-launcher' && activeView !== 'manifesto'"
         v-model:menuOpen="menuOpen"
         v-model:searchQuery="search"
         :has-data="followers.length > 0 || following.length > 0"
@@ -95,7 +96,7 @@ function handleSearchSubmit(query: string) {
         @select-brand="selectBrand"
         @create-brand="createCompanyWorkspace"
       />
-      <div class="content-wrap" :class="{ 'content-wrap--bleed': activeView === 'bots' }">
+      <div class="content-wrap" :class="{ 'content-wrap--bleed': activeView === 'bots' || activeView === 'manifesto' }">
         <BrandProfileModal
           v-if="showProfileModal"
           :brand="activeBrand"

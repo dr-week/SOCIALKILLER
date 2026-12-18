@@ -23,6 +23,7 @@ const SocialPublisher = defineAsyncComponent(() => import('../../components/Soci
 const CommunityInbox = defineAsyncComponent(() => import('../../components/CommunityInbox.vue'))
 const CreativeHub = defineAsyncComponent(() => import('../../components/CreativeHub.vue'))
 const ProfileScanner = defineAsyncComponent(() => import('../../components/ProfileScanner.vue'))
+const ManifestoDeck = defineAsyncComponent(() => import('../manifesto/ManifestoDeck.vue'))
 
 const props = defineProps<{ controller: AppController }>()
 const emit = defineEmits<{ (event: 'open-profile'): void }>()
@@ -54,6 +55,11 @@ watch(activeView, (nextView, prevView) => {
       @select-brand="selectBrand"
       @create-brand="createCompanyWorkspace"
       @toggle-menu="menuOpen = !menuOpen"
+    />
+    <ManifestoDeck
+      v-else-if="activeView === 'manifesto'"
+      @exit="activeView = 'app-launcher'"
+      @open-bots="activeView = 'bots'"
     />
     <SocialPublisher
       v-else-if="activeView === 'social-publisher'"

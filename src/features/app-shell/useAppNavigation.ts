@@ -1,9 +1,10 @@
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import type { View } from '../../types'
-import { appHref, viewFromSearch } from './app-navigation'
+import { appHref, viewFromLocation } from './app-navigation'
 
 export function useAppNavigation() {
-  const activeView = ref<View>(viewFromSearch(window.location.search))
+  const currentView = () => viewFromLocation(window.location.search, window.location.pathname, window.location.hash)
+  const activeView = ref<View>(currentView())
   let restoringHistory = false
 
   watch(activeView, view => {
@@ -16,11 +17,17 @@ export function useAppNavigation() {
 
   function restoreView() {
     restoringHistory = true
-    activeView.value = viewFromSearch(window.location.search)
+    activeView.value = currentView()
     restoringHistory = false
   }
 
-  onMounted(() => window.addEventListener('popstate', restoreView))
-  onUnmounted(() => window.removeEventListener('popstate', restoreView))
+  onMounted(() => {
+    window.addEventListener('popstate', restoreView)
+    window.addEventListener('hashchange', restoreView)
+  })
+  onUnmounted(() => {
+    window.removeEventListener('popstate', restoreView)
+    window.removeEventListener('hashchange', restoreView)
+  })
   return { activeView }
 }

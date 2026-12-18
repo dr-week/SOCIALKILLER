@@ -1,11 +1,11 @@
 # Active Context
 
-Latest: Shipped 5-Stage Hybrid SDLC (`specs/KANBAN.md` WIP `<=2`, `pnpm sdlc:check`, `pnpm sdlc:triage`, `.github/skills/hybrid-sdlc/SKILL.md`, ADR `0002`) + zero-clutter ecosystem micro-modules (`cc0-asset-hub.mjs` + `Cc0AssetSearchBar.vue` in Content Studio, `audio-dsp-filters.mjs`, `director/cast-lock.mjs`, `contact-sheet-qc.mjs` `3x2` Vision QC saving 83% tokens, `social-pulse-watcher.mjs` 30-day HN/Reddit pulse, and `CLI-Anything` `sdlc` / `cast-audit` commands).
+Latest: Shipped **Manifesto** (`/manifesto`, `?app=manifesto`, `#/manifesto`) 8-slide keynote presentation deck (`ManifestoDeck.vue`, `ManifestoAskMetrics.vue`, `manifesto-slides.ts`, `manifesto-deck.scss`) linked quietly in the `MiniAppLauncher.vue` footer, plus backend-free static GitHub Pages bot tools (`static-tools.ts`, `local-queue.ts`, `offline-templates.ts`) and 5-Stage Hybrid SDLC automation (`plan:new`, `kanban:move`, `lockfile:check`).
 
 ## Current Focus
-- Hybrid SDLC enforces `specs/<feature>.md` contracts, `WIP <= 2` Kanban isolation, `dev` branch CI verification, and SQLite `bot_crashes` → Backlog triage.
-- Closed-loop Content Engine + Content Studio CC0 Asset Finder run online and gracefully fall back to static GitHub Pages Demo Mode.
-- Bots chat (`Ollama → Gemini → WebLLM`) and Google Sign-In (`(userId, brandId)` tenancy) active.
+- **Manifesto Deck**: Full-bleed presentation route hides sidebar/topbar, supports keyboard navigation (`←`/`→`/`1–8`/`F`/`Esc`), links verified `dr-week` repos, and persists Slide 8 live pitch numbers in `localStorage`.
+- **Hybrid SDLC**: Enforces `specs/<feature>.md` contracts, `WIP <= 2` Kanban isolation, `dev` branch CI verification, and SQLite `bot_crashes` → Backlog triage.
+- **Static & Online Parity**: Content Engine, CC0 Asset Finder, Bots chat (`Ollama → Gemini → WebLLM → Static Tools`), and Google Sign-In (`(userId, brandId)` tenancy) work online and in GitHub Pages Demo Mode.
 - Zero-token `.memory-bank/` and `post-commit` logging active.
 
 ## Known Open Items

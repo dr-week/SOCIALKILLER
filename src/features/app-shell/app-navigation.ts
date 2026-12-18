@@ -13,11 +13,22 @@ export function viewFromSearch(search: string): View {
   return requestedView && isAudienceView(requestedView) ? requestedView : 'overview'
 }
 
+export function viewFromLocation(search: string, pathname = '', hash = ''): View {
+  const fromQuery = viewFromSearch(search)
+  if (fromQuery !== defaultView || new URLSearchParams(search).has('app')) return fromQuery
+  const cleanHash = hash.replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '').toLowerCase()
+  if (cleanHash === 'manifesto') return 'manifesto'
+  const cleanPath = pathname.replace(/\/$/, '').toLowerCase()
+  if (cleanPath.endsWith('/manifesto')) return 'manifesto'
+  return defaultView
+}
+
 export function appHref(view: View, currentHref: string): string {
   const url = new URL(currentHref)
   const appId = appIdForView(view)
   url.searchParams.set('app', appId)
   if (appId === 'audience' && view !== 'overview') url.searchParams.set('view', view)
   else url.searchParams.delete('view')
+  if (url.hash.replace(/^#\/?/, '').toLowerCase() === 'manifesto' && view !== 'manifesto') url.hash = ''
   return `${url.pathname}${url.search}${url.hash}`
 }
