@@ -1,6 +1,6 @@
 # Active Context
 
-Latest: Phase 2 Script Engine v2 done on dev (brand-agnostic 8-hook scorer, 3-way claim validator, pipeline). Next: Phase 3 (triggers, slot bandit, lead capture, Telegram approval bot, rich approval card).
+Latest: Modular auto-docs done on dev (docs/modules/INDEX.md via pnpm docs:gen Latest: Phase 2 Script Engine v2 done on dev (brand-agnostic 8-hook scorer, 3-way claim validator, pipeline). Next: Phase 3 (triggers, slot bandit, lead capture, Telegram approval bot, rich approval card). prebuild). Next: Shipping/showcase website or Phase 3.
 
 ## Current Focus
 - Bots chat works both online (`/api/bots/chat` → `Ollama → Gemini → tools`) and on static GitHub Pages (`WebLLM` / local `BYOK` Gemini key / `bot-offline-responder.ts`).

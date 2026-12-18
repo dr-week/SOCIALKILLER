@@ -102,3 +102,5 @@
 - 2026-12-17 07:45 — Phase 1 Agentic Orchestration (`src/features/bots/orchestration/`): `agent-cards.ts`, `mcp-tools.ts`, `tool-gateway.ts` (4-step cap, ±15% budget guard, HITL pause), `tier-router.ts`, `dual-memory.ts`, `AgentTraceCard.vue` in `BotMessageCard.vue`, `bot-turn.ts` routing, and `workers/chat-proxy/provider-router.ts` tier headers.
 
 - 2026-12-17 10:25 — Phase 2 Script Engine v2 (`server/content-engine/`): brand-agnostic `hook-scorer.mjs` (8 hooks), `claim-validator.mjs` (3-way risk router: `auto_approve | human_required | blocked`), `script-package-pipeline.mjs` (<=2 loops), and `content-engine.test.mjs` (3/3 pass).
+
+- 2026-12-17 22:36 — Auto-generated modular docs (`scripts/gen-modular-docs.mjs`, `pnpm docs:gen`, wired into `prebuild`): outputs `docs/modules/INDEX.md` + 5 module docs (`bots.md`, `content-engine.md`, `server.md`, `workers.md`, `sdlc.md`).

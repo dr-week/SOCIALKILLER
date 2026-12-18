@@ -1,0 +1,73 @@
+# SDLC, Gates & Automation
+
+Source: `scripts/`
+
+- `scripts/agent-eval/harness-core.mjs`
+- `scripts/agent-eval/run-evals.mjs`
+- `scripts/agent-eval/scenarios/ads-buying-scenarios.mjs`
+- `scripts/agent-eval/scenarios/advanced-orchestration-scenarios.mjs` — Advanced orchestration, quantum-inspired optimization, and free-tier failover scenarios
+- `scripts/agent-eval/scenarios/assistant-scenarios.mjs`
+- `scripts/agent-eval/scenarios/content-cli-scenarios.mjs`
+- `scripts/agent-eval/scenarios/persistence-scheduler-scenarios.mjs`
+- `scripts/agent-eval/scenarios/security-orchestration-scenarios.mjs`
+- `scripts/agent-eval/scenarios/workflow-visual-scenarios.mjs`
+- `scripts/assets/catalog-validator.mjs`
+- `scripts/assets/validate-catalog.mjs`
+- `scripts/auto-post.mjs` — Randomized promo post generator -> FollowDesk queue (browser-fill mode, nothing is auto-su
+- `scripts/branding/generate-assets.mjs`
+- `scripts/check-dupes.mjs` — Fails only on NEW jscpd clones vs scripts/jscpd-baseline.json. Use --update-baseline to ac
+- `scripts/check-file-size.mjs`
+- `scripts/check-google-auth.mjs`
+- `scripts/cli-anything/socialkiller-cli.ts`
+- `scripts/context-check.mjs`
+- `scripts/dev-supervisor.ts`
+- `scripts/diagnostics.mjs`
+- `scripts/docs-audit.mjs`
+- `scripts/find-docs.mjs`
+- `scripts/gate.mjs` — Compact gate runner: one line per gate, trimmed failures, 2-attempt cap. Usage: pnpm gate 
+- `scripts/gen-modular-docs.mjs` — Auto-generates modular AI-readable docs under docs/modules/ (<150 LOC each).
+- `scripts/gen-module-index.mjs` — Generates .memory-bank/module-index.md: file path + exported signatures only.
+- `scripts/lint.mjs`
+- `scripts/log-commit.mjs`
+- `scripts/modularity-plan.mjs`
+- `scripts/monolith-audit.mjs`
+- `scripts/native-host.mjs` — Chrome Native Messaging host: starts the FollowDesk app if it is not already running.
+- `scripts/package-extension.mjs`
+- `scripts/port-arbiter.mjs`
+- `scripts/repo-map.mjs`
+- `scripts/runtime/instance-registry.mjs`
+- `scripts/runtime/runtime-discovery.mjs`
+- `scripts/runtime/runtime-identity.mjs`
+- `scripts/security-check.mjs`
+- `scripts/setup-hooks.mjs`
+- `scripts/social/adapters/buffer-builder.ts`
+- `scripts/social/adapters/buffer.ts`
+- `scripts/social/adapters/discord-builder.ts`
+- `scripts/social/adapters/discord.ts`
+- `scripts/social/adapters/github-builder.ts`
+- `scripts/social/adapters/github.ts`
+- `scripts/social/adapters/linkedin-builder.ts`
+- `scripts/social/adapters/linkedin.ts`
+- `scripts/social/adapters/reddit-builder.ts`
+- `scripts/social/adapters/reddit.ts`
+- `scripts/social/adapters/telegram-builder.ts`
+- `scripts/social/adapters/telegram.ts`
+- `scripts/social/adapters/twitter-oauth.ts`
+- `scripts/social/adapters/twitter.ts`
+- `scripts/social/broadcast.ts`
+- `scripts/social/cli-args.ts`
+- `scripts/social/cli-runner.ts`
+- `scripts/social/config.ts`
+- `scripts/social/env-parser.ts`
+- `scripts/social/index.ts`
+- `scripts/social/presets.ts`
+- `scripts/social/readiness.ts`
+- `scripts/social/sync-client.ts`
+- `scripts/social/types.ts`
+- `scripts/social/utils.ts`
+- `scripts/split-doc.mjs`
+- `scripts/task-status.mjs`
+- `scripts/uiux/check-plan.mjs`
+- `scripts/uiux/generate-mini-app-art.mjs`
+- `scripts/uiux/ui-hygiene-check.mjs`
+- `scripts/updater/github-updater.mjs`
