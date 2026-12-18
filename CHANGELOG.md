@@ -1,17 +1,14 @@
 # Changelog
 
-## 2026-11-05
+## [0.2.1] - 2026-12-18
 
-- Moved audience navigation, filtering, sorting, and pagination from `src/App.vue` into `src/composables/useAudienceNavigation.ts`.
-- Added competitive product/UX research, reusable-project and license review, architecture overview, integration documentation, and a phased development task list.
-- Migrated LinkedIn text publishing from `/v2/ugcPosts` to the versioned `/rest/posts` API and record its confirmed response ID.
-- Added LinkedIn API and dispatch tests for payload/headers, confirmed IDs, invalid author URNs, permission failures, and explicit manual handoff.
-- Split the root app shell into controller, action and drawer composables, page header, and workspace content modules.
-- Added the agency operating-system inventory, workflow competitor comparison, platform capability matrix, and phased modular architecture/infrastructure plan.
-- Immediate publishing now requires a successful per-channel connection check in the current publisher session; editing credentials or reloading channel state clears the check.
-- Split the large platform feed preview into a focused body component and four stylesheet modules; all extracted files remain under the 150-line hard ceiling.
-- Split the video script studio into an input component, output component, and namespaced style modules; all source files remain under 150 lines.
-- Split SQLite startup from publishing, scheduler, brand, vault, topic, and generated-draft repositories; preserved the existing service interface.
-- Split shared publisher layout and control styles into dedicated files under 150 lines and updated all publisher imports.
-- Split the publisher news/remodel workflow into focused state and UI modules under the 150-line ceiling.
-- Split the extension service worker into lifecycle, queue, dispatch, logging, and runtime-message modules; preserved its Manifest V3 entry point and response contracts.
+### Added
+- **Landing & Manifesto**: Dedicated `LandingPage.vue` (`/`) + 8-slide `ManifestoDeck.vue` (`/manifesto`, `?app=manifesto`).
+- **Unified Bot ↔ Internal Apps MCP Bridge**: `internal-app-tools.ts`, `mcp-tools.ts`, and `/api/bots/tools` (`internal-apps-bridge.mjs`) with Demo Mode fallback.
+- **Keyword Trigger UI (Phase 5)**: `triggers-store.ts`, `TriggerEditor.vue`, `TriggerList.vue`, and `/api/triggers` (`triggers-routes.mjs`).
+- **Advanced Automation (Phase 10)**: 1-click HITL-safe presets (`automation-presets.ts`, `AutomationPresetBar.vue`) with `localStorage` fallback.
+- **Social & Inbox**: `queue-status-store.ts` (`20m–29d` Meta window), `SocialQueuePills.vue`, `intent-classifier.ts`, and `InboxIntentBar.vue`.
+- **Deployment & Accessibility**: `vercel.json` SPA rewrite and `_responsive-a11y.scss` (`44px` mobile tap targets, `:focus-visible`, `Esc` drawer close).
+
+### Fixed
+- Resolved PR #17 merge conflicts with `main`, fixed `test/bots-client.test.mjs` `.ts` import, and patched high/critical `npm audit` dependencies.
