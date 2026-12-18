@@ -8,19 +8,22 @@ export interface BotTool {
 const TOOLS: Record<string, BotTool> = {
   lookup_hashtag_clusters: {
     name: 'lookup_hashtag_clusters',
-    description: 'Returns danger.labs 3–5 niche hashtags for a topic.',
+    description: 'Returns 3–5 niche hashtags for a topic.',
     requiresApproval: false,
     async run(args) {
-      const topic = String(args.topic || 'general')
-      return { topic, hashtags: ['#dangerlabs', '#indiecreator', '#buildinpublic', '#creativeops'] }
+      const topic = String(args.topic || 'general').toLowerCase()
+      const cluster = /ai|bot|auto/.test(topic)
+        ? ['#CreativeOps', '#SocialAutomation', '#AIWorkflow', '#IndieStudio', '#DangerLabs']
+        : ['#BrandDesign', '#ContentStudio', '#GrowthSystems', '#CreatorTools', '#DangerLabs']
+      return { topic, hashtags: cluster }
     },
   },
   check_posting_slots: {
     name: 'check_posting_slots',
-    description: 'Checks next available posting slot within the 29-day Meta window.',
+    description: 'Checks next available posting slots within the 20m–29d Meta window.',
     requiresApproval: false,
     async run() {
-      return { nextSlot: 'Tomorrow 18:30 IST', windowDaysRemaining: 29 }
+      return { nextSlots: ['Today 18:30 IST', 'Tomorrow 09:00 IST'], minMinutesAhead: 20, windowDaysRemaining: 29 }
     },
   },
   publish_post: {

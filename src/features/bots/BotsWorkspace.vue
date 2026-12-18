@@ -75,12 +75,13 @@
             :key="m.id"
             :msg="m"
             :botName="activeBot.name"
-            :followUps="['List my automations', 'Open browser on LinkedIn', 'Run Pre-Flight']"
+            :followUps="['Plan 7 Days', 'A/B Variants', 'Queue Draft', 'Run Pre-Flight']"
             @followUp="send($event)"
           />
         </div>
       </div>
 
+      <BotLocalQueueBar :refresh-key="messages.length" @preflight="send($event)" />
       <BotApprovalCard :pending="hitl.pending.value" @approve="hitl.approveAction()" @reject="hitl.rejectAction()" />
 
       <BotComposer
@@ -118,6 +119,7 @@ import BotsDrawer from './BotsDrawer.vue'
 import BotMessageCard from './BotMessageCard.vue'
 import BotRuntimeBar from './BotRuntimeBar.vue'
 import BotApprovalCard from './BotApprovalCard.vue'
+import BotLocalQueueBar from './BotLocalQueueBar.vue'
 import BotComposer from './BotComposer.vue'
 import CreateBotModal from './CreateBotModal.vue'
 import BotBrowserViewport from './viewport/BotBrowserViewport.vue'

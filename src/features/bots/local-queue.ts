@@ -20,3 +20,13 @@ export function queueDraft(text: string): QueuedDraft {
 export function exportQueueJson(): string {
   return JSON.stringify(readQueue(), null, 2)
 }
+
+export function removeDraft(id: string): QueuedDraft[] {
+  const next = readQueue().filter((d) => d.id !== id)
+  store()?.setItem(KEY, JSON.stringify(next))
+  return next
+}
+
+export function clearQueue(): void {
+  store()?.removeItem(KEY)
+}
