@@ -104,3 +104,5 @@
 - 2026-12-17 10:25 — Phase 2 Script Engine v2 (`server/content-engine/`): brand-agnostic `hook-scorer.mjs` (8 hooks), `claim-validator.mjs` (3-way risk router: `auto_approve | human_required | blocked`), `script-package-pipeline.mjs` (<=2 loops), and `content-engine.test.mjs` (3/3 pass).
 
 - 2026-12-17 22:36 — Auto-generated modular docs (`scripts/gen-modular-docs.mjs`, `pnpm docs:gen`, wired into `prebuild`): outputs `docs/modules/INDEX.md` + 5 module docs (`bots.md`, `content-engine.md`, `server.md`, `workers.md`, `sdlc.md`).
+
+- 2026-12-17 22:42 — Showcase & Download Website (`src/features/landing/`): dark-mode minimalist `LandingPage.vue`, `LandingNav.vue` (centered pill), `LandingHero.vue` (orbital lines + rotating capability text + glass preview), `LandingFeatures.vue` (4-tab progressive disclosure), `LandingDownloads.vue` (Web/Windows/Android/Chrome), wired into `src/App.vue`.

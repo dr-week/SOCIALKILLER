@@ -6,12 +6,19 @@ import AppTopbar from './components/AppTopbar.vue'
 import BrandProfileModal from './components/BrandProfileModal.vue'
 import AppWorkspaceContent from './features/app-shell/AppWorkspaceContent.vue'
 import UiToastHost from './shared/ui/UiToastHost.vue'
+import LandingPage from './features/landing/LandingPage.vue'
 import { rankFuzzyItems } from './shared/search/fuzzy-search'
 import { appIdForView } from './features/app-shell/mini-app-routes'
 import { APP_NAVIGATION } from './features/app-shell/mini-apps'
 import { useAppController } from './features/app-shell/useAppController'
 import { useDemoMode } from './domain/demo-mode'
 import './shared/motion/motion.scss'
+
+const showLanding = ref(localStorage.getItem('socialkiller_entered_app') !== '1')
+function enterApp() {
+  showLanding.value = false
+  try { localStorage.setItem('socialkiller_entered_app', '1') } catch {}
+}
 
 const { isDemoMode } = useDemoMode()
 const demoDismissed = ref(false)
@@ -51,7 +58,9 @@ function handleSearchSubmit(query: string) {
 
 <template>
   <TooltipProvider :delay-duration="220">
+  <LandingPage v-if="showLanding" @launch="enterApp" />
   <div
+    v-else
     class="app-shell"
     :class="{ 'app-shell--collapsed': sidebarCollapsed }"
     :data-theme="currentTheme"
