@@ -3,6 +3,7 @@ import { getSessionUser } from '../auth/google-oauth.mjs'
 import { createBotTelemetryRepo } from './telemetry/bot-telemetry-repo.mjs'
 import { controlBrowserSession, getOrCreateBrowserSession } from './browser/browser-session.mjs'
 import { createBotOrchestrator } from './bot-orchestrator.mjs'
+import { handleInternalAppsBridge } from './tools/internal-apps-bridge.mjs'
 
 export function createBotRoutes({ database = db, rootDir = process.cwd(), aiRouter } = {}) {
   const telemetry = createBotTelemetryRepo(database, { rootDir })
@@ -11,6 +12,7 @@ export function createBotRoutes({ database = db, rootDir = process.cwd(), aiRout
   return async function handleBotRoutes({ req, res, url, json, readJsonBody }) {
     const path = url.pathname
     if (!path.startsWith('/api/bots')) return false
+    if (await handleInternalAppsBridge(req, res, url, json, () => readJsonBody(req).catch(() => ({})))) return true
 
     const sessionUser = getSessionUser(req)
 

@@ -2,7 +2,7 @@
 
 Run `pnpm docs:gen` (also runs on `prebuild`) to refresh.
 
-- [Bots & Agentic Orchestration](./bots.md) (`src/features/bots/`, 33 files)
+- [Bots & Agentic Orchestration](./bots.md) (`src/features/bots/`, 34 files)
 - [Script Engine v2](./content-engine.md) (`server/content-engine/`, 3 files)
 - [Backend API & Routes](./server.md) (`server/routes/`, 34 files)
 - [Edge Chat Proxy](./workers.md) (`workers/chat-proxy/`, 1 files)

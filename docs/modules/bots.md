@@ -26,6 +26,7 @@ Source: `src/features/bots/`
 - `src/features/bots/orchestration/AgentTraceCard.vue`
 - `src/features/bots/orchestration/agent-cards.ts`
 - `src/features/bots/orchestration/dual-memory.ts`
+- `src/features/bots/orchestration/internal-app-tools.ts`
 - `src/features/bots/orchestration/mcp-tools.ts`
 - `src/features/bots/orchestration/tier-router.ts`
 - `src/features/bots/orchestration/tool-gateway.ts`

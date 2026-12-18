@@ -1,3 +1,5 @@
+import { INTERNAL_APP_TOOLS } from './internal-app-tools'
+
 export interface ToolParamSchema {
   type: 'string' | 'number' | 'boolean'
   required?: boolean
@@ -14,6 +16,7 @@ export interface BotTool {
 }
 
 const TOOLS: Record<string, BotTool> = {
+  ...INTERNAL_APP_TOOLS,
   lookup_hashtag_clusters: {
     name: 'lookup_hashtag_clusters',
     description: 'Returns danger.labs 3–5 niche hashtags for a topic.',
