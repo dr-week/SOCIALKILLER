@@ -4,11 +4,13 @@
     <main class="sk-main">
       <LandingHero @launch="$emit('launch')" />
       <LandingFeatures />
+      <LandingHowItWorks />
+      <LandingStory />
       <LandingDownloads @launch="$emit('launch')" />
     </main>
     <footer class="sk-footer">
-      <span>SOCIALKILLER · Simple social &amp; ad management</span>
-      <button type="button" class="sk-link-btn" @click="$emit('launch')">Open Web App →</button>
+      <span>SOCIALKILLER by Danger.Labs · Goa</span>
+      <button type="button" class="sk-link-btn" @click="$emit('launch')">Try Live Demo →</button>
     </footer>
   </div>
 </template>
@@ -17,6 +19,8 @@
 import LandingNav from './LandingNav.vue'
 import LandingHero from './LandingHero.vue'
 import LandingFeatures from './LandingFeatures.vue'
+import LandingHowItWorks from './LandingHowItWorks.vue'
+import LandingStory from './LandingStory.vue'
 import LandingDownloads from './LandingDownloads.vue'
 import './landing.scss'
 

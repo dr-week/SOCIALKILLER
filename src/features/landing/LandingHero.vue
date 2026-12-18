@@ -6,15 +6,15 @@
     <div v-motion="'floatUp'" class="sk-hero-copy">
       <div :key="activeCap" v-motion="'floatUp'" class="sk-cap-pill">{{ activeCap }}</div>
       <h1 class="sk-hero-title">
-        One calm place for<br />
-        <span>all your social.</span>
+        One desk.<br />
+        <span>Zero client bleed.</span>
       </h1>
       <p class="sk-hero-sub">
-        Write, schedule, and grow across Instagram, LinkedIn, YouTube, and ads—without the busywork.
+        Separate rooms per brand. Built light, runs instant, and audited under 150 lines per file.
       </p>
       <div class="sk-hero-actions">
         <button type="button" class="sk-btn-primary sk-btn-lg" @click="$emit('launch')">
-          Open Web App
+          Try Live Demo
         </button>
         <a href="#downloads" class="sk-btn-ghost">Download</a>
       </div>
@@ -43,7 +43,7 @@ import { vMotion } from '../../shared/motion/surfaces'
 
 defineEmits<{ (e: 'launch'): void }>()
 
-const CAPS = ['Plan your week', 'Approve in one tap', 'Grow every channel', 'Keep ad spend safe']
+const CAPS = ['Separate rooms per brand.', 'Built light. Runs instant.', 'Every kilobyte earns its place.']
 const idx = ref(0)
 const activeCap = ref(CAPS[0])
 let timer: ReturnType<typeof setInterval> | null = null
