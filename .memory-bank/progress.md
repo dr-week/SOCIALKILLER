@@ -126,3 +126,4 @@
 - 2026-12-18: Added `vercel.json` (`pnpm build`, `dist`, SPA rewrite) for Vercel deployment alongside GitHub Pages.
 - 2026-12-18: Phase 10 Advanced Automation — added 1-click HITL-safe presets (`automation-presets.ts`, `AutomationPresetBar.vue`) with Demo Mode `localStorage` fallback in `AutomationStudioWorkspace.vue` and `test/automation-presets.test.mjs`.
 - 2026-12-18: Connected all internal mini-apps to Bot via MCP (`internal-app-tools.ts`, `mcp-tools.ts`) and `/api/bots/tools` bridge (`internal-apps-bridge.mjs`, `bot-routes.mjs`, `test/internal-app-tools.test.mjs`).
+- 2026-12-18: Sprint 2 — added Social queue lifecycle (`queue-status-store.ts`, `SocialQueuePills.vue`, `test/social-queue-status.test.mjs`) and Inbox intent classifier + Convert to Lead bar (`intent-classifier.ts`, `InboxIntentBar.vue`, `test/inbox-intent.test.mjs`).
