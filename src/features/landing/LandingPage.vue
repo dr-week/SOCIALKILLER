@@ -7,8 +7,8 @@
       <LandingDownloads @launch="$emit('launch')" />
     </main>
     <footer class="sk-footer">
-      <span>SOCIALKILLER · Local-First Social &amp; Ad Ops</span>
-      <button type="button" class="sk-link-btn" @click="$emit('launch')">Open Workspace →</button>
+      <span>SOCIALKILLER · Simple social &amp; ad management</span>
+      <button type="button" class="sk-link-btn" @click="$emit('launch')">Open Web App →</button>
     </footer>
   </div>
 </template>

@@ -7,10 +7,10 @@
       </a>
       <div class="sk-nav-links">
         <a href="#features">Features</a>
-        <a href="#downloads">Downloads</a>
+        <a href="#downloads">Download</a>
       </div>
       <button type="button" class="sk-btn-primary" @click="$emit('launch')">
-        Launch Web App
+        Open App
       </button>
     </nav>
   </header>

@@ -6,15 +6,15 @@
     <div v-motion="'floatUp'" class="sk-hero-copy">
       <div :key="activeCap" v-motion="'floatUp'" class="sk-cap-pill">{{ activeCap }}</div>
       <h1 class="sk-hero-title">
-        Social &amp; ad ops,<br />
-        <span>without the chaos.</span>
+        One calm place for<br />
+        <span>all your social.</span>
       </h1>
       <p class="sk-hero-sub">
-        Local-first AI agents, 1-tap approvals, zero monthly lock-in.
+        Write, schedule, and grow across Instagram, LinkedIn, YouTube, and ads—without the busywork.
       </p>
       <div class="sk-hero-actions">
         <button type="button" class="sk-btn-primary sk-btn-lg" @click="$emit('launch')">
-          Launch Web App
+          Open Web App
         </button>
         <a href="#downloads" class="sk-btn-ghost">Download</a>
       </div>
@@ -22,15 +22,15 @@
 
     <div v-motion="'floatUp'" class="sk-hero-preview" aria-label="Product preview">
       <div class="sk-preview-bar">
-        <span class="sk-preview-tag">strategy · gemini-flash-lite</span>
-        <span class="sk-preview-tag">HITL ready</span>
+        <span class="sk-preview-tag">Ready to post</span>
+        <span class="sk-preview-tag">Instagram · 3:00 PM</span>
       </div>
       <div class="sk-preview-card">
-        <div class="sk-preview-title">Approval Queue</div>
-        <div class="sk-preview-line">IG Reel · 15:00 IST · 5 hashtags</div>
+        <div class="sk-preview-title">Weekend Launch Reel</div>
+        <div class="sk-preview-line">Caption, 5 hashtags, and best time slot picked.</div>
         <div class="sk-preview-actions">
-          <span class="sk-chip-ok">Approve</span>
-          <span class="sk-chip-muted">New Hook</span>
+          <span class="sk-chip-ok">Approve &amp; Schedule</span>
+          <span class="sk-chip-muted">Try Another Hook</span>
         </div>
       </div>
     </div>
@@ -43,7 +43,7 @@ import { vMotion } from '../../shared/motion/surfaces'
 
 defineEmits<{ (e: 'launch'): void }>()
 
-const CAPS = ['Schedule Smarter', 'Approve in 1 Tap', 'Run Local AI', 'Protect Ad Spend']
+const CAPS = ['Plan your week', 'Approve in one tap', 'Grow every channel', 'Keep ad spend safe']
 const idx = ref(0)
 const activeCap = ref(CAPS[0])
 let timer: ReturnType<typeof setInterval> | null = null

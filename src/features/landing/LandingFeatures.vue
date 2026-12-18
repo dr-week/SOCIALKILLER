@@ -1,7 +1,7 @@
 <template>
   <section id="features" class="sk-section">
-    <h2 class="sk-sec-title">Built for real shipping.</h2>
-    <p class="sk-sec-sub">Pick a workflow to inspect.</p>
+    <h2 class="sk-sec-title">Everything your team needs.</h2>
+    <p class="sk-sec-sub">Pick a workflow.</p>
 
     <div class="sk-tabs" role="tablist">
       <button
@@ -33,35 +33,35 @@ import { vMotion } from '../../shared/motion/surfaces'
 
 const TABS = [
   {
-    id: 'schedule',
-    label: 'Schedule',
-    title: '29-Day Smart Queue',
-    desc: 'Auto-picks winning slots across Instagram, LinkedIn, YouTube Shorts, and X.',
-    points: ['Slot Bandit', 'Brand Sandboxes', 'Zero Overlaps'],
+    id: 'calendar',
+    label: 'Calendar',
+    title: '29-Day Visual Queue',
+    desc: 'Pick your best posting times across Instagram, LinkedIn, YouTube Shorts, and X.',
+    points: ['Auto Best Times', 'Brand Spaces', 'No Double-Posts'],
   },
   {
-    id: 'agents',
-    label: 'Agents',
-    title: 'MCP + A2A Specialists',
-    desc: 'Isolated bots hand off tasks and pause for your approval before publishing.',
-    points: ['4-Step Cap', 'HITL Gate', 'Live Browser'],
+    id: 'assistants',
+    label: 'Assistants',
+    title: 'Built-In Helpers',
+    desc: 'Draft posts, find hashtags, and check rules—then wait for your tap before anything goes live.',
+    points: ['1-Tap Approval', 'Brand Voice', 'Live Preview'],
   },
   {
     id: 'scripts',
     label: 'Scripts',
-    title: 'Script Engine v2',
-    desc: 'Scores 8 hooks per brief and routes risky claims to human review.',
-    points: ['8 Hook Angles', 'Claim Guard', 'Any Industry'],
+    title: 'Hooks That Land',
+    desc: 'Get 8 fresh opening lines for every idea and flag risky claims before you hit publish.',
+    points: ['8 Hook Ideas', 'Claim Check', 'Any Industry'],
   },
   {
     id: 'ads',
     label: 'Ads',
-    title: 'Safety-First Ad Buying',
-    desc: 'Paper-Trade defaults with ±15% budget caps and burn circuit breakers.',
-    points: ['±15% Cap', '2x Burn Stop', 'QUBO Split'],
+    title: 'Safe Ad Budgets',
+    desc: 'Test budget changes safely with built-in spending limits so you never overspend.',
+    points: ['15% Max Shift', 'Spend Guard', 'Clear ROI'],
   },
 ]
 
-const active = ref('schedule')
+const active = ref('calendar')
 const current = computed(() => TABS.find(t => t.id === active.value) || TABS[0])
 </script>
