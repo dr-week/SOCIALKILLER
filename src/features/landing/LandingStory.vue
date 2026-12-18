@@ -11,6 +11,8 @@
       <div class="sk-story-links">
         <a href="https://github.com/dr-week" target="_blank" rel="noreferrer" class="sk-btn-ghost">GitHub · dr-week</a>
         <a href="https://github.com/dr-week/fast-framework" target="_blank" rel="noreferrer" class="sk-btn-ghost">Zuari (&lt;2.5 KB)</a>
+        <a href="https://github.com/dr-week/absurd-lowpoly-content-engine" target="_blank" rel="noreferrer" class="sk-btn-ghost">Content Engine</a>
+        <a href="https://github.com/dr-week/game-con" target="_blank" rel="noreferrer" class="sk-btn-ghost">game-con</a>
         <a href="https://www.youtube.com/@DishantNaik" target="_blank" rel="noreferrer" class="sk-btn-ghost">YouTube · @DishantNaik</a>
       </div>
     </div>
