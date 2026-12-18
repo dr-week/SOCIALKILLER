@@ -124,3 +124,4 @@
 - 2026-12-18: Sprint 0 Unblock — resolved PR #17 merge conflicts with `main`, fixed `bot-offline-responder.ts` `.ts` import for `test:bots`, patched `npm audit --audit-level=high` vulnerabilities (`vite`, `tar`, `cross-spawn`), and synced lockfiles.
 - 2026-12-18: Sprint 1 — added 5-width responsive/a11y rules (`_responsive-a11y.scss`, `Esc` close in `App.vue`, `specs/responsive-audit.md`) and Phase 5 Keyword Trigger UI in Leads (`triggers-store.ts`, `TriggerList.vue`, `TriggerEditor.vue`, `triggers-routes.mjs`, `mcp-tools.ts`, `test/triggers.test.mjs`).
 - 2026-12-18: Added `vercel.json` (`pnpm build`, `dist`, SPA rewrite) for Vercel deployment alongside GitHub Pages.
+- 2026-12-18: Phase 10 Advanced Automation — added 1-click HITL-safe presets (`automation-presets.ts`, `AutomationPresetBar.vue`) with Demo Mode `localStorage` fallback in `AutomationStudioWorkspace.vue` and `test/automation-presets.test.mjs`.
